@@ -100,6 +100,8 @@ export default function Home() {
         </div>
       </HeroVideo>
 
+      {/* Everything below the hero continues the same dark film. */}
+      <div className="home-film">
       <div className="container">
         <VinSearch />
       </div>
@@ -273,6 +275,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </div>
     </>
   )
 }

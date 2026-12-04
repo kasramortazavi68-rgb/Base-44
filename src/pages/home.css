@@ -660,3 +660,175 @@
     flex: 1;
   }
 }
+
+/* ---------------- cinematic continuation ----------------
+   Everything under the hero stays in the same dark film: one black stage,
+   gold hairlines, technical labels, and a light grain/vignette pass so the
+   scroll reads as one continuous sequence instead of a light brochure. */
+
+.home-film {
+  position: relative;
+  background:
+    radial-gradient(110% 55% at 72% 0%, rgba(197, 179, 88, 0.08), transparent 62%),
+    #0a0a0a;
+  color: var(--on-dark);
+}
+
+.home-film::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(125% 90% at 50% 45%, transparent 62%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.home-film::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.home-film .section {
+  color: var(--on-dark);
+}
+
+.home-film .section--warm {
+  background: linear-gradient(180deg, #0b0b0b 0%, #121211 100%);
+  border-block: 1px solid var(--line-dark);
+}
+
+.home-film .strip {
+  background: transparent;
+  border-block: 1px solid var(--line-dark);
+}
+
+/* muted copy on the dark stage */
+.home-film .catcard__body p,
+.home-film .gallery__note,
+.home-film .gallery__foot-note,
+.home-film .pcard__meta,
+.home-film .pcard__sub,
+.home-film .solutions__row .mono,
+.home-film .solutions__list p,
+.home-film .strip__item div span {
+  color: var(--on-dark-muted);
+}
+
+.home-film .pcard__link {
+  color: var(--on-dark);
+}
+
+.home-film .gallery__foot {
+  border-top-color: var(--line-dark);
+}
+
+.home-film .solutions__list li {
+  border-top-color: var(--line-dark);
+}
+
+.home-film .solutions__list li:last-child {
+  border-bottom-color: var(--line-dark);
+}
+
+/* plates sit on the same black as the hero */
+.home-film .catcard__media,
+.home-film .pcard__media,
+.home-film .figure {
+  background: #0f0f0f;
+}
+
+.home-film .catcard__count {
+  background: rgba(10, 10, 10, 0.72);
+  color: var(--gold);
+  border: 1px solid var(--line-dark);
+  backdrop-filter: blur(6px);
+}
+
+.home-film .catcard__arrow {
+  border-color: var(--line-dark);
+  color: var(--on-dark);
+}
+
+.home-film .catcard:hover .catcard__arrow {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* search console: dark glass instead of a white card */
+.home-film .searchbar {
+  background: rgba(12, 12, 12, 0.96);
+  border-color: var(--line-dark);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 50px 80px -50px rgba(0, 0, 0, 0.9);
+}
+
+.home-film .searchbar__tabs {
+  border-color: var(--line-dark);
+}
+
+.home-film .searchbar__tabs button {
+  color: var(--on-dark-muted);
+}
+
+.home-film .searchbar__tabs button:hover {
+  color: var(--on-dark);
+}
+
+.home-film .searchbar__tabs button.is-active {
+  color: var(--gold);
+  border-color: var(--line-dark);
+  background: rgba(197, 179, 88, 0.1);
+}
+
+.home-film .searchbar__field {
+  color: var(--on-dark-muted);
+}
+
+.home-film .searchbar__field input {
+  color: var(--on-dark);
+}
+
+.home-film .searchbar__field input::placeholder {
+  color: rgba(253, 252, 251, 0.4);
+}
+
+.home-film .searchbar__count,
+.home-film .searchbar__note {
+  color: rgba(253, 252, 251, 0.42);
+}
+
+.home-film .btn--dark {
+  --btn-bg: transparent;
+  --btn-fg: var(--on-dark);
+  --btn-line: var(--line-dark);
+}
+
+.home-film .btn--dark:hover {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--ink);
+  --btn-line: var(--gold);
+}
+
+/* field image gets the same grade as the hero film */
+.home-film .solutions__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 40%, rgba(10, 10, 10, 0.55) 100%);
+}
+
+.home-film .solutions__media img {
+  filter: grayscale(0.9) contrast(1.12) brightness(0.78);
+}
+
+.home-film .solutions__caption {
+  z-index: 1;
+}
