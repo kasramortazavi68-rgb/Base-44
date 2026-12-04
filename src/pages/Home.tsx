@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal'
 import ProductCard from '../components/ProductCard'
 import PartFigure from '../components/PartFigure'
 import GlobalPulse from '../components/GlobalPulse'
+import HeroVideo from '../components/HeroVideo'
 import { ArrowRight, Clock, Package, Shield, Truck } from '../components/Icons'
 import { categories, featuredProducts, products } from '../data/products'
 import { company } from '../data/site'
@@ -41,12 +42,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero__media">
-          <img src={images.hero} alt="" aria-hidden="true" />
-        </div>
-        <div className="hero__scrim" aria-hidden="true" />
-
+      <HeroVideo>
         <div className="hero__inner container">
           <div className="hero__top">
             <p className="eyebrow">از ۱۳۵۳ · واردات از چین · بازار تهران</p>
@@ -60,8 +56,8 @@ export default function Home() {
 
             <div className="hero__aside">
               <p className="hero__lead">
-                قطعات خودروهای چینی و مونتاژی — از فیدلیتی و دیگنیتی تا مزدا و کارا —
-                با تأمین مستقیم از چین و تحویل بدون وقفه.
+                قطعات اصلی و تجهیزات خودرو، واردشده از چین — برای مشتریان خرد،
+                تعمیرگاه‌ها، توزیع‌کنندگان و خریداران عمده.
               </p>
               <div className="hero__actions">
                 <Link to="/catalog" className="btn btn--solid">
@@ -102,7 +98,7 @@ export default function Home() {
           <i />
           <span>پیشران اقتصاد</span>
         </div>
-      </section>
+      </HeroVideo>
 
       <div className="container">
         <VinSearch />
