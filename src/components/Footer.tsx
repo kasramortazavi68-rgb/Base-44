@@ -14,18 +14,18 @@ export default function Footer() {
         <div className="footer__brand">
           <Logo large />
           <p>
-            International import, sourcing and distribution of automotive parts,
-            accessories and workshop equipment for professional buyers.
+            واردات، تأمین و توزیع بین‌المللی قطعات، لوازم جانبی و تجهیزات کارگاهی
+            خودرو برای خریداران حرفه‌ای.
           </p>
           <Link to="/contact" className="btn btn--solid footer__cta">
-            Start a procurement request
+            شروع درخواست تأمین
             <ArrowRight />
           </Link>
         </div>
 
         <div className="footer__cols">
           <div className="footer__col">
-            <h4>Catalogue</h4>
+            <h4>کاتالوگ</h4>
             <ul>
               {categories.slice(0, 5).map((category) => (
                 <li key={category.slug}>
@@ -33,31 +33,31 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link to="/catalog">All products</Link>
+                <Link to="/catalog">همه محصولات</Link>
               </li>
             </ul>
           </div>
 
           <div className="footer__col">
-            <h4>Company</h4>
+            <h4>شرکت</h4>
             <ul>
               <li>
-                <Link to="/about">About us</Link>
+                <Link to="/about">درباره ما</Link>
               </li>
               <li>
-                <Link to="/services">Services</Link>
+                <Link to="/services">خدمات</Link>
               </li>
               <li>
-                <Link to="/brands">Brands</Link>
+                <Link to="/brands">برندها</Link>
               </li>
               <li>
-                <Link to="/contact">Contact</Link>
+                <Link to="/contact">تماس</Link>
               </li>
             </ul>
           </div>
 
           <div className="footer__col">
-            <h4>Procurement desk</h4>
+            <h4>میز تأمین</h4>
             <ul className="footer__contact">
               <li>
                 <a href={company.phoneHref}>
@@ -91,26 +91,26 @@ export default function Footer() {
         </div>
         <div className="footer-signoff__overlay container">
           <div className="footer-signoff__meta">
-            <span className="mono">Movement continues.</span>
+            <span className="mono">حرکت ادامه دارد.</span>
             <p>
-              Sourcing, import and delivery of engineered components — from certified
-              manufacturers to your workshop floor.
+              تأمین، واردات و تحویل قطعات مهندسی‌شده — از سازندگان معتبر تا کف کارگاه
+              شما.
             </p>
           </div>
-          <button type="button" className="dial" onClick={scrollTop} aria-label="Back to top">
+          <button type="button" className="dial" onClick={scrollTop} aria-label="بازگشت به بالا">
             <span className="dial__ring" aria-hidden="true" />
             <ArrowUp size={15} />
-            <span className="mono">Top</span>
+            <span className="mono">بالا</span>
           </button>
         </div>
       </div>
 
       <div className="footer__legal container">
-        <span>© 2026 {company.legal}. All rights reserved.</span>
+        <span>© 2026 {company.legal}. همه حقوق محفوظ است.</span>
         <div className="footer__legal-links">
-          <Link to="/contact">Privacy</Link>
-          <Link to="/contact">Terms</Link>
-          <Link to="/contact">Imprint</Link>
+          <Link to="/contact">حریم خصوصی</Link>
+          <Link to="/contact">شرایط استفاده</Link>
+          <Link to="/contact">اطلاعات شرکت</Link>
         </div>
       </div>
     </footer>

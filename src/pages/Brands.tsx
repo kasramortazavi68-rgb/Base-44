@@ -5,24 +5,24 @@ import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Brands() {
-  usePageTitle('Brands — Meridian Automotive Import')
+  usePageTitle('برندها — واردات قطعات خودرو مریدیان')
 
   return (
     <>
       <PageHero
-        eyebrow="Brands & manufacturers"
+        eyebrow="برندها و سازندگان"
         title={
           <>
-            Certified
+            سازندگان
             <br />
-            manufacturers.
+            معتبر.
           </>
         }
-        lead="We do not list a brand until we have audited the plant, the certification file and the batch traceability behind it. Seven houses currently hold authorised distribution."
+        lead="هیچ برندی پیش از بازرسی کارخانه، پرونده استانداردها و قابلیت ردیابی بچ‌ها در فهرست ما قرار نمی‌گیرد. در حال حاضر هفت خانه تولیدی نمایندگی رسمی دارند."
         meta={[
-          { label: 'Manufacturers', value: '7 authorised' },
-          { label: 'Audits', value: 'Annual, on site' },
-          { label: 'Documentation', value: 'IATF · ECE · TÜV' },
+          { label: 'سازندگان', value: '7 نمایندگی رسمی' },
+          { label: 'بازرسی', value: 'سالانه، در محل' },
+          { label: 'مستندات', value: 'IATF · ECE · TÜV' },
         ]}
       />
 
@@ -35,7 +35,7 @@ export default function Brands() {
                 <h3>{brand.name}</h3>
                 <div className="brandcard__meta">
                   <span>{brand.country}</span>
-                  <span>Since {brand.since}</span>
+                  <span>از سال {brand.since}</span>
                   <span>{brand.focus}</span>
                 </div>
                 <p>{brand.note}</p>

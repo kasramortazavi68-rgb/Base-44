@@ -71,7 +71,7 @@
 }
 
 .hero__title-indent {
-  margin-left: clamp(0px, 13vw, 220px);
+  margin-inline-start: clamp(0px, 13vw, 220px);
   color: rgba(253, 252, 251, 0.94);
 }
 
@@ -162,7 +162,7 @@
 
 .hero__rail {
   position: absolute;
-  right: 1.35rem;
+  inset-inline-end: 1.35rem;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
@@ -170,7 +170,7 @@
   align-items: center;
   gap: 1.1rem;
   writing-mode: vertical-rl;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.52rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -225,7 +225,7 @@
 .catcard__count {
   position: absolute;
   top: 0.9rem;
-  left: 0.9rem;
+  inset-inline-start: 0.9rem;
   padding: 0.3rem 0.55rem;
   font-size: 0.52rem;
   letter-spacing: 0.16em;
@@ -235,7 +235,8 @@
 
 .catcard__body {
   position: relative;
-  padding: 1.25rem 3.25rem 0 0;
+  padding-block-start: 1.25rem;
+  padding-inline-end: 3.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -256,7 +257,7 @@
 
 .catcard__arrow {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0.15rem;
   width: 38px;
   height: 38px;
@@ -293,8 +294,8 @@
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--line-dark);
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--line-dark);
 }
 
 .strip__icon {
@@ -445,7 +446,7 @@
   padding: 1rem 1.15rem;
   background: rgba(14, 14, 14, 0.84);
   backdrop-filter: blur(10px);
-  border-left: 2px solid var(--gold);
+  border-inline-start: 2px solid var(--gold);
   color: var(--ivory);
 }
 
@@ -490,7 +491,7 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
+    270deg,
     rgba(10, 10, 10, 0.94) 0%,
     rgba(10, 10, 10, 0.6) 55%,
     rgba(10, 10, 10, 0.38) 100%
@@ -583,7 +584,7 @@
     font-size: clamp(2.5rem, 12.5vw, 3.4rem);
   }
   .hero__title-indent {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   .hero__foot {
     flex-direction: column;

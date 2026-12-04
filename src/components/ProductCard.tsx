@@ -22,7 +22,7 @@ export default function ProductCard({ product, wide = false }: Props) {
         <h3 className="pcard__name">{product.name}</h3>
         <p className="pcard__sub">{product.subtitle}</p>
         <span className="pcard__link">
-          View specifications
+          مشاهده مشخصات
           <ArrowRight size={14} />
         </span>
       </div>

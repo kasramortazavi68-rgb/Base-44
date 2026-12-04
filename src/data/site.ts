@@ -1,19 +1,19 @@
 export const nav = [
-  { label: 'Home', to: '/' },
-  { label: 'Products', to: '/catalog' },
-  { label: 'Categories', to: '/catalog#categories' },
-  { label: 'Brands', to: '/brands' },
-  { label: 'About', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'خانه', to: '/' },
+  { label: 'محصولات', to: '/catalog' },
+  { label: 'دسته‌بندی‌ها', to: '/catalog#categories' },
+  { label: 'برندها', to: '/brands' },
+  { label: 'درباره ما', to: '/about' },
+  { label: 'خدمات', to: '/services' },
+  { label: 'تماس', to: '/contact' },
 ]
 
 export const company = {
-  name: 'Meridian',
-  legal: 'Meridian Automotive Import GmbH',
-  phone: '+49 40 2000 4488',
-  phoneHref: 'tel:+494020004488',
-  email: 'procurement@meridian-auto.com',
-  address: 'Hafenstrasse 42, 20359 Hamburg, Germany',
-  hours: 'Mon – Fri · 08:00 – 19:00 CET',
+  name: 'مریدیان',
+  legal: 'شرکت بازرگانی مریدیان پارت',
+  phone: '+98 21 8844 2002',
+  phoneHref: 'tel:+982188442002',
+  email: 'sales@meridian-parts.ir',
+  address: 'تهران، خیابان ولیعصر، بالاتر از میدان ونک، برج نگین، طبقه 12',
+  hours: 'شنبه تا چهارشنبه · 9:00 – 18:00',
 }

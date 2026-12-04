@@ -9,7 +9,8 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.55rem 0.55rem 0.55rem 0.9rem;
+  padding: 0.55rem;
+  padding-inline-start: 0.9rem;
   background: var(--ivory);
   border: 1px solid rgba(14, 14, 14, 0.08);
   box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.55);
@@ -19,8 +20,8 @@
   display: flex;
   align-items: center;
   gap: 0.15rem;
-  padding-right: 0.9rem;
-  border-right: 1px solid var(--line-light);
+  padding-inline-end: 0.9rem;
+  border-inline-end: 1px solid var(--line-light);
 }
 
 .searchbar__tabs button {
@@ -95,7 +96,7 @@
   font-size: 0.56rem;
   letter-spacing: 0.18em;
   color: var(--on-light-muted);
-  text-align: right;
+  text-align: end;
 }
 
 @media (max-width: 900px) {
@@ -105,8 +106,8 @@
     padding: 0.75rem;
   }
   .searchbar__tabs {
-    border-right: 0;
-    padding-right: 0;
+    border-inline-end: 0;
+    padding-inline-end: 0;
     border-bottom: 1px solid var(--line-light);
     padding-bottom: 0.4rem;
   }
@@ -118,6 +119,6 @@
     justify-content: space-between;
   }
   .searchbar__note {
-    text-align: left;
+    text-align: start;
   }
 }

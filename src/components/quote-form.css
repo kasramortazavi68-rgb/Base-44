@@ -22,7 +22,7 @@
 }
 
 .field > span {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -107,7 +107,7 @@
 
 .qform--done strong {
   color: var(--ink);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
 }

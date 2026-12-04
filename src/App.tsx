@@ -17,7 +17,7 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to content
+        رفتن به محتوای اصلی
       </a>
       <ScrollProgress />
       <Cursor />

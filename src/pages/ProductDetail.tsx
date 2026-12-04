@@ -13,7 +13,7 @@ export default function ProductDetail() {
   const { slug } = useParams()
   const product = slug ? getProduct(slug) : undefined
   usePageTitle(
-    product ? `${product.name} — Meridian Automotive Import` : 'Not found — Meridian',
+    product ? `${product.name} — واردات قطعات خودرو مریدیان` : 'یافت نشد — مریدیان',
   )
 
   if (!product) return <NotFound />
@@ -28,10 +28,10 @@ export default function ProductDetail() {
     <>
       <div className="pdp__top">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
+          <nav className="breadcrumb" aria-label="مسیر صفحه">
+            <Link to="/">خانه</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/catalog">Catalogue</Link>
+            <Link to="/catalog">کاتالوگ</Link>
             <span aria-hidden="true">/</span>
             <Link to={`/catalog?category=${product.category}`}>{category?.short}</Link>
             <span aria-hidden="true">/</span>
@@ -49,7 +49,7 @@ export default function ProductDetail() {
               </div>
               <div className="pdp__media-meta">
                 <span>{product.oem}</span>
-                <span>Studio reference · {product.origin}</span>
+                <span>مرجع استودیویی · {product.origin}</span>
               </div>
             </div>
 
@@ -71,7 +71,7 @@ export default function ProductDetail() {
                   {product.stock}
                 </span>
                 <span className="badge">{product.leadTime}</span>
-                <span className="badge">Traceable origin</span>
+                <span className="badge">منشأ قابل ردیابی</span>
               </div>
 
               <p className="pdp__summary">{product.summary}</p>
@@ -81,17 +81,17 @@ export default function ProductDetail() {
                   to={`/contact?product=${encodeURIComponent(product.name)}`}
                   className="btn btn--inquiry"
                 >
-                  Add to inquiry
+                  افزودن به استعلام
                   <ArrowRight />
                 </Link>
                 <a href={company.phoneHref} className="btn btn--outline">
                   <Phone size={15} />
-                  Speak to the procurement desk
+                  تماس با میز تأمین
                 </a>
               </div>
 
               <section className="pdp__section">
-                <h2>Technical specification</h2>
+                <h2>مشخصات فنی</h2>
                 <dl className="specs">
                   {product.specs.map((spec) => (
                     <div key={spec.label}>
@@ -103,13 +103,13 @@ export default function ProductDetail() {
               </section>
 
               <section className="pdp__section">
-                <h2>Compatibility</h2>
+                <h2>سازگاری</h2>
                 <table className="compat">
                   <thead>
                     <tr>
-                      <th scope="col">Vehicle</th>
-                      <th scope="col">Years</th>
-                      <th scope="col">Note</th>
+                      <th scope="col">خودرو</th>
+                      <th scope="col">سال</th>
+                      <th scope="col">توضیح</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -125,7 +125,7 @@ export default function ProductDetail() {
               </section>
 
               <section className="pdp__section">
-                <h2>Origin certification</h2>
+                <h2>گواهی منشأ</h2>
                 <ul className="feature-list">
                   {product.features.map((feature) => (
                     <li key={feature}>
@@ -144,11 +144,11 @@ export default function ProductDetail() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Related references</p>
-              <h2 className="title">Often specified together.</h2>
+              <p className="eyebrow">مراجع مرتبط</p>
+              <h2 className="title">معمولاً با هم سفارش می‌شوند.</h2>
             </div>
             <Link to="/catalog" className="text-link">
-              All products
+              همه محصولات
               <ArrowRight size={14} />
             </Link>
           </div>

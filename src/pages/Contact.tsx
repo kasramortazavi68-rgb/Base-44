@@ -7,26 +7,26 @@ import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Contact() {
-  usePageTitle('Contact — Meridian Automotive Import')
+  usePageTitle('تماس — واردات قطعات خودرو مریدیان')
   const [params] = useSearchParams()
   const product = params.get('product') ?? undefined
 
   return (
     <>
       <PageHero
-        eyebrow="Procurement desk"
+        eyebrow="میز تأمین"
         title={
           <>
-            Tell us what
+            بگویید
             <br />
-            you need.
+            چه لازم دارید.
           </>
         }
-        lead="Send a part number, a VIN or a description of the failure. A specialist replies with fitment, availability and freight — usually within one business day."
+        lead="شماره قطعه، VIN یا شرح خرابی را بفرستید. کارشناس ما با تطابق، موجودی و هزینه ارسال پاسخ می‌دهد — معمولاً در یک روز کاری."
         meta={[
-          { label: 'Desk hours', value: 'Mon – Fri · 08–19 CET' },
-          { label: 'Urgent line', value: '24/7 for accounts' },
-          { label: 'Reply', value: 'Within 1 business day' },
+          { label: 'ساعت کاری', value: 'شنبه تا چهارشنبه · 9 تا 18' },
+          { label: 'خط فوری', value: '24/7 برای حساب‌ها' },
+          { label: 'پاسخ', value: 'در یک روز کاری' },
         ]}
       />
 
@@ -36,42 +36,46 @@ export default function Contact() {
 
           <aside className="contact__aside">
             <div className="contact__block">
-              <h3>Direct line</h3>
-              <a href={company.phoneHref}>{company.phone}</a>
-              <span className="mono">Mon – Fri · 08:00 – 19:00 CET</span>
+              <h3>خط مستقیم</h3>
+              <a href={company.phoneHref} dir="ltr">
+                {company.phone}
+              </a>
+              <span className="mono">شنبه تا چهارشنبه · 9:00 – 18:00</span>
             </div>
 
             <div className="contact__block">
-              <h3>Email</h3>
-              <a href={`mailto:${company.email}`}>{company.email}</a>
-              <span className="mono">Attach VIN or part numbers</span>
+              <h3>ایمیل</h3>
+              <a href={`mailto:${company.email}`} dir="ltr">
+                {company.email}
+              </a>
+              <span className="mono">VIN یا شماره قطعه را پیوست کنید</span>
             </div>
 
             <div className="contact__block">
-              <h3>Head office</h3>
+              <h3>دفتر مرکزی</h3>
               <p>
                 <Pin size={14} />
                 <span>{company.address}</span>
               </p>
-              <span className="mono">Visits by appointment</span>
+              <span className="mono">بازدید با هماهنگی قبلی</span>
             </div>
 
             <div className="contact__block">
-              <h3>Existing accounts</h3>
+              <h3>حساب‌های فعال</h3>
               <p>
-                Use your dedicated specialist’s direct line for VOR requests. Out of
-                hours, the account line is monitored 24/7.
+                برای درخواست‌های فوری VOR از خط مستقیم کارشناس اختصاصی خود استفاده
+                کنید. خارج از ساعت کاری، خط حساب‌ها 24 ساعته پاسخگو است.
               </p>
               <a href={`mailto:${company.email}`} className="contact__link">
                 <Mail size={14} />
-                <span>Request account access</span>
+                <span>درخواست دسترسی به حساب</span>
               </a>
             </div>
 
             <div className="contact__block">
-              <h3>Company details</h3>
+              <h3>اطلاعات شرکت</h3>
               <p>{company.legal}</p>
-              <span className="mono">VAT DE 812 447 906 · HRB 118 442</span>
+              <span className="mono">شناسه ملی 1400 44 22 906 · شماره ثبت 118 442</span>
             </div>
           </aside>
         </div>

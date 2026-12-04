@@ -17,7 +17,7 @@ export default function VinSearch() {
   return (
     <div className="searchslot">
       <form className="searchbar" onSubmit={submit} role="search">
-        <div className="searchbar__tabs" role="tablist" aria-label="Search method">
+        <div className="searchbar__tabs" role="tablist" aria-label="روش جست‌وجو">
           <button
             type="button"
             role="tab"
@@ -25,7 +25,7 @@ export default function VinSearch() {
             className={mode === 'vin' ? 'is-active' : undefined}
             onClick={() => setMode('vin')}
           >
-            By VIN
+            با شماره VIN
           </button>
           <button
             type="button"
@@ -34,7 +34,7 @@ export default function VinSearch() {
             className={mode === 'part' ? 'is-active' : undefined}
             onClick={() => setMode('part')}
           >
-            By part number
+            با شماره قطعه
           </button>
         </div>
 
@@ -45,10 +45,10 @@ export default function VinSearch() {
             onChange={(event) => setValue(event.target.value)}
             placeholder={
               mode === 'vin'
-                ? 'Enter a 17-character VIN'
-                : 'Enter an OEM or manufacturer part number'
+                ? 'شماره 17 رقمی VIN خودرو را وارد کنید'
+                : 'شماره فنی OEM یا شماره قطعه را وارد کنید'
             }
-            aria-label={mode === 'vin' ? 'Vehicle identification number' : 'Part number'}
+            aria-label={mode === 'vin' ? 'شماره شناسایی خودرو' : 'شماره قطعه'}
             maxLength={mode === 'vin' ? 17 : 40}
             autoComplete="off"
             spellCheck={false}
@@ -57,12 +57,12 @@ export default function VinSearch() {
         </label>
 
         <button type="submit" className="btn btn--solid searchbar__submit">
-          Find parts
+          جست‌وجوی قطعه
           <ArrowRight />
         </button>
       </form>
       <p className="searchbar__note mono">
-        Exact fitment · OEM &amp; aftermarket · Dispatch in 24 hours
+        تطابق دقیق · اصلی و مشابه · ارسال در 24 ساعت
       </p>
     </div>
   )

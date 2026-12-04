@@ -41,10 +41,11 @@ app.post('/api/inquiries', async (req, res) => {
   const email = text(body.email, 160)
   const message = text(body.message, 2000)
 
-  if (name.length < 2) return res.status(400).json({ error: 'Please enter your name.' })
+  if (name.length < 2) return res.status(400).json({ error: 'لطفاً نام خود را وارد کنید.' })
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))
-    return res.status(400).json({ error: 'Please enter a valid email address.' })
-  if (message.length < 5) return res.status(400).json({ error: 'Please describe what you need.' })
+    return res.status(400).json({ error: 'لطفاً یک ایمیل معتبر وارد کنید.' })
+  if (message.length < 5)
+    return res.status(400).json({ error: 'لطفاً نیاز خود را کوتاه توضیح دهید.' })
 
   const record = {
     id: crypto.randomUUID(),
@@ -62,7 +63,7 @@ app.post('/api/inquiries', async (req, res) => {
   res.status(201).json({ id: record.id })
 })
 
-app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }))
+app.use('/api', (_req, res) => res.status(404).json({ error: 'مسیر یافت نشد' }))
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`inquiry api listening on ${PORT}`)

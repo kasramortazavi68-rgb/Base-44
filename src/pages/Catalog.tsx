@@ -9,7 +9,7 @@ import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Catalog() {
-  usePageTitle('Catalogue — Meridian Automotive Import')
+  usePageTitle('کاتالوگ — واردات قطعات خودرو مریدیان')
 
   const [params, setParams] = useSearchParams()
   const category = params.get('category') ?? 'all'
@@ -54,30 +54,30 @@ export default function Catalog() {
   }
 
   const activeName =
-    category === 'all' ? 'All categories' : categories.find((c) => c.slug === category)?.name
+    category === 'all' ? 'همه دسته‌ها' : categories.find((c) => c.slug === category)?.name
 
   return (
     <>
       <PageHero
-        eyebrow="Catalogue"
+        eyebrow="کاتالوگ"
         title={
           <>
-            Engineered
+            مراجع
             <br />
-            references.
+            مهندسی‌شده.
           </>
         }
-        lead="A published selection from 12,000+ stocked references. Every line is documented with material, tolerance, certification and origin before it is offered."
+        lead="گزیده‌ای منتشرشده از بیش از 12,000 مرجع موجود. هر قلم پیش از عرضه با متریال، تلرانس، استاندارد و منشأ مستند می‌شود."
         meta={[
-          { label: 'Published', value: `${products.length} references` },
-          { label: 'Dispatch', value: '24 hours on stock' },
-          { label: 'Certification', value: 'IATF · ECE R90' },
+          { label: 'منتشرشده', value: `${products.length} مرجع` },
+          { label: 'ارسال', value: '24 ساعت برای موجودی' },
+          { label: 'استاندارد', value: 'IATF · ECE R90' },
         ]}
       />
 
       <section className="catalog" id="categories">
         <div className="container">
-          <div className="chips" role="tablist" aria-label="Filter by category">
+          <div className="chips" role="tablist" aria-label="فیلتر بر اساس دسته‌بندی">
             <button
               type="button"
               role="tab"
@@ -85,7 +85,7 @@ export default function Catalog() {
               className={`chip${category === 'all' ? ' is-active' : ''}`}
               onClick={() => update({ category: 'all' })}
             >
-              All
+              همه
             </button>
             {categories.map((item) => (
               <button
@@ -110,12 +110,12 @@ export default function Catalog() {
                   setTerm(event.target.value)
                   update({ q: event.target.value })
                 }}
-                placeholder="Search parts, OEM numbers or brands"
-                aria-label="Search the catalogue"
+                placeholder="جست‌وجوی قطعه، شماره OEM یا برند"
+                aria-label="جست‌وجو در کاتالوگ"
               />
             </label>
             <span className="catalog__count mono">
-              {activeName} · {list.length} {list.length === 1 ? 'result' : 'results'}
+              {activeName} · {list.length} نتیجه
             </span>
           </div>
 
@@ -129,10 +129,10 @@ export default function Catalog() {
             </div>
           ) : (
             <div className="catalog__empty">
-              <p className="eyebrow eyebrow--plain">No match</p>
+              <p className="eyebrow eyebrow--plain">بدون نتیجه</p>
               <p>
-                Nothing in the published selection matches “{query}”. Our full inventory
-                holds 12,000+ references — send the part number and we will source it.
+                هیچ‌چیز در گزیده منتشرشده با «{query}» مطابقت ندارد. موجودی کامل ما بیش
+                از 12,000 مرجع است — شماره قطعه را بفرستید تا تأمین کنیم.
               </p>
             </div>
           )}

@@ -2,13 +2,13 @@ import Reveal from './Reveal'
 import './global-pulse.css'
 
 const hubs = [
-  { name: 'Detroit', country: 'US', x: 210, y: 205, side: 'left' },
-  { name: 'São Paulo', country: 'BR', x: 300, y: 410, side: 'left' },
-  { name: 'Hamburg', country: 'DE', x: 570, y: 150, side: 'right', primary: true },
-  { name: 'Istanbul', country: 'TR', x: 640, y: 215, side: 'left' },
-  { name: 'Dubai', country: 'AE', x: 705, y: 270, side: 'right' },
-  { name: 'Shanghai', country: 'CN', x: 880, y: 235, side: 'right' },
-  { name: 'Tokyo', country: 'JP', x: 985, y: 225, side: 'right' },
+  { name: 'Detroit', fa: 'دیترویت', country: 'US', x: 210, y: 205, side: 'left' },
+  { name: 'São Paulo', fa: 'سائوپائولو', country: 'BR', x: 300, y: 410, side: 'left' },
+  { name: 'Hamburg', fa: 'هامبورگ', country: 'DE', x: 570, y: 150, side: 'right' },
+  { name: 'Tehran', fa: 'تهران', country: 'IR', x: 640, y: 215, side: 'left', primary: true },
+  { name: 'Dubai', fa: 'دبی', country: 'AE', x: 705, y: 270, side: 'right' },
+  { name: 'Shanghai', fa: 'شانگهای', country: 'CN', x: 880, y: 235, side: 'right' },
+  { name: 'Tokyo', fa: 'توکیو', country: 'JP', x: 985, y: 225, side: 'right' },
 ]
 
 const lanes = [
@@ -27,38 +27,37 @@ export default function GlobalPulse() {
       <div className="container">
         <div className="pulse__head">
           <Reveal>
-            <p className="eyebrow">Global pulse</p>
+            <p className="eyebrow">شبکه تأمین</p>
             <h2 id="pulse-title" className="title pulse__title">
-              One supply chain,
+              یک زنجیره تأمین،
               <br />
-              engineered end to end.
+              مهندسی‌شده از ابتدا تا انتها.
             </h2>
           </Reveal>
           <Reveal delay={120} className="pulse__aside">
             <p className="lead">
-              We consolidate certified manufacturers across four continents into a
-              single procurement desk — one invoice, one schedule, one point of
-              accountability from factory gate to workshop floor.
+              سازندگان معتبر چهار قاره را در یک میز تأمین تجمیع می‌کنیم — یک فاکتور، یک
+              برنامه زمانی و یک مسئول، از درِ کارخانه تا کف کارگاه.
             </p>
             <ul className="pulse__facts">
               <li>
-                <span className="mono">Lanes</span>
-                <strong>7 active corridors</strong>
+                <span className="mono">مسیرها</span>
+                <strong>7 کریدور فعال</strong>
               </li>
               <li>
-                <span className="mono">Lead time</span>
-                <strong>4 – 9 days by air</strong>
+                <span className="mono">زمان تحویل</span>
+                <strong>4 تا 9 روز هوایی</strong>
               </li>
               <li>
-                <span className="mono">Consolidation</span>
-                <strong>Hamburg · Dubai · Shanghai</strong>
+                <span className="mono">تجمیع</span>
+                <strong>تهران · دبی · شانگهای</strong>
               </li>
             </ul>
           </Reveal>
         </div>
 
         <Reveal className="pulse__canvas" delay={80}>
-          <svg viewBox="0 0 1200 520" role="img" aria-label="Import lanes between Meridian supply hubs">
+          <svg viewBox="0 0 1200 520" role="img" aria-label="مسیرهای واردات میان هاب‌های تأمین مریدیان">
             <defs>
               <linearGradient id="lane" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#C5B358" stopOpacity="0.05" />
@@ -110,9 +109,9 @@ export default function GlobalPulse() {
             </g>
           </svg>
           <div className="pulse__legend mono">
-            <span>Import lanes</span>
-            <span>240 certified suppliers</span>
-            <span>38 countries served</span>
+            <span>مسیرهای واردات</span>
+            <span>240 تأمین‌کننده معتبر</span>
+            <span>تأمین در 38 کشور</span>
           </div>
         </Reveal>
 
@@ -120,8 +119,8 @@ export default function GlobalPulse() {
           {hubs.map((hub) => (
             <li key={hub.name}>
               <span className="mono">{hub.country}</span>
-              <strong>{hub.name}</strong>
-              <span className="mono">Hub</span>
+              <strong>{hub.fa}</strong>
+              <span className="mono">هاب</span>
             </li>
           ))}
         </ul>

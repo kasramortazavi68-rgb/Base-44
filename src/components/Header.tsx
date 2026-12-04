@@ -39,7 +39,7 @@ export default function Header() {
         <div className="site-header__inner container">
           <Logo />
 
-          <nav className="site-nav" aria-label="Primary">
+          <nav className="site-nav" aria-label="منوی اصلی">
             {nav.map((item) => (
               <NavLink
                 key={item.to}
@@ -58,7 +58,7 @@ export default function Header() {
               <span>{company.phone}</span>
             </a>
             <Link to="/contact" className="btn btn--ghost btn--sm">
-              Request a quote
+              استعلام قیمت
               <ArrowRight />
             </Link>
             <button
@@ -67,7 +67,7 @@ export default function Header() {
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-controls="mobile-nav"
-              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-label={open ? 'بستن منو' : 'باز کردن منو'}
             >
               {open ? <Close size={22} /> : <Menu size={22} />}
             </button>
@@ -77,7 +77,7 @@ export default function Header() {
 
       <div id="mobile-nav" className={`mobile-nav${open ? ' is-open' : ''}`} aria-hidden={!open}>
         <div className="mobile-nav__inner">
-          <p className="mobile-nav__label mono">Navigation</p>
+          <p className="mobile-nav__label mono">منو</p>
           <ul>
             {nav.map((item, index) => (
               <li key={item.to} style={{ transitionDelay: `${80 + index * 45}ms` }}>

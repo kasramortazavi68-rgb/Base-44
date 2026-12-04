@@ -9,46 +9,46 @@ import './pages.css'
 
 const principles = [
   {
-    title: 'Verified before listed',
-    text: 'Every supplier passes a plant audit, a certification review and a first-article inspection before a single reference enters the catalogue.',
+    title: 'پیش از فهرست شدن، تأیید می‌شود',
+    text: 'هر تأمین‌کننده پیش از ورود حتی یک مرجع به کاتالوگ، بازرسی کارخانه، بررسی استانداردها و آزمون نمونه اول را می‌گذراند.',
   },
   {
-    title: 'Documented, not claimed',
-    text: 'Batch numbers, material certificates and test sheets travel with the goods. If a part cannot be traced, it does not ship.',
+    title: 'مستند، نه ادعا',
+    text: 'شماره بچ، گواهی متریال و برگه آزمون همراه کالا می‌آید. قطعه‌ای که قابل ردیابی نباشد ارسال نمی‌شود.',
   },
   {
-    title: 'One accountable desk',
-    text: 'Sourcing, freight, customs and warranty sit with one team — so nobody has to explain a delay to three different suppliers.',
+    title: 'یک میز پاسخگو',
+    text: 'تأمین، حمل، ترخیص و گارانتی زیر یک تیم است — تا هیچ‌کس مجبور نباشد تأخیر را برای سه تأمین‌کننده مختلف توضیح دهد.',
   },
 ]
 
 const timeline = [
-  { year: '2004', title: 'Founded in Hamburg', text: 'Two procurement engineers, one bonded warehouse and a single European supplier.' },
-  { year: '2009', title: 'First Asian corridor', text: 'Direct relationships established with Japanese and Korean manufacturers.' },
-  { year: '2014', title: 'Dubai consolidation hub', text: 'A second hub opens to shorten lead times across the Gulf and East Africa.' },
-  { year: '2019', title: 'Workshop programme', text: 'VIN-verified fitment and next-day consumables launched for independent service networks.' },
-  { year: '2024', title: 'Shanghai sourcing office', text: 'On-the-ground inspection and first-article testing at source.' },
+  { year: '2004', title: 'تأسیس در تهران', text: 'دو مهندس تأمین، یک انبار گمرکی و یک تأمین‌کننده اروپایی.' },
+  { year: '2009', title: 'نخستین کریدور آسیای شرقی', text: 'رابطه مستقیم با سازندگان ژاپنی و کره‌ای برقرار شد.' },
+  { year: '2014', title: 'هاب تجمیع دبی', text: 'هاب دوم برای کوتاه‌کردن زمان تحویل در خلیج فارس و شرق آفریقا.' },
+  { year: '2019', title: 'برنامه تعمیرگاه‌ها', text: 'تطابق تأییدشده با VIN و اقلام مصرفی روز بعد برای شبکه‌های سرویس مستقل.' },
+  { year: '2024', title: 'دفتر تأمین شانگهای', text: 'بازرسی و آزمون نمونه اول در مبدأ، پیش از بارگیری.' },
 ]
 
 export default function About() {
-  usePageTitle('About — Meridian Automotive Import')
+  usePageTitle('درباره ما — واردات قطعات خودرو مریدیان')
 
   return (
     <>
       <PageHero
-        eyebrow="About Meridian"
+        eyebrow="درباره مریدیان"
         title={
           <>
-            Import is a
+            واردات،
             <br />
-            discipline.
+            یک تخصص.
           </>
         }
-        lead="Since 2004 we have built a procurement house around one idea: a part is only as good as the documentation and the schedule behind it."
+        lead="از سال 2004 یک خانه تأمین را حول یک ایده ساخته‌ایم: یک قطعه فقط به اندازه مستندات و برنامه زمانی پشت آن ارزش دارد."
         meta={[
-          { label: 'Founded', value: 'Hamburg, 2004' },
-          { label: 'Team', value: '64 specialists' },
-          { label: 'Hubs', value: 'Hamburg · Dubai · Shanghai' },
+          { label: 'تأسیس', value: 'تهران، 2004' },
+          { label: 'تیم', value: '64 متخصص' },
+          { label: 'هاب‌ها', value: 'تهران · دبی · شانگهای' },
         ]}
       />
 
@@ -58,26 +58,26 @@ export default function About() {
             <Reveal>
               <div className="about-body">
                 <p>
-                  Meridian began as a two-person procurement desk supplying European
-                  workshops with braking and filtration components. The problem was never
-                  finding parts — it was trusting them. Certificates were photocopied,
-                  batches were mixed, and lead times were a promise nobody could audit.
+                  مریدیان کار خود را با یک میز تأمین دو نفره آغاز کرد که تعمیرگاه‌های
+                  تهران را با قطعات ترمز و فیلتراسیون تأمین می‌کرد. مشکل هرگز پیدا
+                  کردن قطعه نبود — اعتماد به آن بود. گواهی‌ها کپی می‌شدند، بچ‌ها با
+                  هم مخلوط می‌شدند و زمان تحویل وعده‌ای بود که کسی نمی‌توانست
+                  بررسی‌اش کند.
                 </p>
                 <p>
-                  Two decades later the model has not changed, only the scale. We audit
-                  manufacturers, verify certification files and consolidate shipments
-                  through our own hubs. What reaches a workshop floor is a part with a
-                  documented history and a schedule that holds.
+                  دو دهه بعد، مدل تغییر نکرده، فقط مقیاس بزرگ‌تر شده است. ما کارخانه‌ها
+                  را بازرسی می‌کنیم، پرونده استانداردها را تأیید می‌کنیم و محموله‌ها را
+                  در هاب‌های خودمان تجمیع می‌کنیم. آنچه به کف کارگاه می‌رسد قطعه‌ای است
+                  با تاریخچه مستند و برنامه‌ای که سر وقت می‌رسد.
                 </p>
                 <p>
-                  Today we supply fleets, service networks and distributors across 38
-                  countries — from single VOR requests to scheduled annual overhaul
-                  programmes.
+                  امروز ناوگان‌ها، شبکه‌های سرویس و توزیع‌کنندگان را در 38 کشور تأمین
+                  می‌کنیم — از یک درخواست فوری VOR تا برنامه‌های سالانه اورهال.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <img src={images.about} alt="Automotive components in a studio setting" loading="lazy" />
+              <img src={images.about} alt="قطعات خودرو در نور استودیویی" loading="lazy" />
             </Reveal>
           </div>
         </div>
@@ -96,9 +96,9 @@ export default function About() {
 
       <section className="section">
         <div className="container">
-          <p className="eyebrow">How we operate</p>
+          <p className="eyebrow">روش کار ما</p>
           <h2 className="title" style={{ marginTop: '1rem', maxWidth: '22ch' }}>
-            Three principles, applied without exception.
+            سه اصل، بدون استثنا.
           </h2>
           <div className="principles">
             {principles.map((principle, index) => (
@@ -124,7 +124,7 @@ export default function About() {
 
           <div style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
             <Link to="/contact" className="btn btn--dark">
-              Work with our desk
+              همکاری با میز تأمین
               <ArrowRight />
             </Link>
           </div>

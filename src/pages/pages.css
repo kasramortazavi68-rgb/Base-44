@@ -175,7 +175,7 @@
   align-items: center;
   gap: 0.55rem;
   padding-bottom: 1.75rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -230,7 +230,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.85rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -276,7 +276,7 @@
   gap: 0.4rem;
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--line-light);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.54rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -320,7 +320,7 @@
 }
 
 .pdp__section h2 {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -350,8 +350,8 @@
 
 .specs dd {
   margin: 0;
-  text-align: right;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  text-align: end;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
 }
 
@@ -365,13 +365,13 @@
 .compat th {
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--line-light);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.52rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--on-light-muted);
-  text-align: left;
+  text-align: start;
 }
 
 .compat td {
@@ -383,7 +383,7 @@
 .compat td:last-child {
   color: var(--on-light-muted);
   font-size: 0.8rem;
-  text-align: right;
+  text-align: end;
 }
 
 .feature-list {
@@ -449,7 +449,7 @@
   border: 1px solid var(--line-dark);
   background: var(--ink);
   color: var(--gold);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   letter-spacing: 0.05em;
 }
@@ -463,7 +463,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem 0.8rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.54rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -527,8 +527,8 @@
 }
 
 .stats-band__item {
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--line-dark);
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--line-dark);
 }
 
 .stats-band__item strong {
@@ -541,7 +541,7 @@
 .stats-band__item span {
   display: block;
   margin-top: 0.35rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.54rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -690,12 +690,12 @@
 .contact__aside {
   display: grid;
   gap: 1.75rem;
-  padding-left: clamp(0rem, 2vw, 2rem);
-  border-left: 1px solid var(--line-light);
+  padding-inline-start: clamp(0rem, 2vw, 2rem);
+  border-inline-start: 1px solid var(--line-light);
 }
 
 .contact__block h3 {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -799,8 +799,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .contact__aside {
-    border-left: 0;
-    padding-left: 0;
+    border-inline-start: 0;
+    padding-inline-start: 0;
     border-top: 1px solid var(--line-light);
     padding-top: 1.75rem;
   }

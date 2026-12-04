@@ -18,7 +18,7 @@ export default function QuoteForm({ product, compact = false }: Props) {
   useEffect(() => {
     if (product) {
       setMessage(
-        `I would like a quotation for ${product}, including availability, lead time and freight to my location.`,
+        `برای ${product} استعلام قیمت دارم؛ لطفاً موجودی، زمان تحویل و هزینه ارسال به شهر من را اعلام کنید.`,
       )
     }
   }, [product])
@@ -46,7 +46,7 @@ export default function QuoteForm({ product, compact = false }: Props) {
       })
       const payload = await response.json().catch(() => ({}))
       if (!response.ok) {
-        setError(payload.error ?? 'We could not send your request. Please try again.')
+        setError(payload.error ?? 'ارسال درخواست انجام نشد. لطفاً دوباره تلاش کنید.')
         setState('error')
         return
       }
@@ -54,7 +54,7 @@ export default function QuoteForm({ product, compact = false }: Props) {
       setState('sent')
       form.reset()
     } catch {
-      setError('Network unavailable. Please try again or call our procurement desk.')
+      setError('ارتباط برقرار نشد. لطفاً دوباره تلاش کنید یا با میز تأمین تماس بگیرید.')
       setState('error')
     }
   }
@@ -65,13 +65,13 @@ export default function QuoteForm({ product, compact = false }: Props) {
         <span className="qform__check">
           <Check size={22} />
         </span>
-        <h3 className="title title--sm">Request received</h3>
+        <h3 className="title title--sm">درخواست دریافت شد</h3>
         <p>
-          A procurement specialist will reply within one business day. Your reference is{' '}
-          <strong>MQ-{reference || '00000000'}</strong>.
+          کارشناس تأمین حداکثر تا یک روز کاری پاسخ می‌دهد. شماره پیگیری شما:{' '}
+          <strong>MR-{reference || '00000000'}</strong>
         </p>
         <button type="button" className="text-link" onClick={() => setState('idle')}>
-          Send another request
+          ارسال درخواست دیگر
         </button>
       </div>
     )
@@ -81,49 +81,49 @@ export default function QuoteForm({ product, compact = false }: Props) {
     <form className={`qform${compact ? ' qform--compact' : ''}`} onSubmit={submit}>
       <div className="qform__grid">
         <label className="field">
-          <span>Name</span>
-          <input name="name" required autoComplete="name" placeholder="Full name" />
+          <span>نام و نام خانوادگی</span>
+          <input name="name" required autoComplete="name" placeholder="نام کامل" />
         </label>
         <label className="field">
-          <span>Company</span>
-          <input name="company" autoComplete="organization" placeholder="Company or workshop" />
+          <span>شرکت / کارگاه</span>
+          <input name="company" autoComplete="organization" placeholder="نام شرکت یا تعمیرگاه" />
         </label>
         <label className="field">
-          <span>Email</span>
-          <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" />
+          <span>ایمیل</span>
+          <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" dir="ltr" />
         </label>
         <label className="field">
-          <span>Phone</span>
-          <input name="phone" autoComplete="tel" placeholder="+49 …" />
+          <span>تلفن</span>
+          <input name="phone" autoComplete="tel" placeholder="0912 …" dir="ltr" />
         </label>
         <label className="field">
-          <span>Part number or VIN</span>
-          <input name="partNumber" placeholder="OEM number / 17-digit VIN" />
+          <span>شماره قطعه یا VIN</span>
+          <input name="partNumber" placeholder="شماره OEM یا VIN هفده‌رقمی" />
         </label>
         <label className="field">
-          <span>Vehicle</span>
-          <input name="vehicle" placeholder="Make, model, year, engine" />
+          <span>خودرو</span>
+          <input name="vehicle" placeholder="برند، مدل، سال ساخت، موتور" />
         </label>
       </div>
 
       <label className="field field--full">
-        <span>Request</span>
+        <span>درخواست</span>
         <textarea
           name="message"
           required
           rows={4}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          placeholder="Describe the part, quantity and delivery location."
+          placeholder="قطعه، تعداد و شهر تحویل را بنویسید."
         />
       </label>
 
       {error && <p className="qform__error">{error}</p>}
 
       <div className="qform__foot">
-        <p className="qform__note mono">Reply within 1 business day · No obligation</p>
+        <p className="qform__note mono">پاسخ در یک روز کاری · بدون تعهد</p>
         <button type="submit" className="btn btn--solid" disabled={state === 'sending'}>
-          {state === 'sending' ? 'Sending…' : 'Send request'}
+          {state === 'sending' ? 'در حال ارسال…' : 'ارسال درخواست'}
           <ArrowRight />
         </button>
       </div>

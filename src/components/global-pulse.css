@@ -40,7 +40,7 @@
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--on-dark);
-  text-align: right;
+  text-align: start;
 }
 
 .pulse__canvas {
@@ -111,7 +111,7 @@
 }
 
 .pulse__label {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;

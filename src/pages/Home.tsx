@@ -6,31 +6,32 @@ import PartFigure from '../components/PartFigure'
 import GlobalPulse from '../components/GlobalPulse'
 import { ArrowRight, Clock, Package, Shield, Truck } from '../components/Icons'
 import { categories, featuredProducts, products } from '../data/products'
+import { company } from '../data/site'
 import { images } from '../data/images'
 import './home.css'
 
 const features = [
-  { icon: <Package />, title: '12,000+ references', note: 'Stocked across three consolidation hubs' },
-  { icon: <Clock />, title: '24/7 specialist desk', note: 'Technical procurement, not a call centre' },
-  { icon: <Truck />, title: 'Dispatch in 24 hours', note: 'On every stocked line, worldwide' },
-  { icon: <Shield />, title: 'OEM & aftermarket', note: 'Full traceability on every consignment' },
+  { icon: <Package />, title: '12,000+ مرجع کالا', note: 'موجود در سه هاب تجمیع' },
+  { icon: <Clock />, title: 'پشتیبانی تخصصی 24/7', note: 'تأمین فنی، نه مرکز تماس' },
+  { icon: <Truck />, title: 'ارسال در 24 ساعت', note: 'برای همه اقلام موجود، در سراسر کشور' },
+  { icon: <Shield />, title: 'اصلی و مشابه', note: 'قابلیت ردیابی کامل هر محموله' },
 ]
 
 const segments = [
   {
-    title: 'For fleets',
-    text: 'Scheduled overhaul kits, consolidated invoicing and VOR priority handling across mixed-brand fleets.',
-    meta: 'Minimum downtime',
+    title: 'برای ناوگان‌ها',
+    text: 'کیت‌های سرویس دوره‌ای، صورت‌حساب تجمیعی و اولویت‌بندی VOR برای ناوگان‌های چندبرندی.',
+    meta: 'کمترین توقف',
   },
   {
-    title: 'For workshops',
-    text: 'Next-day consumables, technical fitment data and a core exchange programme that keeps bays turning.',
-    meta: 'Predictable supply',
+    title: 'برای تعمیرگاه‌ها',
+    text: 'اقلام مصرفی روز بعد، اطلاعات فنی نصب و برنامه تعویض قطعه فرسوده که چرخه کارگاه را حفظ می‌کند.',
+    meta: 'تأمین قابل پیش‌بینی',
   },
   {
-    title: 'For private owners',
-    text: 'Fitment verified against the VIN before dispatch — original and equivalent parts with documented origin.',
-    meta: 'Exact fitment',
+    title: 'برای مالکان شخصی',
+    text: 'تطابق قطعه پیش از ارسال با VIN بررسی می‌شود — قطعات اصلی و معادل با منشأ مستند.',
+    meta: 'تطابق دقیق',
   },
 ]
 
@@ -48,27 +49,27 @@ export default function Home() {
 
         <div className="hero__inner container">
           <div className="hero__top">
-            <p className="eyebrow">Est. 2004 · Hamburg · Worldwide supply</p>
+            <p className="eyebrow">از 2004 · تهران · تأمین سراسر کشور</p>
           </div>
 
           <div className="hero__main">
             <h1 className="hero__title">
-              <span>Precision</span>
-              <span className="hero__title-indent">imported.</span>
+              <span>قطعه درست،</span>
+              <span className="hero__title-indent">در زمان درست.</span>
             </h1>
 
             <div className="hero__aside">
               <p className="hero__lead">
-                Engineered components for the people who keep vehicles moving.
-                Sourced from certified manufacturers, delivered without interruption.
+                قطعات مهندسی‌شده برای کسانی که خودروها را در حرکت نگه می‌دارند.
+                تأمین از سازندگان معتبر، تحویل بدون وقفه.
               </p>
               <div className="hero__actions">
                 <Link to="/catalog" className="btn btn--solid">
-                  Browse the catalogue
+                  مشاهده کاتالوگ
                   <ArrowRight />
                 </Link>
                 <Link to="/contact" className="btn btn--ghost">
-                  Request a quote
+                  درخواست استعلام
                 </Link>
               </div>
             </div>
@@ -78,28 +79,28 @@ export default function Home() {
             <ul className="hero__facts">
               <li>
                 <strong>12,000+</strong>
-                <span className="mono">references</span>
+                <span className="mono">مرجع کالا</span>
               </li>
               <li>
                 <strong>38</strong>
-                <span className="mono">countries</span>
+                <span className="mono">کشور</span>
               </li>
               <li>
                 <strong>24 h</strong>
-                <span className="mono">dispatch</span>
+                <span className="mono">ارسال</span>
               </li>
             </ul>
             <span className="hero__scroll mono">
-              Scroll
+              اسکرول
               <i aria-hidden="true" />
             </span>
           </div>
         </div>
 
         <div className="hero__rail" aria-hidden="true">
-          <span>Trusted people move big things</span>
+          <span>اعتماد صنعت، در مسیر حرکت</span>
           <i />
-          <span>Driving the economy forward</span>
+          <span>پیشران اقتصاد</span>
         </div>
       </section>
 
@@ -111,15 +112,15 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Principal categories</p>
+              <p className="eyebrow">دسته‌بندی‌های اصلی</p>
               <h2 className="title categories__title">
-                Built around what
+                بر پایه آنچه
                 <br />
-                fails first.
+                زودتر از کار می‌افتد.
               </h2>
             </div>
             <Link to="/catalog" className="text-link">
-              Explore the catalogue
+              مشاهده کاتالوگ
               <ArrowRight size={14} />
             </Link>
           </div>
@@ -134,7 +135,7 @@ export default function Home() {
                       label={category.name}
                       index={`${category.count} REFS`}
                     />
-                    <span className="catcard__count mono">{category.count} refs</span>
+                    <span className="catcard__count mono">{category.count} مرجع</span>
                   </div>
                   <div className="catcard__body">
                     <h3>{category.name}</h3>
@@ -150,7 +151,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="strip" aria-label="Service standards">
+      <section className="strip" aria-label="استانداردهای خدمات">
         <div className="container strip__grid">
           {features.map((feature, index) => (
             <Reveal key={feature.title} delay={index * 80} className="strip__item">
@@ -168,16 +169,16 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Engineering gallery</p>
+              <p className="eyebrow">گالری مهندسی</p>
               <h2 className="title">
-                Components worth
+                قطعاتی که
                 <br />
-                specifying by name.
+                با نام مشخص می‌شوند.
               </h2>
             </div>
             <p className="gallery__note">
-              Every reference is documented — material, tolerance, certification and
-              origin — before it enters the catalogue.
+              هر مرجع پیش از ورود به کاتالوگ مستند می‌شود — متریال، تلرانس، استاندارد
+              و منشأ.
             </p>
           </div>
 
@@ -196,11 +197,11 @@ export default function Home() {
 
           <div className="gallery__foot">
             <Link to="/catalog" className="btn btn--dark">
-              View the full catalogue
+              مشاهده کاتالوگ کامل
               <ArrowRight />
             </Link>
             <span className="mono gallery__foot-note">
-              {products.length} references published · 12,000+ available on request
+              {products.length} مرجع منتشرشده · بیش از 12,000 قلم قابل تأمین
             </span>
           </div>
         </div>
@@ -209,13 +210,13 @@ export default function Home() {
       <section className="section section--warm solutions">
         <div className="container solutions__inner">
           <div className="solutions__content">
-            <p className="eyebrow">Built for every operation</p>
+            <p className="eyebrow">برای هر نوع کسب‌وکار</p>
             <h2 className="title solutions__title">
-              One industry.
+              یک صنعت.
               <br />
-              Different tasks.
+              کارهای متفاوت.
               <br />
-              One partner.
+              یک شریک.
             </h2>
             <ul className="solutions__list">
               {segments.map((segment, index) => (
@@ -234,10 +235,10 @@ export default function Home() {
           </div>
 
           <div className="solutions__media">
-            <img src={images.workshop} alt="Technician working on a commercial vehicle" loading="lazy" />
+            <img src={images.workshop} alt="تکنسین در حال کار روی یک خودروی تجاری" loading="lazy" />
             <div className="solutions__caption">
-              <span className="mono">Field note</span>
-              <p>VOR handling on a 14-vehicle municipal fleet, resolved in 36 hours.</p>
+              <span className="mono">یادداشت میدانی</span>
+              <p>رسیدگی VOR برای ناوگان شهرداری با 14 خودرو، در 36 ساعت.</p>
             </div>
           </div>
         </div>
@@ -252,25 +253,25 @@ export default function Home() {
         <div className="cta-band__scrim" aria-hidden="true" />
         <div className="container cta-band__inner">
           <div>
-            <p className="eyebrow">Procurement desk</p>
+            <p className="eyebrow">میز تأمین</p>
             <h2 className="display cta-band__title">
-              Need a part
+              قطعه لازم دارید
               <br />
-              without downtime?
+              بدون توقف کار؟
             </h2>
           </div>
           <div className="cta-band__aside">
             <p>
-              Send the part number or VIN. We confirm fitment, availability and freight
-              — usually within one business day.
+              شماره قطعه یا VIN را بفرستید. تطابق، موجودی و هزینه ارسال را معمولاً در
+              یک روز کاری تأیید می‌کنیم.
             </p>
             <div className="cta-band__actions">
               <Link to="/contact" className="btn btn--solid">
-                Start a request
+                شروع درخواست
                 <ArrowRight />
               </Link>
-              <a href="tel:+494020004488" className="btn btn--ghost">
-                +49 40 2000 4488
+              <a href={company.phoneHref} className="btn btn--ghost">
+                {company.phone}
               </a>
             </div>
           </div>
