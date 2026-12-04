@@ -402,7 +402,7 @@ export default function PartFigure({ kind, label, index = 'FIG. 01' }: Props) {
         {index}
       </text>
       <text x="382" y="16" textAnchor="end" {...mono} fontSize="7">
-        MERIDIAN
+        TAZARI
       </text>
     </svg>
   )

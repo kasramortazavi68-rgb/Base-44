@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo'
+import OriginFlags from './OriginFlags'
 import { ArrowRight, Close, Menu, Phone } from './Icons'
 import { company, nav } from '../data/site'
 import './header.css'
@@ -53,6 +54,7 @@ export default function Header() {
           </nav>
 
           <div className="site-header__actions">
+            <OriginFlags />
             <a className="site-header__phone" href={company.phoneHref}>
               <Phone size={14} />
               <span>{company.phone}</span>
@@ -89,6 +91,7 @@ export default function Header() {
             ))}
           </ul>
           <div className="mobile-nav__foot">
+            <OriginFlags />
             <a href={company.phoneHref}>{company.phone}</a>
             <a href={`mailto:${company.email}`}>{company.email}</a>
             <span className="mono">{company.address}</span>

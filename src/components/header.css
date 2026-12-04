@@ -32,11 +32,28 @@
   flex-shrink: 0;
 }
 
-.logo__mark {
-  width: 30px;
-  height: 30px;
-  color: var(--gold);
+.logo__plate {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  background: var(--ivory);
+  border: 1px solid rgba(197, 179, 88, 0.55);
+  overflow: hidden;
   flex-shrink: 0;
+  transition: border-color 0.3s var(--ease);
+}
+
+.logo:hover .logo__plate {
+  border-color: var(--gold);
+}
+
+.logo__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .logo__type {
@@ -60,13 +77,58 @@
   color: var(--gold);
 }
 
-.logo--large .logo__mark {
-  width: 42px;
-  height: 42px;
+.logo--large .logo__plate {
+  width: 76px;
+  height: 76px;
+  padding: 5px;
 }
 
 .logo--large .logo__name {
   font-size: 1.4rem;
+}
+
+/* ---------- origin mark (Iran ← China) ---------- */
+
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(197, 179, 88, 0.28);
+  border-radius: 999px;
+  background: rgba(253, 252, 251, 0.04);
+  color: var(--ivory);
+}
+
+.origin__flag {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(197, 179, 88, 0.4);
+  flex-shrink: 0;
+}
+
+.origin__flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.origin__arrow {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.origin__label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+  color: rgba(253, 252, 251, 0.72);
+  white-space: nowrap;
 }
 
 /* ---------- nav ---------- */
@@ -269,9 +331,29 @@
   }
 }
 
+.mobile-nav__foot .origin {
+  align-self: flex-start;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .site-header__actions .origin__label {
+    display: none;
+  }
+  .site-header__actions .origin {
+    padding: 0.4rem 0.5rem;
+    gap: 0.3rem;
+  }
+}
+
 @media (max-width: 640px) {
   .site-header__inner {
     height: 68px;
+  }
+  .logo__plate {
+    width: 38px;
+    height: 38px;
+    padding: 2px;
   }
   .logo__name {
     font-size: 0.92rem;

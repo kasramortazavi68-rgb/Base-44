@@ -3,52 +3,47 @@ import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import { ArrowRight } from '../components/Icons'
 import { stats } from '../data/products'
-import { images } from '../data/images'
+import { coverage } from '../data/site'
 import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
-const principles = [
-  {
-    title: 'پیش از فهرست شدن، تأیید می‌شود',
-    text: 'هر تأمین‌کننده پیش از ورود حتی یک مرجع به کاتالوگ، بازرسی کارخانه، بررسی استانداردها و آزمون نمونه اول را می‌گذراند.',
-  },
-  {
-    title: 'مستند، نه ادعا',
-    text: 'شماره بچ، گواهی متریال و برگه آزمون همراه کالا می‌آید. قطعه‌ای که قابل ردیابی نباشد ارسال نمی‌شود.',
-  },
-  {
-    title: 'یک میز پاسخگو',
-    text: 'تأمین، حمل، ترخیص و گارانتی زیر یک تیم است — تا هیچ‌کس مجبور نباشد تأخیر را برای سه تأمین‌کننده مختلف توضیح دهد.',
-  },
-]
-
 const timeline = [
-  { year: '2004', title: 'تأسیس در تهران', text: 'دو مهندس تأمین، یک انبار گمرکی و یک تأمین‌کننده اروپایی.' },
-  { year: '2009', title: 'نخستین کریدور آسیای شرقی', text: 'رابطه مستقیم با سازندگان ژاپنی و کره‌ای برقرار شد.' },
-  { year: '2014', title: 'هاب تجمیع دبی', text: 'هاب دوم برای کوتاه‌کردن زمان تحویل در خلیج فارس و شرق آفریقا.' },
-  { year: '2019', title: 'برنامه تعمیرگاه‌ها', text: 'تطابق تأییدشده با VIN و اقلام مصرفی روز بعد برای شبکه‌های سرویس مستقل.' },
-  { year: '2024', title: 'دفتر تأمین شانگهای', text: 'بازرسی و آزمون نمونه اول در مبدأ، پیش از بارگیری.' },
+  {
+    year: '۱۳۵۳',
+    title: 'آغاز در راسته واردات',
+    text: 'حاج فتح‌الله طزری واردات و پخش لوازم یدکی از ژاپن و تایوان را آغاز کرد؛ این مجموعه نخستین واردکننده اجناس تایوانی در بازار ایران است.',
+  },
+  {
+    year: '۱۳۷۴',
+    title: 'ادامه با نسل دوم',
+    text: 'امیر، ناصر و منصور طزری کار را ادامه دادند و شبکه توزیع مجموعه را در سراسر کشور گسترش دادند.',
+  },
+  {
+    year: 'امروز',
+    title: 'چهار شعبه، چهل نماینده',
+    text: 'شعب مجموعه در بازار تهران به چهار شعبه رسیده و ۴۰ نماینده فروش در تمام استان‌ها کالا را توزیع می‌کنند.',
+  },
 ]
 
 export default function About() {
-  usePageTitle('درباره ما — واردات قطعات خودرو مریدیان')
+  usePageTitle('درباره ما — بازرگانی طزری')
 
   return (
     <>
       <PageHero
-        eyebrow="درباره مریدیان"
+        eyebrow="درباره طزری"
         title={
           <>
-            واردات،
+            از یک راسته،
             <br />
-            یک تخصص.
+            تا چهار شعبه.
           </>
         }
-        lead="از سال 2004 یک خانه تأمین را حول یک ایده ساخته‌ایم: یک قطعه فقط به اندازه مستندات و برنامه زمانی پشت آن ارزش دارد."
+        lead="فعالیت بازرگانی طزری از سال ۱۳۵۳ در راسته واردات و پخش لوازم یدکی آغاز شد؛ امروز واردکننده قطعات خودروهای چینی و مونتاژی با چهار شعبه در بازار تهران هستیم."
         meta={[
-          { label: 'تأسیس', value: 'تهران، 2004' },
-          { label: 'تیم', value: '64 متخصص' },
-          { label: 'هاب‌ها', value: 'تهران · دبی · شانگهای' },
+          { label: 'آغاز فعالیت', value: '۱۳۵۳' },
+          { label: 'شعبه', value: '۴ در بازار تهران' },
+          { label: 'نماینده فروش', value: '۴۰ در سراسر کشور' },
         ]}
       />
 
@@ -58,26 +53,29 @@ export default function About() {
             <Reveal>
               <div className="about-body">
                 <p>
-                  مریدیان کار خود را با یک میز تأمین دو نفره آغاز کرد که تعمیرگاه‌های
-                  تهران را با قطعات ترمز و فیلتراسیون تأمین می‌کرد. مشکل هرگز پیدا
-                  کردن قطعه نبود — اعتماد به آن بود. گواهی‌ها کپی می‌شدند، بچ‌ها با
-                  هم مخلوط می‌شدند و زمان تحویل وعده‌ای بود که کسی نمی‌توانست
-                  بررسی‌اش کند.
+                  فعالیت این مجموعه از سال ۱۳۵۳ به وسیله حاج فتح‌الله طزری در راسته
+                  واردات و پخش لوازم یدکی آغاز شد؛ ابتدا با واردات قطعات از ژاپن و
+                  تایوان به ایران. بازرگانی طزری نخستین واردکننده اجناس تایوانی در
+                  بازار ایران است.
                 </p>
                 <p>
-                  دو دهه بعد، مدل تغییر نکرده، فقط مقیاس بزرگ‌تر شده است. ما کارخانه‌ها
-                  را بازرسی می‌کنیم، پرونده استانداردها را تأیید می‌کنیم و محموله‌ها را
-                  در هاب‌های خودمان تجمیع می‌کنیم. آنچه به کف کارگاه می‌رسد قطعه‌ای است
-                  با تاریخچه مستند و برنامه‌ای که سر وقت می‌رسد.
+                  از سال ۱۳۷۴ فرزندان او — امیر، ناصر و منصور طزری — این مسیر را
+                  ادامه دادند و در همین دوره تعداد شعب مجموعه در بازار تهران به چهار
+                  شعبه افزایش پیدا کرد.
                 </p>
                 <p>
-                  امروز ناوگان‌ها، شبکه‌های سرویس و توزیع‌کنندگان را در 38 کشور تأمین
-                  می‌کنیم — از یک درخواست فوری VOR تا برنامه‌های سالانه اورهال.
+                  امروز تمرکز ما واردات قطعات خودروهای چینی و مونتاژی است: مزدا، کارا،
+                  کاپرا، وینگل، پیکاپ، ماکسیما، فیدلیتی، دیگنیتی، ریسپکت، لاماری و
+                  کلوت. نخستین واردکننده قطعات فیدلیتی و دیگنیتی در بازار ایران
+                  هستیم و نمایندگی انحصاری VERTEX PART را در ایران داریم.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <img src={images.about} alt="قطعات خودرو در نور استودیویی" loading="lazy" />
+              <figure className="brand-crest">
+                <img src="/brand/tazari-crest.jpg" alt="نشان بازرگانی طزری" loading="lazy" />
+                <figcaption className="mono">نشان بازرگانی طزری · از ۱۳۵۳</figcaption>
+              </figure>
             </Reveal>
           </div>
         </div>
@@ -96,19 +94,12 @@ export default function About() {
 
       <section className="section">
         <div className="container">
-          <p className="eyebrow">روش کار ما</p>
-          <h2 className="title" style={{ marginTop: '1rem', maxWidth: '22ch' }}>
-            سه اصل، بدون استثنا.
+          <p className="eyebrow">تاریخچه</p>
+          <h2 className="title" style={{ marginTop: '1rem', maxWidth: '20ch' }}>
+            سه نسل،
+            <br />
+            یک راسته.
           </h2>
-          <div className="principles">
-            {principles.map((principle, index) => (
-              <Reveal key={principle.title} className="principle" delay={index * 80}>
-                <span className="mono">0{index + 1}</span>
-                <h3>{principle.title}</h3>
-                <p>{principle.text}</p>
-              </Reveal>
-            ))}
-          </div>
 
           <ul className="timeline">
             {timeline.map((entry, index) => (
@@ -121,6 +112,63 @@ export default function About() {
               </Reveal>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="section section--warm">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">پوشش خودرویی</p>
+              <h2 className="title">
+                قطعات برای خودروهای
+                <br />
+                چینی و مونتاژی.
+              </h2>
+            </div>
+            <p className="gallery__note">
+              نخستین واردکننده قطعات فیدلیتی و دیگنیتی در بازار ایران — با تأمین
+              مستقیم از چین.
+            </p>
+          </div>
+
+          <ul className="coverage">
+            {coverage.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="agency">
+            <div className="agency__body">
+              <p className="eyebrow">نمایندگی انحصاری در ایران</p>
+              <h2 className="title agency__title">VERTEX PART</h2>
+              <p>
+                نماینده انحصاری VERTEX PART در ایران؛ شامل مجموعه کامل لنت‌های ترمز و
+                فن‌های کلاچ برای انواع خودروهای چینی و مونتاژی.
+              </p>
+              <p className="agency__note">
+                کلیه محصولات این برندها با گارانتی و وارانتی ارائه می‌شوند.
+              </p>
+            </div>
+            <ul className="agency__list">
+              <li>
+                <span className="mono">01</span>
+                مجموعه کامل لنت‌های ترمز
+              </li>
+              <li>
+                <span className="mono">02</span>
+                فن‌های کلاچ انواع خودرو
+              </li>
+              <li>
+                <span className="mono">03</span>
+                گارانتی و وارانتی محصولات
+              </li>
+            </ul>
+          </div>
 
           <div style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
             <Link to="/contact" className="btn btn--dark">

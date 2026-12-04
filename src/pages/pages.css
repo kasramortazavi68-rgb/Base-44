@@ -833,3 +833,171 @@
     font-size: 2.4rem;
   }
 }
+
+/* ---------------- brand crest ---------------- */
+
+.brand-crest {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  background: #ffffff;
+  border: 1px solid var(--ivory-line);
+}
+
+.brand-crest img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand-crest figcaption {
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  color: var(--on-light-muted);
+  text-align: center;
+}
+
+/* ---------------- coverage ---------------- */
+
+.coverage {
+  list-style: none;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  border-top: 1px solid var(--line-light);
+}
+
+.coverage li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 0.92rem;
+  color: #3a3733;
+}
+
+/* ---------------- exclusive agency ---------------- */
+
+.agency {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.agency .title {
+  color: var(--on-dark);
+}
+
+.agency__title {
+  margin: 0.9rem 0 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+.agency__body > p {
+  max-width: 48ch;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--on-dark-muted);
+}
+
+.agency__body .agency__note {
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: 0.82rem;
+}
+
+.agency__list {
+  list-style: none;
+  margin: 0;
+  padding-inline-start: clamp(1rem, 2vw, 2rem);
+  border-inline-start: 1px solid rgba(197, 179, 88, 0.22);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.agency__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.agency__list .mono {
+  font-size: 0.56rem;
+  color: var(--gold);
+}
+
+/* ---------------- branches ---------------- */
+
+.branches {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.branch-grid {
+  list-style: none;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.branch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.branch .mono {
+  font-size: 0.56rem;
+  color: var(--gold);
+}
+
+.branch strong {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.branch span:last-child {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--on-light-muted);
+}
+
+.brandcard__badge {
+  align-self: flex-start;
+  padding: 0.32rem 0.6rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 960px) {
+  .agency {
+    grid-template-columns: 1fr;
+  }
+  .agency__list {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-top: 1px solid rgba(197, 179, 88, 0.22);
+    padding-top: 1.25rem;
+  }
+  .branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+}

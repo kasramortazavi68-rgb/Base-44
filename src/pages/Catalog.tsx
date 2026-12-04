@@ -9,7 +9,7 @@ import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Catalog() {
-  usePageTitle('کاتالوگ — واردات قطعات خودرو مریدیان')
+  usePageTitle('کاتالوگ — بازرگانی طزری')
 
   const [params, setParams] = useSearchParams()
   const category = params.get('category') ?? 'all'

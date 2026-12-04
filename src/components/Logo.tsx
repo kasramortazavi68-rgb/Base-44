@@ -2,14 +2,13 @@ import { Link } from 'react-router-dom'
 
 export default function Logo({ large = false }: { large?: boolean }) {
   return (
-    <Link to="/" className={`logo${large ? ' logo--large' : ''}`} aria-label="مریدیان — خانه">
-      <svg className="logo__mark" viewBox="0 0 36 36" aria-hidden="true">
-        <path d="M6 28V8l12 13L30 8v20" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M6 33h24" stroke="currentColor" strokeWidth="1.6" opacity="0.45" />
-      </svg>
+    <Link to="/" className={`logo${large ? ' logo--large' : ''}`} aria-label="بازرگانی طزری — خانه">
+      <span className="logo__plate">
+        <img src="/brand/tazari-trading.jpg" alt="" />
+      </span>
       <span className="logo__type">
-        <span className="logo__name">MERIDIAN</span>
-        <span className="logo__sub">واردات قطعات خودرو</span>
+        <span className="logo__name">TAZARI</span>
+        <span className="logo__sub">بازرگانی و واردات قطعات</span>
       </span>
     </Link>
   )

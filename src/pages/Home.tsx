@@ -49,7 +49,7 @@ export default function Home() {
 
         <div className="hero__inner container">
           <div className="hero__top">
-            <p className="eyebrow">از 2004 · تهران · تأمین سراسر کشور</p>
+            <p className="eyebrow">از ۱۳۵۳ · واردات از چین · بازار تهران</p>
           </div>
 
           <div className="hero__main">
@@ -60,8 +60,8 @@ export default function Home() {
 
             <div className="hero__aside">
               <p className="hero__lead">
-                قطعات مهندسی‌شده برای کسانی که خودروها را در حرکت نگه می‌دارند.
-                تأمین از سازندگان معتبر، تحویل بدون وقفه.
+                قطعات خودروهای چینی و مونتاژی — از فیدلیتی و دیگنیتی تا مزدا و کارا —
+                با تأمین مستقیم از چین و تحویل بدون وقفه.
               </p>
               <div className="hero__actions">
                 <Link to="/catalog" className="btn btn--solid">
@@ -78,16 +78,16 @@ export default function Home() {
           <div className="hero__foot">
             <ul className="hero__facts">
               <li>
-                <strong>12,000+</strong>
-                <span className="mono">مرجع کالا</span>
+                <strong>۱۳۵۳</strong>
+                <span className="mono">سال آغاز</span>
               </li>
               <li>
-                <strong>38</strong>
-                <span className="mono">کشور</span>
+                <strong>۴</strong>
+                <span className="mono">شعبه</span>
               </li>
               <li>
-                <strong>24 h</strong>
-                <span className="mono">ارسال</span>
+                <strong>۴۰</strong>
+                <span className="mono">نماینده فروش</span>
               </li>
             </ul>
             <span className="hero__scroll mono">

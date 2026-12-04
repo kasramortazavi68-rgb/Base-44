@@ -4,7 +4,7 @@ import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function NotFound() {
-  usePageTitle('یافت نشد — واردات قطعات خودرو مریدیان')
+  usePageTitle('یافت نشد — بازرگانی طزری')
 
   return (
     <section className="notfound">

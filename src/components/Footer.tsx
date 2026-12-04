@@ -14,8 +14,8 @@ export default function Footer() {
         <div className="footer__brand">
           <Logo large />
           <p>
-            واردات، تأمین و توزیع بین‌المللی قطعات، لوازم جانبی و تجهیزات کارگاهی
-            خودرو برای خریداران حرفه‌ای.
+            بازرگانی طزری از سال ۱۳۵۳ در واردات و پخش لوازم یدکی خودرو فعال است؛ امروز
+            واردکننده قطعات خودروهای چینی و مونتاژی با چهار شعبه در بازار تهران.
           </p>
           <Link to="/contact" className="btn btn--solid footer__cta">
             شروع درخواست تأمین
@@ -87,14 +87,14 @@ export default function Footer() {
 
       <div className="footer-signoff">
         <div className="footer-signoff__word" aria-hidden="true">
-          MERIDIAN
+          TAZARI
         </div>
         <div className="footer-signoff__overlay container">
           <div className="footer-signoff__meta">
-            <span className="mono">حرکت ادامه دارد.</span>
+            <span className="mono">از ۱۳۵۳ · حرکت ادامه دارد.</span>
             <p>
-              تأمین، واردات و تحویل قطعات مهندسی‌شده — از سازندگان معتبر تا کف کارگاه
-              شما.
+              واردات مستقیم از چین و توزیع در سراسر کشور — از بازار امیرکبیر تا کف
+              کارگاه شما.
             </p>
           </div>
           <button type="button" className="dial" onClick={scrollTop} aria-label="بازگشت به بالا">

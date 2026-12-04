@@ -94,7 +94,26 @@ export const categories: Category[] = [
   },
 ]
 
-export const brands = [
+export type Brand = {
+  name: string
+  country: string
+  since: string
+  focus: string
+  note: string
+  mark: string
+  exclusive?: boolean
+}
+
+export const brands: Brand[] = [
+  {
+    name: 'VERTEX PART',
+    country: 'چین',
+    since: '—',
+    focus: 'لنت ترمز و فن کلاچ',
+    note: 'نمایندگی انحصاری در ایران؛ مجموعه کامل لنت‌های ترمز و فن‌های کلاچ با گارانتی و وارانتی.',
+    mark: 'VP',
+    exclusive: true,
+  },
   {
     name: 'Kessler Automotive',
     country: 'آلمان',
@@ -568,8 +587,8 @@ export const getCategory = (slug: string) => categories.find((c) => c.slug === s
 export const featuredProducts = products.filter((p) => p.featured)
 
 export const stats = [
-  { value: '12,000+', label: 'مرجع کالا در انبار' },
-  { value: '38', label: 'کشور تأمین‌شده' },
-  { value: '240+', label: 'تأمین‌کننده معتبر' },
-  { value: '24 h', label: 'ارسال برای اقلام موجود' },
+  { value: '۱۳۵۳', label: 'سال آغاز فعالیت' },
+  { value: '۴', label: 'شعبه در بازار تهران' },
+  { value: '۴۰', label: 'نماینده فروش در کشور' },
+  { value: '۲۰+', label: 'مدل خودروی تحت پوشش' },
 ]

@@ -1,13 +1,14 @@
 import { useSearchParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import QuoteForm from '../components/QuoteForm'
+import Reveal from '../components/Reveal'
 import { Mail, Pin } from '../components/Icons'
-import { company } from '../data/site'
+import { branches, company } from '../data/site'
 import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Contact() {
-  usePageTitle('تماس — واردات قطعات خودرو مریدیان')
+  usePageTitle('تماس — بازرگانی طزری')
   const [params] = useSearchParams()
   const product = params.get('product') ?? undefined
 
@@ -78,6 +79,31 @@ export default function Contact() {
               <span className="mono">شناسه ملی 1400 44 22 906 · شماره ثبت 118 442</span>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="branches">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">شعبه‌ها</p>
+              <h2 className="title">چهار شعبه در بازار تهران.</h2>
+            </div>
+            <p className="gallery__note">
+              دفتر مرکزی در میرداماد است و ۴۰ نماینده فروش، کالا را در تمام استان‌ها
+              توزیع می‌کنند.
+            </p>
+          </div>
+
+          <ul className="branch-grid">
+            {branches.map((branch, index) => (
+              <Reveal as="li" key={branch.name} className="branch" delay={index * 60}>
+                <span className="mono">0{index + 1}</span>
+                <strong>{branch.name}</strong>
+                <span>{branch.address}</span>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
     </>

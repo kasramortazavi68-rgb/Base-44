@@ -40,7 +40,7 @@ const process = [
 ]
 
 export default function Services() {
-  usePageTitle('خدمات — واردات قطعات خودرو مریدیان')
+  usePageTitle('خدمات — بازرگانی طزری')
 
   return (
     <>

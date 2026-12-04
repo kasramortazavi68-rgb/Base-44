@@ -13,7 +13,7 @@ export default function ProductDetail() {
   const { slug } = useParams()
   const product = slug ? getProduct(slug) : undefined
   usePageTitle(
-    product ? `${product.name} — واردات قطعات خودرو مریدیان` : 'یافت نشد — مریدیان',
+    product ? `${product.name} — بازرگانی طزری` : 'یافت نشد — طزری',
   )
 
   if (!product) return <NotFound />

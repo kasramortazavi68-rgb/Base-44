@@ -5,7 +5,7 @@ import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Brands() {
-  usePageTitle('برندها — واردات قطعات خودرو مریدیان')
+  usePageTitle('برندها — بازرگانی طزری')
 
   return (
     <>
@@ -18,11 +18,11 @@ export default function Brands() {
             معتبر.
           </>
         }
-        lead="هیچ برندی پیش از بازرسی کارخانه، پرونده استانداردها و قابلیت ردیابی بچ‌ها در فهرست ما قرار نمی‌گیرد. در حال حاضر هفت خانه تولیدی نمایندگی رسمی دارند."
+        lead="نماینده انحصاری VERTEX PART در ایران هستیم و قطعات خودروهای چینی و مونتاژی را با گارانتی و وارانتی از سازندگان معتبر تأمین می‌کنیم."
         meta={[
-          { label: 'سازندگان', value: '7 نمایندگی رسمی' },
-          { label: 'بازرسی', value: 'سالانه، در محل' },
-          { label: 'مستندات', value: 'IATF · ECE · TÜV' },
+          { label: 'نمایندگی انحصاری', value: 'VERTEX PART' },
+          { label: 'منشأ واردات', value: 'چین' },
+          { label: 'گارانتی', value: 'کلیه محصولات' },
         ]}
       />
 
@@ -33,9 +33,10 @@ export default function Brands() {
               <Reveal key={brand.name} delay={index * 60} className="brandcard">
                 <span className="brandcard__mark">{brand.mark}</span>
                 <h3>{brand.name}</h3>
+                {brand.exclusive && <span className="brandcard__badge mono">نمایندگی انحصاری</span>}
                 <div className="brandcard__meta">
                   <span>{brand.country}</span>
-                  <span>از سال {brand.since}</span>
+                  {brand.since !== '—' && <span>از سال {brand.since}</span>}
                   <span>{brand.focus}</span>
                 </div>
                 <p>{brand.note}</p>
