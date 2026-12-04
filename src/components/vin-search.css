@@ -1,0 +1,123 @@
+.searchslot {
+  position: relative;
+  z-index: 6;
+  margin-top: clamp(-3.2rem, -5vw, -4.5rem);
+}
+
+.searchbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0.55rem 0.55rem 0.9rem;
+  background: var(--ivory);
+  border: 1px solid rgba(14, 14, 14, 0.08);
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.55);
+}
+
+.searchbar__tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding-right: 0.9rem;
+  border-right: 1px solid var(--line-light);
+}
+
+.searchbar__tabs button {
+  padding: 0.6rem 0.85rem;
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--on-light-muted);
+  cursor: pointer;
+  transition: color 0.3s var(--ease), background 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.searchbar__tabs button:hover {
+  color: var(--ink);
+}
+
+.searchbar__tabs button.is-active {
+  color: var(--ink);
+  border-color: var(--line-light);
+  background: var(--ivory-warm);
+}
+
+.searchbar__field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: var(--on-light-muted);
+}
+
+.searchbar__field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.searchbar__field input::placeholder {
+  color: #9c968c;
+}
+
+.searchbar__field input:focus {
+  outline: none;
+}
+
+.searchbar__field:focus-within {
+  color: var(--gold);
+}
+
+.searchbar__count {
+  font-size: 0.58rem;
+  color: #a8a29a;
+  letter-spacing: 0.1em;
+}
+
+.searchbar__submit {
+  padding-inline: 1.4rem;
+  white-space: nowrap;
+}
+
+.searchbar__note {
+  margin-top: 0.85rem;
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  color: var(--on-light-muted);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .searchbar {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  .searchbar__tabs {
+    border-right: 0;
+    padding-right: 0;
+    border-bottom: 1px solid var(--line-light);
+    padding-bottom: 0.4rem;
+  }
+  .searchbar__field {
+    padding-inline: 0.4rem;
+  }
+  .searchbar__submit {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .searchbar__note {
+    text-align: left;
+  }
+}

@@ -1,0 +1,126 @@
+.qform {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.qform__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field > span {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--on-light-muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.85rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 0.98rem;
+  color: var(--ink);
+  transition: border-color 0.35s var(--ease);
+  resize: vertical;
+}
+
+.field textarea {
+  padding: 0.6rem 0;
+  line-height: 1.55;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a8a29a;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+.qform__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.qform__note {
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--on-light-muted);
+}
+
+.qform__error {
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(160, 62, 42, 0.4);
+  background: rgba(160, 62, 42, 0.06);
+  color: #8c3a27;
+  font-size: 0.85rem;
+}
+
+.qform--done {
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border: 1px solid var(--line-light);
+  background: var(--ivory);
+}
+
+.qform__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.qform--done p {
+  color: var(--on-light-muted);
+  max-width: 44ch;
+}
+
+.qform--done strong {
+  color: var(--ink);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .qform__grid {
+    grid-template-columns: 1fr;
+  }
+  .qform__foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .qform__foot .btn {
+    justify-content: space-between;
+  }
+}
