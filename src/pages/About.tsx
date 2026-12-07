@@ -73,7 +73,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={120}>
               <figure className="brand-crest">
-                <img src="/brand/tazari-crest.jpg" alt="نشان بازرگانی طزری" loading="lazy" />
+                <img src="/brand/tazari-crest-gold.png" alt="نشان بازرگانی طزری" loading="lazy" />
                 <figcaption className="mono">نشان بازرگانی طزری · از ۱۳۵۳</figcaption>
               </figure>
             </Reveal>

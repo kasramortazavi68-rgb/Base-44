@@ -68,10 +68,10 @@
 .page-hero__flags {
   position: absolute;
   inset-inline-end: 7%;
-  top: 18%;
+  top: 16%;
   display: inline-flex;
-  opacity: 0.24;
-  animation: heroFlags 20s ease-in-out infinite;
+  opacity: 0.14;
+  animation: heroFlags 24s linear infinite;
 }
 
 .page-hero__flags .origin {
@@ -93,15 +93,25 @@
   color: rgba(197, 179, 88, 0.65);
 }
 
+/* The flags drift one way only: they come in from the right, cross the stage
+   and leave to the left, faint enough to stay behind the headline. */
 @keyframes heroFlags {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.18;
+  0% {
+    transform: translate3d(9rem, -0.4rem, 0);
+    opacity: 0;
   }
-  50% {
-    transform: translate3d(-2.6rem, 0.9rem, 0);
-    opacity: 0.42;
+  14% {
+    opacity: 0.2;
+  }
+  55% {
+    opacity: 0.15;
+  }
+  88% {
+    opacity: 0.07;
+  }
+  100% {
+    transform: translate3d(-22rem, 1.2rem, 0);
+    opacity: 0;
   }
 }
 
@@ -572,18 +582,32 @@
   border-top: 1px solid var(--line-light);
 }
 
-.brandcard__mark {
-  display: inline-flex;
+.brandlogo {
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  border: 1px solid var(--line-dark);
+  gap: 0.7rem;
+  height: 88px;
+  padding: 0 1rem;
   background: var(--ink);
+  border: 1px solid var(--line-dark);
   color: var(--gold);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
+}
+
+.brandlogo__emblem {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.brandlogo__word {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .brandcard h3 {
@@ -970,20 +994,27 @@
 
 /* ---------------- brand crest ---------------- */
 
+/* The crest sits straight on the page: no frame, no white plate — just the
+   single-colour gold mark, large and transparent. */
 .brand-crest {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: clamp(1rem, 2vw, 1.6rem);
-  background: #ffffff;
-  border: 1px solid var(--ivory-line);
+  gap: 1.4rem;
+  padding: 0;
+  background: none;
+  border: 0;
 }
 
 .brand-crest img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 26px 44px rgba(104, 80, 27, 0.18));
 }
 
 .brand-crest figcaption {

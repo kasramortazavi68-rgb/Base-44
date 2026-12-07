@@ -1,3 +1,4 @@
+import BrandMark from '../components/BrandMark'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import { brands } from '../data/products'
@@ -31,7 +32,7 @@ export default function Brands() {
           <div className="brand-grid">
             {brands.map((brand, index) => (
               <Reveal key={brand.name} delay={index * 60} className="brandcard">
-                <span className="brandcard__mark">{brand.mark}</span>
+                <BrandMark name={brand.name} />
                 <h3>{brand.name}</h3>
                 {brand.exclusive && <span className="brandcard__badge mono">نمایندگی انحصاری</span>}
                 <div className="brandcard__meta">
