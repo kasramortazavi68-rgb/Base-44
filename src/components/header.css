@@ -56,6 +56,16 @@
   object-fit: contain;
 }
 
+.logo__plates {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.logo__plate--wide {
+  width: 76px;
+}
+
 .logo__type {
   display: flex;
   flex-direction: column;
@@ -349,11 +359,21 @@
 @media (max-width: 640px) {
   .site-header__inner {
     height: 68px;
+    gap: 1rem;
+  }
+  .logo {
+    gap: 0.45rem;
+  }
+  .logo__plates {
+    gap: 0.25rem;
   }
   .logo__plate {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     padding: 2px;
+  }
+  .logo__plate--wide {
+    width: 48px;
   }
   .logo__name {
     font-size: 0.92rem;

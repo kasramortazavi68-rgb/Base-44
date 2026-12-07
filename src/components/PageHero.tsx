@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import OriginFlags from './OriginFlags'
 
 type Props = {
   eyebrow: string
@@ -11,6 +12,16 @@ type Props = {
 export default function PageHero({ eyebrow, title, lead, meta = [], children }: Props) {
   return (
     <header className="page-hero">
+      {/* Inner-page heroes keep the home film alive: a drifting crest, the
+          import flags and a slow wind pass over the flat black stage. */}
+      <div className="page-hero__motion" aria-hidden="true">
+        <span className="page-hero__gust" />
+        <span className="page-hero__gust page-hero__gust--b" />
+        <img className="page-hero__crest" src="/brand/tazari-crest.jpg" alt="" />
+        <span className="page-hero__flags">
+          <OriginFlags label={false} />
+        </span>
+      </div>
       <div className="container page-hero__inner">
         <div className="page-hero__title-wrap">
           <p className="eyebrow">{eyebrow}</p>

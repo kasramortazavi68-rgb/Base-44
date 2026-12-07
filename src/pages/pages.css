@@ -16,6 +16,138 @@
   background-image: linear-gradient(90deg, rgba(197, 179, 88, 0.07) 1px, transparent 1px);
   background-size: 16.666% 100%;
   pointer-events: none;
+  animation: heroGrid 46s linear infinite;
+}
+
+@keyframes heroGrid {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 16.666% 0;
+  }
+}
+
+/* ---------- inner-page hero motion ----------
+   The flat black page heroes carry the home film's movement: a drifting
+   crest, the import flags and a slow wind pass over the grid. */
+
+.page-hero__motion {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-hero__crest {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: -8%;
+  width: min(44rem, 62vw);
+  height: auto;
+  opacity: 0.1;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
+  transform: translate3d(0, -50%, 0) rotate(-2deg) scale(1);
+  animation: heroDrift 28s ease-in-out infinite;
+}
+
+@keyframes heroDrift {
+  0%,
+  100% {
+    transform: translate3d(0, -50%, 0) rotate(-2deg) scale(1);
+    opacity: 0.06;
+  }
+  50% {
+    transform: translate3d(4rem, -54%, 0) rotate(1.5deg) scale(1.06);
+    opacity: 0.16;
+  }
+}
+
+.page-hero__flags {
+  position: absolute;
+  inset-inline-end: 7%;
+  top: 18%;
+  display: inline-flex;
+  opacity: 0.24;
+  animation: heroFlags 20s ease-in-out infinite;
+}
+
+.page-hero__flags .origin {
+  border: 0;
+  background: none;
+  padding: 0;
+  gap: 0.85rem;
+}
+
+.page-hero__flags .origin__flag {
+  width: 34px;
+  height: 34px;
+  box-shadow: none;
+}
+
+.page-hero__flags .origin__arrow {
+  width: 22px;
+  height: 22px;
+  color: rgba(197, 179, 88, 0.65);
+}
+
+@keyframes heroFlags {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(-2.6rem, 0.9rem, 0);
+    opacity: 0.42;
+  }
+}
+
+.page-hero__gust {
+  position: absolute;
+  inset-inline-start: 12%;
+  top: -25%;
+  bottom: -25%;
+  width: 52%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(253, 252, 251, 0.05) 42%,
+    rgba(197, 179, 88, 0.09) 55%,
+    transparent 100%
+  );
+  filter: blur(16px);
+  transform: skewX(-14deg) translateX(-4%);
+  animation: heroGust 26s ease-in-out infinite alternate;
+}
+
+.page-hero__gust--b {
+  top: -45%;
+  inset-inline-start: -10%;
+  width: 46%;
+  opacity: 0.6;
+  animation-duration: 34s;
+  animation-delay: -9s;
+}
+
+@keyframes heroGust {
+  from {
+    transform: skewX(-14deg) translateX(-6%);
+  }
+  to {
+    transform: skewX(-14deg) translateX(10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero::before,
+  .page-hero__crest,
+  .page-hero__flags,
+  .page-hero__gust {
+    animation: none;
+  }
 }
 
 .page-hero__inner {
@@ -492,8 +624,10 @@
 .about-intro img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
-  filter: grayscale(0.9) contrast(1.05) brightness(0.92);
+  object-fit: contain;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--ivory-warm);
+  border: 1px solid var(--ivory-line);
 }
 
 .about-body {
@@ -895,6 +1029,27 @@
 .agency__title {
   margin: 0.9rem 0 1.1rem;
   letter-spacing: 0.08em;
+}
+
+.agency__marks {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.agency__marks img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  object-fit: contain;
+  background: var(--ivory);
+  border: 1px solid rgba(197, 179, 88, 0.45);
+}
+
+.agency__marks img:last-child {
+  width: 78px;
 }
 
 .agency__body > p {

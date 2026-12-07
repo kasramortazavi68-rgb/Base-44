@@ -145,6 +145,10 @@ export default function About() {
           <div className="agency">
             <div className="agency__body">
               <p className="eyebrow">نمایندگی انحصاری در ایران</p>
+              <div className="agency__marks">
+                <img src="/brand/tazari-trading.jpg" alt="لوگوی بازرگانی طزری" loading="lazy" />
+                <img src="/brand/tazari-crest.jpg" alt="نشان بازرگانی طزری" loading="lazy" />
+              </div>
               <h2 className="title agency__title">VERTEX PART</h2>
               <p>
                 نماینده انحصاری VERTEX PART در ایران؛ شامل مجموعه کامل لنت‌های ترمز و
