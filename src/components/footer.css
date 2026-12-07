@@ -1,0 +1,230 @@
+.footer {
+  background: var(--ink);
+  color: var(--on-dark);
+  position: relative;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) 1.6fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 6vw, 6rem) clamp(2.5rem, 4vw, 4rem);
+}
+
+.footer__brand p {
+  margin-top: 1.5rem;
+  max-width: 36ch;
+  color: var(--on-dark-muted);
+  font-size: 0.95rem;
+}
+
+.footer__cta {
+  margin-top: 2rem;
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.footer__col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.footer__col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer__col a,
+.footer__col span {
+  font-size: 0.9rem;
+  color: rgba(253, 252, 251, 0.7);
+  transition: color 0.3s var(--ease);
+}
+
+.footer__col a:hover {
+  color: var(--gold);
+}
+
+.footer__contact a,
+.footer__contact span {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  line-height: 1.45;
+}
+
+.footer__contact svg {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.footer__hours {
+  color: rgba(155, 150, 140, 0.8);
+  font-size: 0.62rem;
+}
+
+/* ---------- sign-off ---------- */
+
+.footer-signoff {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line-dark);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.footer-signoff__word {
+  font-size: clamp(3.6rem, 19.4vw, 20rem);
+  line-height: 0.76;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: #1b1b1b;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.footer-signoff__overlay {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: -0.35em;
+}
+
+.footer-signoff__meta {
+  max-width: 40ch;
+}
+
+.footer-signoff__meta .mono {
+  color: var(--gold);
+  font-size: 0.62rem;
+}
+
+.footer-signoff__meta p {
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(253, 252, 251, 0.78);
+}
+
+/* ---------- elevator dial ---------- */
+
+.dial {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 179, 88, 0.35);
+  background: rgba(14, 14, 14, 0.5);
+  color: var(--ivory);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.dial__ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(197, 179, 88, 0.28);
+  transition: transform 0.9s var(--ease);
+}
+
+.dial .mono {
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  color: var(--on-dark-muted);
+}
+
+.dial svg {
+  transition: transform 0.4s var(--ease);
+}
+
+.dial:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.dial:hover .dial__ring {
+  transform: rotate(90deg);
+}
+
+.dial:hover svg {
+  transform: translateY(-3px);
+}
+
+/* ---------- legal ---------- */
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.6rem;
+  border-top: 1px solid rgba(197, 179, 88, 0.16);
+  font-size: 0.72rem;
+  color: rgba(253, 252, 251, 0.45);
+}
+
+.footer__legal-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer__legal-links a:hover {
+  color: var(--gold);
+}
+
+@media (max-width: 1024px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+  .footer__cols > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer-signoff__overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+    padding-bottom: 2.5rem;
+    margin-top: 0.5rem;
+  }
+  .dial {
+    width: 74px;
+    height: 74px;
+  }
+  .footer__legal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

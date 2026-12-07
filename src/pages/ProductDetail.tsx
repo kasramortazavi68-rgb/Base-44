@@ -1,0 +1,166 @@
+import { Link, useParams } from 'react-router-dom'
+import ProductCard from '../components/ProductCard'
+import Reveal from '../components/Reveal'
+import { ArrowRight, Check, Phone } from '../components/Icons'
+import PartFigure from '../components/PartFigure'
+import { getCategory, getProduct, products } from '../data/products'
+import { company } from '../data/site'
+import { usePageTitle } from '../lib/usePageTitle'
+import NotFound from './NotFound'
+import './pages.css'
+
+export default function ProductDetail() {
+  const { slug } = useParams()
+  const product = slug ? getProduct(slug) : undefined
+  usePageTitle(
+    product ? `${product.name} — بازرگانی طزری` : 'یافت نشد — طزری',
+  )
+
+  if (!product) return <NotFound />
+
+  const category = getCategory(product.category)
+  const related = products
+    .filter((item) => item.slug !== product.slug)
+    .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
+    .slice(0, 3)
+
+  return (
+    <>
+      <div className="pdp__top">
+        <div className="container">
+          <nav className="breadcrumb" aria-label="مسیر صفحه">
+            <Link to="/">خانه</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/catalog">کاتالوگ</Link>
+            <span aria-hidden="true">/</span>
+            <Link to={`/catalog?category=${product.category}`}>{category?.short}</Link>
+            <span aria-hidden="true">/</span>
+            <span>{product.oem}</span>
+          </nav>
+        </div>
+      </div>
+
+      <section className="pdp">
+        <div className="container">
+          <div className="pdp__grid">
+            <div className="pdp__media">
+              <div className="pdp__plate">
+                <PartFigure kind={product.figure} label={product.name} index={product.oem} />
+              </div>
+              <div className="pdp__media-meta">
+                <span>{product.oem}</span>
+                <span>مرجع استودیویی · {product.origin}</span>
+              </div>
+            </div>
+
+            <div className="pdp__info">
+              <div className="pdp__meta">
+                <span>{product.brand}</span>
+                <i aria-hidden="true" />
+                <span>{product.origin}</span>
+                <i aria-hidden="true" />
+                <span>{category?.name}</span>
+              </div>
+
+              <h1 className="pdp__title">{product.name}</h1>
+              <p className="pdp__sub">{product.subtitle}</p>
+
+              <div className="pdp__badges">
+                <span className="badge badge--stock">
+                  <Check size={12} />
+                  {product.stock}
+                </span>
+                <span className="badge">{product.leadTime}</span>
+                <span className="badge">منشأ قابل ردیابی</span>
+              </div>
+
+              <p className="pdp__summary">{product.summary}</p>
+
+              <div className="pdp__actions">
+                <Link
+                  to={`/contact?product=${encodeURIComponent(product.name)}`}
+                  className="btn btn--inquiry"
+                >
+                  افزودن به استعلام
+                  <ArrowRight />
+                </Link>
+                <a href={company.phoneHref} className="btn btn--outline">
+                  <Phone size={15} />
+                  تماس با میز تأمین
+                </a>
+              </div>
+
+              <section className="pdp__section">
+                <h2>مشخصات فنی</h2>
+                <dl className="specs">
+                  {product.specs.map((spec) => (
+                    <div key={spec.label}>
+                      <dt>{spec.label}</dt>
+                      <dd>{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+
+              <section className="pdp__section">
+                <h2>سازگاری</h2>
+                <table className="compat">
+                  <thead>
+                    <tr>
+                      <th scope="col">خودرو</th>
+                      <th scope="col">سال</th>
+                      <th scope="col">توضیح</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {product.compatibility.map((row) => (
+                      <tr key={row.model}>
+                        <td>{row.model}</td>
+                        <td>{row.years}</td>
+                        <td>{row.notes}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+
+              <section className="pdp__section">
+                <h2>گواهی منشأ</h2>
+                <ul className="feature-list">
+                  {product.features.map((feature) => (
+                    <li key={feature}>
+                      <Check size={14} />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="related">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">مراجع مرتبط</p>
+              <h2 className="title">معمولاً با هم سفارش می‌شوند.</h2>
+            </div>
+            <Link to="/catalog" className="text-link">
+              همه محصولات
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="related__grid">
+            {related.map((item, index) => (
+              <Reveal key={item.slug} delay={index * 80}>
+                <ProductCard product={item} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

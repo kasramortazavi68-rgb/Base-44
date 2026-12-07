@@ -1,0 +1,320 @@
+/* ============================================================
+   لایه تایپوگرافی فارسی و راست‌به‌چپ
+   بعد از استایل‌های پایه و کامپوننت‌ها بارگذاری می‌شود.
+
+   دو اصل:
+   1) خط فارسی با letter-spacing باز نمی‌شود؛ فاصله‌گذاری حروف
+      اتصال کلمات را می‌شکند. بنابراین همه برچسب‌های ریز که در
+      طراحی اصلی برای لاتین با tracking ساخته شده‌اند اینجا
+      فشرده می‌شوند.
+   2) خط فارسی ارتفاع بیشتری لازم دارد؛ در غیر این صورت
+      اعراب و دنباله حروف روی خط بعدی می‌افتد.
+   ============================================================ */
+
+/* ---------- جهت آیکون‌ها ---------- */
+
+[dir='rtl'] .btn > svg,
+[dir='rtl'] .text-link > svg,
+[dir='rtl'] .pcard__link > svg,
+[dir='rtl'] .catcard__arrow > svg,
+[dir='rtl'] .contact__link > svg,
+[dir='rtl'] .qform--done .text-link > svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .btn:hover > svg {
+  transform: scaleX(-1) translateX(3px);
+}
+
+[dir='rtl'] .catcard:hover .catcard__arrow {
+  transform: translateX(-3px);
+}
+
+[dir='rtl'] .scroll-progress {
+  transform-origin: 100% 50%;
+}
+
+/* ---------- تیترها ---------- */
+
+.hero__title {
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.page-hero__title {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.pdp__title {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.cta-band__title {
+  line-height: 1.25;
+}
+
+.notfound h1 {
+  line-height: 1.35;
+}
+
+.pcard__name {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.catcard__body h3,
+.brandcard h3,
+.svc h3,
+.solutions__row h3,
+.process__step h4,
+.principle h3 {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.mobile-nav li a {
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* ---------- متن بدنه ---------- */
+
+.pdp__summary,
+.about-body,
+.solutions__list p,
+.svc p,
+.principle p,
+.brandcard p,
+.contact__block a,
+.contact__block p,
+.footer__brand p,
+.footer-signoff__meta p,
+.strip__item div span,
+.process__step p,
+.solutions__caption p {
+  line-height: 1.9;
+}
+
+.gallery__note {
+  line-height: 1.85;
+}
+
+/* ---------- برچسب‌های ریز ---------- */
+
+.site-nav a {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.site-header__phone {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.btn--sm {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.logo__sub {
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+}
+
+.mobile-nav__label,
+.mobile-nav__index {
+  font-size: 0.72rem;
+}
+
+.mobile-nav__foot .mono {
+  font-size: 0.68rem;
+  line-height: 1.9;
+}
+
+.searchbar__tabs button {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.searchbar__note {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.chip {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.catalog__count {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.pdp__meta,
+.pcard__meta,
+.brandcard__meta,
+.breadcrumb,
+.pdp__media-meta {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.pdp__section h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.compat th {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.compat td:last-child {
+  font-size: 0.82rem;
+}
+
+.page-hero__meta dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.page-hero__meta dd {
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.field > span {
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+}
+
+.qform__note {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.contact__block h3 {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.contact__block .mono {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.footer__col h4 {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.footer__hours {
+  font-size: 0.72rem;
+}
+
+.footer-signoff__meta .mono {
+  font-size: 0.72rem;
+}
+
+.footer__legal {
+  font-size: 0.78rem;
+}
+
+.stats-band__item span {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.principle .mono,
+.process__step .mono,
+.timeline .mono,
+.svc__num,
+.solutions__index {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.hero__facts .mono {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.hero__scroll {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.hero__rail {
+  letter-spacing: 0.02em;
+  font-size: 0.66rem;
+}
+
+.catcard__count {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.gallery__foot-note {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.solutions__row .mono {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.pulse__facts .mono,
+.pulse__lanes-list .mono {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.pulse__legend {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.pcard__link {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.pcard__sub {
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* اعداد و واحدهای لاتین (12,000+ / 24 h) در متن فارسی باید
+   از چپ به راست خوانده شوند، وگرنه علامت و واحد جابه‌جا می‌شوند. */
+.hero__facts strong,
+.stats-band__item strong {
+  direction: ltr;
+  text-align: end;
+}
+
+.footer__col a,
+.footer__col span {
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+/* ---------- حذف حرف اول درشت ----------
+   در خط فارسی، جدا کردن حرف اول کلمه را از هم می‌شکند. */
+
+.about-body p:first-child::first-letter {
+  float: none;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  color: inherit;
+}

@@ -1,0 +1,41 @@
+import { Route, Routes } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Cursor from './components/Cursor'
+import ScrollProgress from './components/ScrollProgress'
+import ScrollToTop from './components/ScrollToTop'
+import Home from './pages/Home'
+import Catalog from './pages/Catalog'
+import ProductDetail from './pages/ProductDetail'
+import Brands from './pages/Brands'
+import About from './pages/About'
+import Services from './pages/Services'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
+
+export default function App() {
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        رفتن به محتوای اصلی
+      </a>
+      <ScrollProgress />
+      <Cursor />
+      <ScrollToTop />
+      <Header />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/catalog" element={<Catalog />} />
+          <Route path="/catalog/:slug" element={<ProductDetail />} />
+          <Route path="/brands" element={<Brands />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  )
+}

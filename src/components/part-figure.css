@@ -1,0 +1,29 @@
+.figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #101010;
+}
+
+.figure__grid line {
+  stroke: rgba(197, 179, 88, 0.08);
+  stroke-width: 0.6;
+}
+
+.figure__ticks path {
+  fill: none;
+  stroke: rgba(197, 179, 88, 0.45);
+  stroke-width: 1;
+}
+
+.figure__part {
+  filter: drop-shadow(0 0 14px rgba(197, 179, 88, 0.22));
+  transition: transform 1s var(--ease);
+  transform-origin: 50% 50%;
+}
+
+/* plate hover, driven by the parent card */
+.catcard:hover .figure__part,
+.pcard:hover .figure__part {
+  transform: scale(1.035);
+}
