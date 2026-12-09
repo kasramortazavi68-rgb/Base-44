@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import Logo from './Logo'
+import Logo, { TradingMark } from './Logo'
 import OriginFlags from './OriginFlags'
 import { ArrowRight, Close, Menu, Phone } from './Icons'
 import { company, nav } from '../data/site'
@@ -38,7 +38,7 @@ export default function Header() {
     <>
       <header className={`site-header${solid ? ' is-solid' : ''}${open ? ' is-open' : ''}`}>
         <div className="site-header__inner container">
-          <Logo />
+          <Logo variant="crest" />
 
           <nav className="site-nav" aria-label="منوی اصلی">
             {nav.map((item) => (
@@ -74,6 +74,8 @@ export default function Header() {
               {open ? <Close size={22} /> : <Menu size={22} />}
             </button>
           </div>
+
+          <TradingMark />
         </div>
       </header>
 
