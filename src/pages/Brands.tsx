@@ -32,7 +32,7 @@ export default function Brands() {
           <div className="brand-grid">
             {brands.map((brand, index) => (
               <Reveal key={brand.name} delay={index * 60} className="brandcard">
-                <BrandMark name={brand.name} />
+                <BrandMark name={brand.name} logo={brand.logo} />
                 <h3>{brand.name}</h3>
                 {brand.exclusive && <span className="brandcard__badge mono">نمایندگی انحصاری</span>}
                 <div className="brandcard__meta">

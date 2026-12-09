@@ -72,6 +72,13 @@
   width: 76px;
 }
 
+/* The Tazari trading plate that sits on the opposite (left) edge. */
+.logo--far .logo__plate {
+  width: 66px;
+  height: 66px;
+  padding: 5px;
+}
+
 .logo__type {
   display: flex;
   flex-direction: column;
@@ -388,6 +395,11 @@
   }
   .logo__plate--wide {
     width: 48px;
+  }
+  .logo--far .logo__plate {
+    width: 42px;
+    height: 42px;
+    padding: 3px;
   }
   .logo__name {
     font-size: 0.92rem;

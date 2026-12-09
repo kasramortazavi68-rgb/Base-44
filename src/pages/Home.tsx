@@ -233,10 +233,23 @@ export default function Home() {
           </div>
 
           <div className="solutions__media">
-            <img src={images.workshop} alt="تکنسین در حال کار روی یک خودروی تجاری" loading="lazy" />
+            <video
+              className="solutions__video"
+              src="/video/import-china-iran.mp4"
+              poster={images.workshop}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="فرایند بارگیری و حمل قطعات خودرو از چین به ایران"
+            />
             <div className="solutions__caption">
               <span className="mono">یادداشت میدانی</span>
-              <p>رسیدگی VOR برای ناوگان شهرداری با 14 خودرو، در 36 ساعت.</p>
+              <p>
+                از بارگیری در گوانگژو تا ترخیص در گمرک؛ مسیر حمل و نقل و واردات تجهیزات و
+                قطعات خودرو از چین به ایران.
+              </p>
             </div>
           </div>
         </div>

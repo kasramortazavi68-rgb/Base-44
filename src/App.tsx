@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
+import FloatingBuy from './components/FloatingBuy'
 import Footer from './components/Footer'
 import Cursor from './components/Cursor'
 import ScrollProgress from './components/ScrollProgress'
@@ -23,6 +24,7 @@ export default function App() {
       <Cursor />
       <ScrollToTop />
       <Header />
+      <FloatingBuy />
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />

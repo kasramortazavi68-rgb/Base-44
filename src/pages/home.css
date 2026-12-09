@@ -475,7 +475,9 @@
   margin-top: clamp(0rem, 3vw, 3.5rem);
 }
 
-.solutions__media img {
+.solutions__media img,
+.solutions__media video {
+  display: block;
   width: 100%;
   height: clamp(380px, 46vw, 620px);
   object-fit: cover;
@@ -825,7 +827,8 @@
   background: linear-gradient(180deg, rgba(10, 10, 10, 0) 40%, rgba(10, 10, 10, 0.55) 100%);
 }
 
-.home-film .solutions__media img {
+.home-film .solutions__media img,
+.home-film .solutions__media video {
   filter: grayscale(0.9) contrast(1.12) brightness(0.78);
 }
 
