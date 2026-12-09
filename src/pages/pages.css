@@ -1173,6 +1173,25 @@
   color: var(--on-light-muted);
 }
 
+.brands-note {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line-light);
+  max-width: 64ch;
+}
+
+.brands-note__title {
+  margin-top: 0.6rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.brands-note__text {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--on-light-muted);
+}
+
 .brandcard__badge {
   align-self: flex-start;
   padding: 0.32rem 0.6rem;

@@ -36,13 +36,23 @@ export default function Brands() {
                 <h3>{brand.name}</h3>
                 {brand.exclusive && <span className="brandcard__badge mono">نمایندگی انحصاری</span>}
                 <div className="brandcard__meta">
-                  <span>{brand.country}</span>
+                  {brand.country !== '—' && <span>{brand.country}</span>}
                   {brand.since !== '—' && <span>از سال {brand.since}</span>}
                   <span>{brand.focus}</span>
                 </div>
                 <p>{brand.note}</p>
               </Reveal>
             ))}
+          </div>
+
+          <div className="brands-note">
+            <p className="eyebrow">قطعات مصرفی</p>
+            <h2 className="title brands-note__title">قطعاتی که زودتر از همه فرسوده می‌شوند.</h2>
+            <p className="brands-note__text">
+              لنت و دیسک، واشر و کاسکت، رینگ و یاتاقان، بلبرینگ و هرزگرد — همان اقلامی که در
+              چرخه کار خودرو اول از همه تمام می‌شوند و بیشترین توقف را می‌سازند. این خط برندها
+              دقیقاً برای همین قطعات انتخاب شده و همیشه موجودی انبار دارد.
+            </p>
           </div>
         </div>
       </section>
