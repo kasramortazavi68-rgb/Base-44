@@ -11,15 +11,9 @@ const DESKTOP_SRC = '/video/hero-scrub.mp4'
 const MOBILE_SRC = '/video/hero-scrub-mobile.mp4'
 const POSTER = '/video/hero-poster.jpg'
 
-/* Ease toward the scroll time, and ignore changes smaller than ~1/120s: below
-   the 24fps frame duration, so we never chase sub-frame noise but still land
-   on the frame the scroll asks for. The ease gets faster the further the film
-   is behind, so a fast flick still catches up within a couple of frames —
-   a seek in flight already costs a frame or two on slower phones. */
-const SMOOTHING = 0.26
-const SMOOTHING_MAX = 0.81
-const CATCH_UP = 0.8 // seconds of distance at which the ease is at its fastest
-const IDLE = 150 // ms without scrolling before the film settles on its frame
+/* Ignore writes smaller than ~1/120s: below the 24fps frame duration, so the
+   film is never re-seeked for sub-frame noise while still landing on exactly
+   the frame the scroll asks for. */
 const EPSILON = 0.008
 
 /* Stay a hair clear of duration — some engines paint nothing at exactly the
@@ -32,8 +26,9 @@ const isMobile = () => window.matchMedia('(max-width: 900px)').matches
  * Scroll-driven hero.
  * The section is taller than the sticky stage; the stage stays pinned while
  * the scroll position scrubs the film. The video is never played: it stays
- * paused and only its currentTime is written, once per animation frame, eased
- * toward the time the scroll asks for. Scrolling up walks the film backwards.
+ * paused and its currentTime is set to exactly the time the scroll position
+ * maps to, so the frame is proportional to scroll. Scrolling up walks the
+ * film backwards.
  */
 export default function HeroVideo({ children }: { children: ReactNode }) {
   const sectionRef = useRef<HTMLElement | null>(null)
@@ -61,7 +56,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    if (reduced || failed) return
+    if (failed) return
     const section = sectionRef.current
     const stage = stageRef.current
     const video = videoRef.current
@@ -69,12 +64,8 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     if (!section || !stage || !video) return
 
     let disposed = false
-    let raf = 0
-    let last = 0
     let armed = false
-    let inputAt = 0 // timestamp of the last scroll, for settling when idle
-    let target = 0 // seconds the scroll asks for
-    let current = 0 // seconds the film is eased toward
+    let pending = -1 // frame the scroll asked for while a seek is in flight
     let shown = -1 // last progress painted
 
     /* The pinned distance is the section minus the sticky stage, not minus
@@ -95,67 +86,35 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       }
     }
 
-    function start() {
-      if (raf || disposed || !armed) return
-      last = 0
-      raf = requestAnimationFrame(tick)
-    }
-
-    function tick(now: number) {
-      raf = 0
-      if (disposed) return
-      const duration = video!.duration
-      if (!Number.isFinite(duration) || duration <= 0) return
-
-      /* The decoder is still resolving the previous seek: hold instead of
-         stacking seeks the browser would answer out of order. */
+    /* One seek at a time: the decoder answers seeks in order, so a frame the
+       scroll asks for while a seek is in flight is queued and written when it
+       lands, instead of stacking seeks the browser would answer out of order. */
+    function seekTo(time: number) {
+      if (!armed || disposed) return
       if (video!.seeking) {
-        raf = requestAnimationFrame(tick)
+        pending = time
         return
       }
+      if (Math.abs(video!.currentTime - time) > EPSILON) video!.currentTime = time
+    }
 
-      const dt = last ? Math.min(64, now - last) : 16.7
-      last = now
-
-      /* Scrolling has stopped: settle on the exact frame the page is on
-         instead of drifting the last few hundredths of a second. */
-      if (now - inputAt > IDLE) {
-        current = target
-      } else {
-        // Frame-rate independent ease, faster the further behind the film is.
-        const reach = Math.min(1, Math.abs(target - current) / CATCH_UP)
-        const base = SMOOTHING + (SMOOTHING_MAX - SMOOTHING) * reach
-        const k = 1 - Math.pow(1 - base, dt / 16.7)
-        current += (target - current) * k
-      }
-      if (Math.abs(target - current) < EPSILON) current = target
-
-      if (Math.abs(video!.currentTime - current) > EPSILON / 2) {
-        video!.currentTime = current
-      }
-
-      if (current !== target || video!.seeking) {
-        raf = requestAnimationFrame(tick)
-      } else {
-        last = 0
-      }
+    function onSeeked() {
+      if (pending < 0) return
+      const time = pending
+      pending = -1
+      seekTo(time)
     }
 
     function update() {
       if (disposed) return
-      inputAt = performance.now()
       const progress = progressOf()
       if (progress !== shown) {
         paint(progress)
         shown = progress
       }
       const duration = video!.duration
-      if (armed && Number.isFinite(duration) && duration > 0) {
-        target = Math.min(progress * duration, duration - END_GUARD)
-        /* Reduced motion: land on the frame the scroll asks for at once. */
-        if (reduced) current = target
-        start()
-      }
+      if (!Number.isFinite(duration) || duration <= 0) return
+      seekTo(Math.min(progress * duration, duration - END_GUARD))
     }
 
     /* Arm once there is real data to seek in. Until then the poster holds the
@@ -166,9 +125,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       if (!Number.isFinite(duration) || duration <= 0) return
       armed = true
       const progress = progressOf()
-      target = Math.min(progress * duration, duration - END_GUARD)
-      current = target
-      video!.currentTime = current
+      video!.currentTime = Math.min(progress * duration, duration - END_GUARD)
       paint(progress)
       shown = progress
       setReady(true)
@@ -191,6 +148,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     video.addEventListener('canplay', arm)
     video.addEventListener('canplaythrough', arm)
     video.addEventListener('error', onError)
+    video.addEventListener('seeked', onSeeked)
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
     window.addEventListener('pageshow', onShow)
@@ -201,7 +159,6 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
 
     return () => {
       disposed = true
-      if (raf) cancelAnimationFrame(raf)
       /* A film that dies mid-scroll must not leave the copy faded behind it. */
       if (content) {
         content.style.opacity = ''
@@ -213,6 +170,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       video.removeEventListener('canplay', arm)
       video.removeEventListener('canplaythrough', arm)
       video.removeEventListener('error', onError)
+      video.removeEventListener('seeked', onSeeked)
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
       window.removeEventListener('pageshow', onShow)
@@ -221,9 +179,8 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   }, [reduced, failed])
 
   /* Only a film that will not load falls back to a still hero. Reduced motion
-     keeps the scroll-driven film, but maps it straight to the scroll position
-     with no easing and no copy fade: the parts still assemble under the user's
-     own scroll, never on their own. */
+     keeps the scroll-driven film — it is user-driven only, it never plays on
+     its own — and simply skips the copy fade. */
   const still = failed
 
   return (
