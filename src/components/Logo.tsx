@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useCopy } from '../i18n/ui'
 
 type LogoProps = {
   large?: boolean
@@ -8,8 +9,14 @@ type LogoProps = {
 }
 
 export default function Logo({ large = false, variant = 'full' }: LogoProps) {
+  const t = useCopy()
+
   return (
-    <Link to="/" className={`logo${large ? ' logo--large' : ''}`} aria-label="بازرگانی طزری — خانه">
+    <Link
+      to="/"
+      className={`logo${large ? ' logo--large' : ''}`}
+      aria-label={`${t.common.company} — ${t.nav.home}`}
+    >
       <span className="logo__plates">
         {variant === 'full' && (
           <span className="logo__plate">
@@ -22,7 +29,7 @@ export default function Logo({ large = false, variant = 'full' }: LogoProps) {
       </span>
       <span className="logo__type">
         <span className="logo__name">TAZARI</span>
-        <span className="logo__sub">بازرگانی و واردات قطعات</span>
+        <span className="logo__sub">{t.common.logoSub}</span>
       </span>
     </Link>
   )
@@ -30,8 +37,14 @@ export default function Logo({ large = false, variant = 'full' }: LogoProps) {
 
 /* The trading plate on its own, for the far edge of the header. */
 export function TradingMark() {
+  const t = useCopy()
+
   return (
-    <Link to="/" className="logo logo--far" aria-label="بازرگانی طزری — خانه">
+    <Link
+      to="/"
+      className="logo logo--far"
+      aria-label={`${t.common.company} — ${t.nav.home}`}
+    >
       <span className="logo__plate">
         <img src="/brand/tazari-trading.jpg" alt="" />
       </span>

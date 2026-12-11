@@ -7,6 +7,7 @@ import './styles/global.css'
 import './styles/chrome.css'
 import './styles/fa.css'
 import './styles/zh.css'
+import './styles/en.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,11 +1,12 @@
 import { useLocale } from './locale'
+import { en } from './ui.en'
 
 /**
  * Site copy in both languages. `fa` is the source of truth for the shape;
  * `zh` must mirror every key, so a missing translation is a type error.
  */
 const fa = {
-  lang: { label: 'زبان', fa: 'فارسی', zh: '中文' },
+  lang: { label: 'زبان', fa: 'فارسی', zh: '中文', en: 'English' },
   skip: 'رفتن به محتوای اصلی',
 
   nav: {
@@ -42,6 +43,7 @@ const fa = {
     chinaImport: 'واردات از چین',
     importAria: 'واردات مستقیم از چین به ایران',
     company: 'بازرگانی طزری',
+    logoSub: 'بازرگانی و واردات قطعات',
   },
 
   footer: {
@@ -79,8 +81,8 @@ const fa = {
     railA: 'اعتماد صنعت، در مسیر حرکت',
     railB: 'پیشران اقتصاد',
     categoriesEyebrow: 'دسته‌بندی‌های اصلی',
-    categoriesTitleA: 'بر پایه آنچه',
-    categoriesTitleB: 'زودتر از کار می‌افتد.',
+    categoriesTitleA: 'قطعاتی که',
+    categoriesTitleB: 'زودتر خراب می‌شوند.',
     stripLabel: 'استانداردهای خدمات',
     features: [
       { title: '12,000+ مرجع کالا', note: 'موجود در سه هاب تجمیع' },
@@ -128,9 +130,9 @@ const fa = {
   catalog: {
     pageTitle: 'کاتالوگ — بازرگانی طزری',
     eyebrow: 'کاتالوگ',
-    titleA: 'مراجع',
-    titleB: 'مهندسی‌شده.',
-    lead: 'گزیده‌ای منتشرشده از بیش از 12,000 مرجع موجود. هر قلم پیش از عرضه با متریال، تلرانس، استاندارد و منشأ مستند می‌شود.',
+    titleA: 'کاتالوگ قطعات،',
+    titleB: 'با مشخصات روشن.',
+    lead: 'گزیده‌ای از بیش از 12,000 قطعه موجود. برای هر قطعه جنس، اندازه، استاندارد و کشور سازنده نوشته شده تا انتخاب راحت‌تر باشد.',
     metaPublished: 'منتشرشده',
     metaShipping: 'ارسال',
     metaShippingValue: '24 ساعت برای موجودی',
@@ -401,7 +403,7 @@ const fa = {
 export type Copy = typeof fa
 
 const zh: Copy = {
-  lang: { label: '语言', fa: 'فارسی', zh: '中文' },
+  lang: { label: '语言', fa: 'فارسی', zh: '中文', en: 'English' },
   skip: '跳转到主要内容',
 
   nav: {
@@ -438,6 +440,7 @@ const zh: Copy = {
     chinaImport: '从中国进口',
     importAria: '从中国直接进口到伊朗',
     company: '塔扎里贸易',
+    logoSub: '贸易与零件进口',
   },
 
   footer: {
@@ -473,8 +476,8 @@ const zh: Copy = {
     railA: '工业信赖，持续前行',
     railB: '经济动力',
     categoriesEyebrow: '主要品类',
-    categoriesTitleA: '从最容易',
-    categoriesTitleB: '先失效的部件出发。',
+    categoriesTitleA: '先从最容易',
+    categoriesTitleB: '损坏的部件说起。',
     stripLabel: '服务标准',
     features: [
       { title: '12,000+ 个零件编号', note: '分布于三个集货枢纽' },
@@ -519,9 +522,9 @@ const zh: Copy = {
   catalog: {
     pageTitle: '目录 — 塔扎里贸易',
     eyebrow: '目录',
-    titleA: '经过工程',
-    titleB: '验证的编号。',
-    lead: '从 12,000 多个可供编号中精选发布。每个零件在上架前都会记录材质、公差、标准与产地。',
+    titleA: '零件目录，',
+    titleB: '规格一目了然。',
+    lead: '从 12,000 多个可供零件中精选发布。每个零件都写明了材质、尺寸、标准与产地，挑选起来更轻松。',
     metaPublished: '已发布',
     metaShipping: '发货',
     metaShippingValue: '现货 24 小时',
@@ -784,7 +787,7 @@ const zh: Copy = {
   },
 }
 
-const copy: Record<string, Copy> = { fa, zh }
+const copy: Record<string, Copy> = { fa, zh, en }
 
 export function useCopy(): Copy {
   const { locale } = useLocale()

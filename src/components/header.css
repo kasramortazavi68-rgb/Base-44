@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(1rem, 2vw, 2.4rem);
+  gap: clamp(0.5rem, 1.1vw, 1.6rem);
   height: 82px;
 }
 
@@ -35,20 +35,20 @@
    height, running from the page edge inwards. */
 .site-header .logo__plate {
   height: 82px;
-  width: clamp(104px, 10vw, 150px);
-  padding: 8px;
+  width: clamp(86px, 8vw, 126px);
+  padding: 7px;
   border: 0;
   border-inline-end: 1px solid rgba(197, 179, 88, 0.4);
 }
 
 .site-header .logo__plate--wide {
-  width: clamp(124px, 12vw, 178px);
+  width: clamp(102px, 9.5vw, 146px);
 }
 
 .site-header .logo--far .logo__plate {
   height: 82px;
-  width: clamp(104px, 10vw, 150px);
-  padding: 8px;
+  width: clamp(86px, 8vw, 126px);
+  padding: 7px;
   border-inline-start: 1px solid rgba(197, 179, 88, 0.4);
 }
 
@@ -63,8 +63,9 @@
 }
 
 .logo__plate {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 52px;
   height: 52px;
   padding: 4px;
@@ -183,13 +184,15 @@
 .site-nav {
   display: flex;
   flex: 1;
+  min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(0.9rem, 1.7vw, 1.9rem);
+  gap: clamp(0.6rem, 1.2vw, 1.6rem);
 }
 
 .site-nav a {
   position: relative;
+  white-space: nowrap;
   padding: 0.4rem 0;
   font-size: 0.7rem;
   font-weight: 500;
@@ -228,7 +231,7 @@
 .site-header__actions {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: clamp(0.5rem, 0.85vw, 1rem);
   flex-shrink: 0;
 }
 
@@ -362,7 +365,9 @@
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 1280px) {
+/* The phone number is the first thing to go: with three languages, the origin
+   mark and the quote button, the bar runs out of room below this width. */
+@media (max-width: 1600px) {
   .site-header__phone {
     display: none;
   }

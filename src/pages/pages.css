@@ -29,8 +29,8 @@
 }
 
 /* ---------- inner-page hero motion ----------
-   The flat black page heroes carry the home film's movement: a drifting
-   crest, the import flags and a slow wind pass over the grid. */
+   The flat black page heroes carry the home film's movement: the Tazari crest
+   in a header-high band under the nav and a slow wind pass over the grid. */
 
 .page-hero__motion {
   position: absolute;
@@ -40,66 +40,29 @@
   pointer-events: none;
 }
 
-.page-hero__crest {
-  position: absolute;
-  top: 50%;
-  inset-inline-start: -8%;
-  width: min(44rem, 62vw);
-  height: auto;
-  opacity: 0.1;
-  filter: grayscale(1) invert(1);
-  mix-blend-mode: screen;
-  transform: translate3d(0, -50%, 0) rotate(-2deg) scale(1);
-  animation: heroDrift 28s ease-in-out infinite;
-}
-
-@keyframes heroDrift {
-  0%,
-  100% {
-    transform: translate3d(0, -50%, 0) rotate(-2deg) scale(1);
-    opacity: 0.06;
-  }
-  50% {
-    transform: translate3d(4rem, -54%, 0) rotate(1.5deg) scale(1.06);
-    opacity: 0.16;
-  }
-}
-
-/* The import flags fill the black band right under the nav — full colour and
-   the height of the site header — on every inner page, never on the home film. */
-.page-hero__flags {
+/* The crest band is exactly the height of the site header and sits right under
+   it. The crest keeps its own colours — no grade, tint or blend — and drifts
+   the way the import flags used to. */
+.page-hero__crest-band {
   position: absolute;
   inset-inline: 0;
   top: 84px;
-  height: 72px;
+  height: 82px;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 1;
-  animation: heroFlagsDrift 26s ease-in-out infinite;
+  animation: heroCrestDrift 26s ease-in-out infinite;
 }
 
-.page-hero__flags .origin {
-  border: 0;
-  background: none;
-  padding: 0;
-  gap: 1.15rem;
+.page-hero__crest {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
-.page-hero__flags .origin__flag {
-  width: 68px;
-  height: 68px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-}
-
-.page-hero__flags .origin__arrow {
-  width: 44px;
-  height: 44px;
-  color: var(--gold);
-}
-
-/* A slow drift keeps the flags alive without ever dimming them. */
-@keyframes heroFlagsDrift {
+@keyframes heroCrestDrift {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
@@ -147,8 +110,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .page-hero::before,
-  .page-hero__crest,
-  .page-hero__flags,
+  .page-hero__crest-band,
   .page-hero__gust {
     animation: none;
   }
@@ -1220,19 +1182,8 @@
   .page-hero {
     padding-top: 158px;
   }
-  .page-hero__flags {
+  .page-hero__crest-band {
     top: 76px;
-    height: 56px;
-  }
-  .page-hero__flags .origin {
-    gap: 0.6rem;
-  }
-  .page-hero__flags .origin__flag {
-    width: 46px;
-    height: 46px;
-  }
-  .page-hero__flags .origin__arrow {
-    width: 30px;
-    height: 30px;
+    height: 60px;
   }
 }

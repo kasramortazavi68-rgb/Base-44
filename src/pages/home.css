@@ -22,6 +22,8 @@
 .hero__media {
   position: absolute;
   inset: 0;
+  transform-origin: 58% 45%;
+  will-change: transform;
 }
 
 .hero__poster,

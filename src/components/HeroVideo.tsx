@@ -12,6 +12,7 @@ const POSTER = '/video/hero-poster.jpg'
  */
 export default function HeroVideo({ children }: { children: ReactNode }) {
   const sectionRef = useRef<HTMLElement | null>(null)
+  const mediaRef = useRef<HTMLDivElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const barRef = useRef<HTMLElement | null>(null)
   const [reduced, setReduced] = useState(
@@ -71,6 +72,9 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       // The film completes at 90% of the track so the final frame holds before the next section.
       const progress = Math.min(1, Math.max(0, travelled / 0.9))
       if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`
+      // The film itself also pushes in slightly as the track is scrolled, so the
+      // opening always reads as motion even before the video can paint a frame.
+      if (mediaRef.current) mediaRef.current.style.transform = `scale(${1 + progress * 0.07})`
       target = duration ? progress * duration : 0
       run()
     }
@@ -106,7 +110,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   return (
     <section ref={sectionRef} className={`hero${reduced ? ' hero--static' : ''}`}>
       <div className="hero__stage">
-        <div className="hero__media" aria-hidden="true">
+        <div className="hero__media" ref={mediaRef} aria-hidden="true">
           <img className="hero__poster" src={POSTER} alt="" />
           {!reduced && (
             <video
@@ -119,7 +123,14 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
               playsInline
               disablePictureInPicture
               tabIndex={-1}
-              onLoadedData={() => setReady(true)}
+              onLoadedData={(event) => {
+                setReady(true)
+                // Safari only paints seeked frames after the element has played
+                // once; a muted play/pause pair primes it without any sound.
+                const video = event.currentTarget
+                const priming = video.play()
+                if (priming) priming.then(() => video.pause()).catch(() => {})
+              }}
             />
           )}
         </div>

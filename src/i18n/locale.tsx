@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
-export type Locale = 'fa' | 'zh'
+export type Locale = 'fa' | 'zh' | 'en'
 
 const STORAGE_KEY = 'tazari-locale'
 
@@ -12,9 +12,12 @@ type LocaleValue = {
 
 const LocaleContext = createContext<LocaleValue | null>(null)
 
+const LANG: Record<Locale, string> = { fa: 'fa', zh: 'zh-CN', en: 'en' }
+
 const readStored = (): Locale => {
   if (typeof window === 'undefined') return 'fa'
-  return window.localStorage.getItem(STORAGE_KEY) === 'zh' ? 'zh' : 'fa'
+  const stored = window.localStorage.getItem(STORAGE_KEY)
+  return stored === 'zh' || stored === 'en' ? stored : 'fa'
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
@@ -22,13 +25,13 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement
-    root.lang = locale === 'zh' ? 'zh-CN' : 'fa'
-    root.dir = locale === 'zh' ? 'ltr' : 'rtl'
+    root.lang = LANG[locale]
+    root.dir = locale === 'fa' ? 'rtl' : 'ltr'
     window.localStorage.setItem(STORAGE_KEY, locale)
   }, [locale])
 
   const value = useMemo<LocaleValue>(
-    () => ({ locale, dir: locale === 'zh' ? 'ltr' : 'rtl', setLocale }),
+    () => ({ locale, dir: locale === 'fa' ? 'rtl' : 'ltr', setLocale }),
     [locale],
   )
 

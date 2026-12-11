@@ -491,6 +491,51 @@ export const zhBrands: Record<string, LocalizedBrand> = {
     focus: '整车与原厂件',
     note: 'Pars Khodro 车型及其共享平台的配件。',
   },
+  ZXAuto: {
+    country: '中国',
+    focus: '车身与发动机零件',
+    note: '众泰（ZXAuto）车型的车身与发动机零件；工厂直供。',
+  },
+  Lamari: {
+    country: '伊朗',
+    focus: '原厂件',
+    note: '拉马里（Lamari）原厂件及其与伊朗市场中国车型共享的平台。',
+  },
+  Respect: {
+    country: '伊朗',
+    focus: '车身与发动机零件',
+    note: '瑞斯佩克特（Respect）车身、发动机与易损件；中国直供，保证正品。',
+  },
+  Bahman: {
+    country: '伊朗',
+    focus: '原厂件',
+    note: '巴哈曼（Bahman）车型的原厂件及共享平台配件。',
+  },
+  'Great Wall': {
+    country: '中国',
+    focus: '皮卡与SUV',
+    note: '长城汽车配件；伊朗市场的皮卡与SUV，编号清晰。',
+  },
+  Dignity: {
+    country: '伊朗',
+    focus: '车身与发动机零件',
+    note: '迪格尼提（Dignity）配件；伊朗市场最早的进口商之一。',
+  },
+  Fidelity: {
+    country: '伊朗',
+    focus: '车身与发动机零件',
+    note: '菲德利提（Fidelity）及其共享平台配件；中国直供，常备库存。',
+  },
+  Capra: {
+    country: '伊朗',
+    focus: '保养件',
+    note: '卡普拉（Capra）配件；从常用保养件到车身件。',
+  },
+  Changan: {
+    country: '中国',
+    focus: '发动机与车身零件',
+    note: '长安汽车配件；伊朗市场的轿车与SUV。',
+  },
 }
 
 export const zhCompany = {
