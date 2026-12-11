@@ -25,7 +25,31 @@
 /* The bar runs out to the page edges and the menu spreads between the two
    logo plates, one at each corner. */
 .site-header .site-header__inner {
-  padding-inline: clamp(14px, 1.6vw, 26px);
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* The plates are big rectangles that fill the corners of the bar: full header
+   height, running from the page edge inwards. */
+.site-header .logo__plate {
+  height: 82px;
+  width: clamp(104px, 10vw, 150px);
+  padding: 8px;
+  border: 0;
+  border-inline-end: 1px solid rgba(197, 179, 88, 0.4);
+}
+
+.site-header .logo__plate--wide {
+  width: clamp(124px, 12vw, 178px);
+}
+
+.site-header .logo--far .logo__plate {
+  height: 82px;
+  width: clamp(104px, 10vw, 150px);
+  padding: 8px;
+  border-inline-start: 1px solid rgba(197, 179, 88, 0.4);
 }
 
 /* ---------- logo ---------- */
@@ -400,6 +424,15 @@
     width: 42px;
     height: 42px;
     padding: 3px;
+  }
+  .site-header .logo__plate,
+  .site-header .logo--far .logo__plate {
+    width: 78px;
+    height: 68px;
+    padding: 4px;
+  }
+  .site-header .logo__plate--wide {
+    width: 92px;
   }
   .logo__name {
     font-size: 0.92rem;

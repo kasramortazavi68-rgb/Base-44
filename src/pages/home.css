@@ -35,12 +35,13 @@
 }
 
 .hero__poster {
-  filter: grayscale(0.4) contrast(1.05) brightness(0.78);
+  filter: contrast(1.04) brightness(0.78);
 }
 
+/* The film keeps its own colour: no grayscale grade. */
 .hero__video {
   opacity: 0;
-  filter: saturate(0.92) contrast(1.06) brightness(0.88);
+  filter: contrast(1.04) brightness(0.9);
   transition: opacity 0.7s var(--ease);
 }
 
@@ -484,6 +485,11 @@
   filter: grayscale(0.85) contrast(1.06) brightness(0.92);
 }
 
+/* The import film stays in its own colour. */
+.solutions__media video {
+  filter: contrast(1.04) brightness(0.92);
+}
+
 .solutions__caption {
   position: absolute;
   left: 1rem;
@@ -827,9 +833,12 @@
   background: linear-gradient(180deg, rgba(10, 10, 10, 0) 40%, rgba(10, 10, 10, 0.55) 100%);
 }
 
-.home-film .solutions__media img,
-.home-film .solutions__media video {
+.home-film .solutions__media img {
   filter: grayscale(0.9) contrast(1.12) brightness(0.78);
+}
+
+.home-film .solutions__media video {
+  filter: contrast(1.06) brightness(0.86);
 }
 
 .home-film .solutions__caption {
