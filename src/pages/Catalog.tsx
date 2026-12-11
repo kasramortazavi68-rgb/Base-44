@@ -4,13 +4,16 @@ import PageHero from '../components/PageHero'
 import ProductCard from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import { Search } from '../components/Icons'
-import { categories, products } from '../data/products'
+import { useCatalog } from '../i18n/content'
+import { useCopy } from '../i18n/ui'
 import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Catalog() {
-  usePageTitle('کاتالوگ — بازرگانی طزری')
+  const t = useCopy()
+  usePageTitle(t.catalog.pageTitle)
 
+  const { products, categories } = useCatalog()
   const [params, setParams] = useSearchParams()
   const category = params.get('category') ?? 'all'
   const query = params.get('q') ?? ''
@@ -38,7 +41,7 @@ export default function Catalog() {
         .toLowerCase()
       return haystack.includes(needle)
     })
-  }, [category, query])
+  }, [category, query, products])
 
   const update = (next: { category?: string; q?: string }) => {
     const search = new URLSearchParams(params)
@@ -54,30 +57,30 @@ export default function Catalog() {
   }
 
   const activeName =
-    category === 'all' ? 'همه دسته‌ها' : categories.find((c) => c.slug === category)?.name
+    category === 'all' ? t.catalog.allCategories : categories.find((c) => c.slug === category)?.name
 
   return (
     <>
       <PageHero
-        eyebrow="کاتالوگ"
+        eyebrow={t.catalog.eyebrow}
         title={
           <>
-            مراجع
+            {t.catalog.titleA}
             <br />
-            مهندسی‌شده.
+            {t.catalog.titleB}
           </>
         }
-        lead="گزیده‌ای منتشرشده از بیش از 12,000 مرجع موجود. هر قلم پیش از عرضه با متریال، تلرانس، استاندارد و منشأ مستند می‌شود."
+        lead={t.catalog.lead}
         meta={[
-          { label: 'منتشرشده', value: `${products.length} مرجع` },
-          { label: 'ارسال', value: '24 ساعت برای موجودی' },
-          { label: 'استاندارد', value: 'IATF · ECE R90' },
+          { label: t.catalog.metaPublished, value: `${products.length} ${t.common.refs}` },
+          { label: t.catalog.metaShipping, value: t.catalog.metaShippingValue },
+          { label: t.catalog.metaStandard, value: 'IATF · ECE R90' },
         ]}
       />
 
       <section className="catalog" id="categories">
         <div className="container">
-          <div className="chips" role="tablist" aria-label="فیلتر بر اساس دسته‌بندی">
+          <div className="chips" role="tablist" aria-label={t.catalog.filterLabel}>
             <button
               type="button"
               role="tab"
@@ -85,7 +88,7 @@ export default function Catalog() {
               className={`chip${category === 'all' ? ' is-active' : ''}`}
               onClick={() => update({ category: 'all' })}
             >
-              همه
+              {t.catalog.all}
             </button>
             {categories.map((item) => (
               <button
@@ -110,12 +113,12 @@ export default function Catalog() {
                   setTerm(event.target.value)
                   update({ q: event.target.value })
                 }}
-                placeholder="جست‌وجوی قطعه، شماره OEM یا برند"
-                aria-label="جست‌وجو در کاتالوگ"
+                placeholder={t.catalog.searchPlaceholder}
+                aria-label={t.catalog.searchAria}
               />
             </label>
             <span className="catalog__count mono">
-              {activeName} · {list.length} نتیجه
+              {activeName} · {list.length} {t.catalog.results}
             </span>
           </div>
 
@@ -129,11 +132,8 @@ export default function Catalog() {
             </div>
           ) : (
             <div className="catalog__empty">
-              <p className="eyebrow eyebrow--plain">بدون نتیجه</p>
-              <p>
-                هیچ‌چیز در گزیده منتشرشده با «{query}» مطابقت ندارد. موجودی کامل ما بیش
-                از 12,000 مرجع است — شماره قطعه را بفرستید تا تأمین کنیم.
-              </p>
+              <p className="eyebrow eyebrow--plain">{t.catalog.emptyEyebrow}</p>
+              <p>{t.catalog.emptyText.replace('{q}', query)}</p>
             </div>
           )}
         </div>

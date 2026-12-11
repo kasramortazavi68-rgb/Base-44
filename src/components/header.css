@@ -1,0 +1,452 @@
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  border-bottom: 1px solid transparent;
+  transition: background 0.5s var(--ease), border-color 0.5s var(--ease),
+    backdrop-filter 0.5s var(--ease);
+}
+
+.site-header.is-solid,
+.site-header.is-open {
+  background: rgba(12, 12, 12, 0.86);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom-color: rgba(197, 179, 88, 0.18);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.1vw, 1.6rem);
+  height: 82px;
+}
+
+/* The bar runs out to the page edges and the menu spreads between the two
+   logo plates, one at each corner. */
+.site-header .site-header__inner {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* The plates are big rectangles that fill the corners of the bar: full header
+   height, running from the page edge inwards. */
+.site-header .logo__plate {
+  height: 82px;
+  width: clamp(86px, 8vw, 126px);
+  padding: 7px;
+  border: 0;
+  border-inline-end: 1px solid rgba(197, 179, 88, 0.4);
+}
+
+.site-header .logo__plate--wide {
+  width: clamp(102px, 9.5vw, 146px);
+}
+
+.site-header .logo--far .logo__plate {
+  height: 82px;
+  width: clamp(86px, 8vw, 126px);
+  padding: 7px;
+  border-inline-start: 1px solid rgba(197, 179, 88, 0.4);
+}
+
+/* ---------- logo ---------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ivory);
+  flex-shrink: 0;
+}
+
+.logo__plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  background: var(--ivory);
+  border: 1px solid rgba(197, 179, 88, 0.55);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.3s var(--ease);
+}
+
+.logo:hover .logo__plate {
+  border-color: var(--gold);
+}
+
+.logo__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logo__plates {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.logo__plate--wide {
+  width: 76px;
+}
+
+/* The Tazari trading plate that sits on the opposite (left) edge. */
+.logo--far .logo__plate {
+  width: 66px;
+  height: 66px;
+  padding: 5px;
+}
+
+.logo__type {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo__name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+}
+
+.logo__sub {
+  margin-top: 0.34rem;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.logo--large .logo__plate {
+  width: 76px;
+  height: 76px;
+  padding: 5px;
+}
+
+.logo--large .logo__name {
+  font-size: 1.4rem;
+}
+
+/* ---------- origin mark (Iran ← China) ---------- */
+
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(197, 179, 88, 0.28);
+  border-radius: 999px;
+  background: rgba(253, 252, 251, 0.04);
+  color: var(--ivory);
+}
+
+.origin__flag {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(197, 179, 88, 0.4);
+  flex-shrink: 0;
+}
+
+.origin__flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.origin__arrow {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.origin__label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+  color: rgba(253, 252, 251, 0.72);
+  white-space: nowrap;
+}
+
+/* ---------- nav ---------- */
+
+.site-nav {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.6rem, 1.2vw, 1.6rem);
+}
+
+.site-nav a {
+  position: relative;
+  white-space: nowrap;
+  padding: 0.4rem 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(253, 252, 251, 0.66);
+  transition: color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s var(--ease);
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+  color: var(--ivory);
+  transform: translateY(-2px);
+}
+
+.site-nav a:hover::after,
+.site-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- actions ---------- */
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 0.85vw, 1rem);
+  flex-shrink: 0;
+}
+
+.site-header__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: rgba(253, 252, 251, 0.78);
+  transition: color 0.3s var(--ease);
+}
+
+.site-header__phone:hover {
+  color: var(--gold);
+}
+
+.btn--sm {
+  padding: 0.72rem 1.15rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+}
+
+.site-header__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid rgba(253, 252, 251, 0.24);
+  color: var(--ivory);
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.site-header__burger:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ---------- mobile panel ---------- */
+
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: var(--ink);
+  padding-top: 82px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity 0.4s var(--ease), transform 0.5s var(--ease), visibility 0.4s;
+  overflow-y: auto;
+}
+
+.mobile-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.mobile-nav__inner {
+  padding: clamp(1.5rem, 6vw, 3rem) var(--gutter) 3rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.mobile-nav__label {
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.mobile-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav li {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  border-bottom: 1px solid rgba(197, 179, 88, 0.14);
+}
+
+.mobile-nav.is-open li {
+  opacity: 1;
+  transform: none;
+}
+
+.mobile-nav li a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+}
+
+.mobile-nav__index {
+  color: var(--gold);
+  font-size: 0.62rem;
+}
+
+.mobile-nav__foot {
+  margin-top: auto;
+  padding-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--on-dark-muted);
+}
+
+.mobile-nav__foot a:hover {
+  color: var(--gold);
+}
+
+.mobile-nav__foot .mono {
+  font-size: 0.62rem;
+  line-height: 1.7;
+  color: rgba(155, 150, 140, 0.7);
+}
+
+/* ---------- responsive ---------- */
+
+/* The phone number is the first thing to go: with three languages, the origin
+   mark and the quote button, the bar runs out of room below this width. */
+@media (max-width: 1600px) {
+  .site-header__phone {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .site-nav {
+    display: none;
+  }
+  .site-header__burger {
+    display: inline-flex;
+  }
+  .site-header__actions .btn--ghost {
+    display: none;
+  }
+}
+
+.mobile-nav__foot .origin {
+  align-self: flex-start;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .site-header__actions .origin__label {
+    display: none;
+  }
+  .site-header__actions .origin {
+    padding: 0.4rem 0.5rem;
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .logo--far {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header__inner {
+    height: 68px;
+    gap: 1rem;
+  }
+  .logo {
+    gap: 0.45rem;
+  }
+  .logo__plates {
+    gap: 0.25rem;
+  }
+  .logo__plate {
+    width: 34px;
+    height: 34px;
+    padding: 2px;
+  }
+  .logo__plate--wide {
+    width: 48px;
+  }
+  .logo--far .logo__plate {
+    width: 42px;
+    height: 42px;
+    padding: 3px;
+  }
+  .site-header .logo__plate,
+  .site-header .logo--far .logo__plate {
+    width: 78px;
+    height: 68px;
+    padding: 4px;
+  }
+  .site-header .logo__plate--wide {
+    width: 92px;
+  }
+  .logo__name {
+    font-size: 0.92rem;
+    letter-spacing: 0.22em;
+  }
+  .logo__sub {
+    font-size: 0.44rem;
+  }
+  .mobile-nav {
+    padding-top: 68px;
+  }
+}

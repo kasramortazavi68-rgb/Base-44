@@ -2,7 +2,7 @@
 
 .hero {
   position: relative;
-  height: 240svh;
+  height: 300svh;
   color: var(--on-dark);
   background: #0a0a0a;
 }
@@ -34,17 +34,20 @@
   object-position: 58% 45%;
 }
 
+/* Fallback and first frame: the still sits under the film. */
 .hero__poster {
-  filter: grayscale(0.4) contrast(1.05) brightness(0.78);
+  filter: contrast(1.04) brightness(0.78);
 }
 
+/* The film keeps its own colour: no grade. It is only revealed once there is
+   data to scrub, so the hero never shows an empty black rectangle. */
 .hero__video {
   opacity: 0;
-  filter: saturate(0.92) contrast(1.06) brightness(0.88);
-  transition: opacity 0.7s var(--ease);
+  pointer-events: none;
+  transition: opacity 800ms var(--ease);
 }
 
-.hero__video.is-ready {
+.hero--ready .hero__video {
   opacity: 1;
 }
 
@@ -66,6 +69,32 @@
   will-change: transform;
 }
 
+/* Preparing the film: one hairline sweep, no spinner. */
+.hero__progress-load {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.85;
+  animation: heroLoad 1.5s var(--ease) infinite;
+}
+
+.hero--ready .hero__progress-load {
+  display: none;
+}
+
+@keyframes heroLoad {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+[dir='ltr'] .hero__progress i {
+  transform-origin: 0% 50%;
+}
+
 .hero__scrim {
   position: absolute;
   inset: 0;
@@ -79,6 +108,16 @@
     ),
     linear-gradient(270deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0) 58%),
     radial-gradient(90% 70% at 78% 22%, rgba(197, 179, 88, 0.13), transparent 62%);
+}
+
+/* Copy sits over the film and eases away as the scroll drives the camera. */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  will-change: opacity, transform;
 }
 
 .hero__inner {
@@ -475,11 +514,18 @@
   margin-top: clamp(0rem, 3vw, 3.5rem);
 }
 
-.solutions__media img {
+.solutions__media img,
+.solutions__media video {
+  display: block;
   width: 100%;
   height: clamp(380px, 46vw, 620px);
   object-fit: cover;
   filter: grayscale(0.85) contrast(1.06) brightness(0.92);
+}
+
+/* The import film stays in its own colour. */
+.solutions__media video {
+  filter: contrast(1.04) brightness(0.92);
 }
 
 .solutions__caption {
@@ -622,7 +668,7 @@
 
 @media (max-width: 640px) {
   .hero {
-    height: 200svh;
+    height: 240svh;
   }
   .hero--static {
     height: 100svh;
@@ -827,6 +873,10 @@
 
 .home-film .solutions__media img {
   filter: grayscale(0.9) contrast(1.12) brightness(0.78);
+}
+
+.home-film .solutions__media video {
+  filter: contrast(1.06) brightness(0.86);
 }
 
 .home-film .solutions__caption {

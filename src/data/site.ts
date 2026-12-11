@@ -1,12 +1,12 @@
 export const nav = [
-  { label: 'خانه', to: '/' },
-  { label: 'محصولات', to: '/catalog' },
-  { label: 'دسته‌بندی‌ها', to: '/catalog#categories' },
-  { label: 'برندها', to: '/brands' },
-  { label: 'درباره ما', to: '/about' },
-  { label: 'خدمات', to: '/services' },
-  { label: 'تماس', to: '/contact' },
-]
+  { key: 'home', to: '/' },
+  { key: 'catalog', to: '/catalog' },
+  { key: 'categories', to: '/catalog#categories' },
+  { key: 'brands', to: '/brands' },
+  { key: 'about', to: '/about' },
+  { key: 'services', to: '/services' },
+  { key: 'contact', to: '/contact' },
+] as const
 
 export const company = {
   name: 'طزری',

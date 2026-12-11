@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Search } from './Icons'
+import { useCopy } from '../i18n/ui'
 import './vin-search.css'
 
 export default function VinSearch() {
   const [mode, setMode] = useState<'vin' | 'part'>('vin')
   const [value, setValue] = useState('')
   const navigate = useNavigate()
+  const t = useCopy()
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -17,7 +19,7 @@ export default function VinSearch() {
   return (
     <div className="searchslot">
       <form className="searchbar" onSubmit={submit} role="search">
-        <div className="searchbar__tabs" role="tablist" aria-label="روش جست‌وجو">
+        <div className="searchbar__tabs" role="tablist" aria-label={t.search.tabsLabel}>
           <button
             type="button"
             role="tab"
@@ -25,7 +27,7 @@ export default function VinSearch() {
             className={mode === 'vin' ? 'is-active' : undefined}
             onClick={() => setMode('vin')}
           >
-            با شماره VIN
+            {t.search.byVin}
           </button>
           <button
             type="button"
@@ -34,7 +36,7 @@ export default function VinSearch() {
             className={mode === 'part' ? 'is-active' : undefined}
             onClick={() => setMode('part')}
           >
-            با شماره قطعه
+            {t.search.byPart}
           </button>
         </div>
 
@@ -43,12 +45,8 @@ export default function VinSearch() {
           <input
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            placeholder={
-              mode === 'vin'
-                ? 'شماره 17 رقمی VIN خودرو را وارد کنید'
-                : 'شماره فنی OEM یا شماره قطعه را وارد کنید'
-            }
-            aria-label={mode === 'vin' ? 'شماره شناسایی خودرو' : 'شماره قطعه'}
+            placeholder={mode === 'vin' ? t.search.vinPlaceholder : t.search.partPlaceholder}
+            aria-label={mode === 'vin' ? t.search.vinAria : t.search.partAria}
             maxLength={mode === 'vin' ? 17 : 40}
             autoComplete="off"
             spellCheck={false}
@@ -57,13 +55,11 @@ export default function VinSearch() {
         </label>
 
         <button type="submit" className="btn btn--solid searchbar__submit">
-          جست‌وجوی قطعه
+          {t.search.submit}
           <ArrowRight />
         </button>
       </form>
-      <p className="searchbar__note mono">
-        تطابق دقیق · اصلی و مشابه · ارسال در 24 ساعت
-      </p>
+      <p className="searchbar__note mono">{t.search.note}</p>
     </div>
   )
 }

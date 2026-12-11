@@ -3,18 +3,19 @@ import ProductCard from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import { ArrowRight, Check, Phone } from '../components/Icons'
 import PartFigure from '../components/PartFigure'
-import { getCategory, getProduct, products } from '../data/products'
-import { company } from '../data/site'
+import { useCatalog, useSite } from '../i18n/content'
+import { useCopy } from '../i18n/ui'
 import { usePageTitle } from '../lib/usePageTitle'
 import NotFound from './NotFound'
 import './pages.css'
 
 export default function ProductDetail() {
   const { slug } = useParams()
+  const { products, getProduct, getCategory } = useCatalog()
+  const { company } = useSite()
+  const t = useCopy()
   const product = slug ? getProduct(slug) : undefined
-  usePageTitle(
-    product ? `${product.name} — بازرگانی طزری` : 'یافت نشد — طزری',
-  )
+  usePageTitle(product ? `${product.name} — ${t.common.company}` : t.product.notFoundTitle)
 
   if (!product) return <NotFound />
 
@@ -28,10 +29,10 @@ export default function ProductDetail() {
     <>
       <div className="pdp__top">
         <div className="container">
-          <nav className="breadcrumb" aria-label="مسیر صفحه">
-            <Link to="/">خانه</Link>
+          <nav className="breadcrumb" aria-label={t.product.breadcrumb}>
+            <Link to="/">{t.nav.home}</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/catalog">کاتالوگ</Link>
+            <Link to="/catalog">{t.nav.catalog}</Link>
             <span aria-hidden="true">/</span>
             <Link to={`/catalog?category=${product.category}`}>{category?.short}</Link>
             <span aria-hidden="true">/</span>
@@ -49,7 +50,9 @@ export default function ProductDetail() {
               </div>
               <div className="pdp__media-meta">
                 <span>{product.oem}</span>
-                <span>مرجع استودیویی · {product.origin}</span>
+                <span>
+                  {t.product.studioRef} · {product.origin}
+                </span>
               </div>
             </div>
 
@@ -71,7 +74,7 @@ export default function ProductDetail() {
                   {product.stock}
                 </span>
                 <span className="badge">{product.leadTime}</span>
-                <span className="badge">منشأ قابل ردیابی</span>
+                <span className="badge">{t.common.originTracked}</span>
               </div>
 
               <p className="pdp__summary">{product.summary}</p>
@@ -81,17 +84,17 @@ export default function ProductDetail() {
                   to={`/contact?product=${encodeURIComponent(product.name)}`}
                   className="btn btn--inquiry"
                 >
-                  افزودن به استعلام
+                  {t.common.addToInquiry}
                   <ArrowRight />
                 </Link>
                 <a href={company.phoneHref} className="btn btn--outline">
                   <Phone size={15} />
-                  تماس با میز تأمین
+                  {t.common.contactDesk}
                 </a>
               </div>
 
               <section className="pdp__section">
-                <h2>مشخصات فنی</h2>
+                <h2>{t.product.specs}</h2>
                 <dl className="specs">
                   {product.specs.map((spec) => (
                     <div key={spec.label}>
@@ -103,13 +106,13 @@ export default function ProductDetail() {
               </section>
 
               <section className="pdp__section">
-                <h2>سازگاری</h2>
+                <h2>{t.product.compat}</h2>
                 <table className="compat">
                   <thead>
                     <tr>
-                      <th scope="col">خودرو</th>
-                      <th scope="col">سال</th>
-                      <th scope="col">توضیح</th>
+                      <th scope="col">{t.product.compatModel}</th>
+                      <th scope="col">{t.product.compatYears}</th>
+                      <th scope="col">{t.product.compatNotes}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -125,7 +128,7 @@ export default function ProductDetail() {
               </section>
 
               <section className="pdp__section">
-                <h2>گواهی منشأ</h2>
+                <h2>{t.product.cert}</h2>
                 <ul className="feature-list">
                   {product.features.map((feature) => (
                     <li key={feature}>
@@ -144,11 +147,11 @@ export default function ProductDetail() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">مراجع مرتبط</p>
-              <h2 className="title">معمولاً با هم سفارش می‌شوند.</h2>
+              <p className="eyebrow">{t.product.relatedEyebrow}</p>
+              <h2 className="title">{t.product.relatedTitle}</h2>
             </div>
             <Link to="/catalog" className="text-link">
-              همه محصولات
+              {t.common.allProducts}
               <ArrowRight size={14} />
             </Link>
           </div>

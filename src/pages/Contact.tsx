@@ -3,31 +3,35 @@ import PageHero from '../components/PageHero'
 import QuoteForm from '../components/QuoteForm'
 import Reveal from '../components/Reveal'
 import { Mail, Pin } from '../components/Icons'
-import { branches, company } from '../data/site'
+import { useSite } from '../i18n/content'
+import { useCopy } from '../i18n/ui'
 import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function Contact() {
-  usePageTitle('تماس — بازرگانی طزری')
+  const t = useCopy()
+  usePageTitle(t.contact.pageTitle)
+
+  const { company, branches } = useSite()
   const [params] = useSearchParams()
   const product = params.get('product') ?? undefined
 
   return (
     <>
       <PageHero
-        eyebrow="میز تأمین"
+        eyebrow={t.contact.eyebrow}
         title={
           <>
-            بگویید
+            {t.contact.titleA}
             <br />
-            چه لازم دارید.
+            {t.contact.titleB}
           </>
         }
-        lead="شماره قطعه، VIN یا شرح خرابی را بفرستید. کارشناس ما با تطابق، موجودی و هزینه ارسال پاسخ می‌دهد — معمولاً در یک روز کاری."
+        lead={t.contact.lead}
         meta={[
-          { label: 'ساعت کاری', value: 'شنبه تا چهارشنبه · 9 تا 18' },
-          { label: 'خط فوری', value: '24/7 برای حساب‌ها' },
-          { label: 'پاسخ', value: 'در یک روز کاری' },
+          { label: t.contact.metaHours, value: t.contact.metaHoursValue },
+          { label: t.contact.metaHotline, value: t.contact.metaHotlineValue },
+          { label: t.contact.metaReply, value: t.contact.metaReplyValue },
         ]}
       />
 
@@ -37,46 +41,43 @@ export default function Contact() {
 
           <aside className="contact__aside">
             <div className="contact__block">
-              <h3>خط مستقیم</h3>
+              <h3>{t.contact.directLine}</h3>
               <a href={company.phoneHref} dir="ltr">
                 {company.phone}
               </a>
-              <span className="mono">شنبه تا چهارشنبه · 9:00 – 18:00</span>
+              <span className="mono">{company.hours}</span>
             </div>
 
             <div className="contact__block">
-              <h3>ایمیل</h3>
+              <h3>{t.contact.email}</h3>
               <a href={`mailto:${company.email}`} dir="ltr">
                 {company.email}
               </a>
-              <span className="mono">VIN یا شماره قطعه را پیوست کنید</span>
+              <span className="mono">{t.contact.emailNote}</span>
             </div>
 
             <div className="contact__block">
-              <h3>دفتر مرکزی</h3>
+              <h3>{t.contact.hq}</h3>
               <p>
                 <Pin size={14} />
                 <span>{company.address}</span>
               </p>
-              <span className="mono">بازدید با هماهنگی قبلی</span>
+              <span className="mono">{t.contact.hqNote}</span>
             </div>
 
             <div className="contact__block">
-              <h3>حساب‌های فعال</h3>
-              <p>
-                برای درخواست‌های فوری VOR از خط مستقیم کارشناس اختصاصی خود استفاده
-                کنید. خارج از ساعت کاری، خط حساب‌ها 24 ساعته پاسخگو است.
-              </p>
+              <h3>{t.contact.accounts}</h3>
+              <p>{t.contact.accountsText}</p>
               <a href={`mailto:${company.email}`} className="contact__link">
                 <Mail size={14} />
-                <span>درخواست دسترسی به حساب</span>
+                <span>{t.contact.accountsLink}</span>
               </a>
             </div>
 
             <div className="contact__block">
-              <h3>اطلاعات شرکت</h3>
+              <h3>{t.contact.companyInfo}</h3>
               <p>{company.legal}</p>
-              <span className="mono">شناسه ملی 1400 44 22 906 · شماره ثبت 118 442</span>
+              <span className="mono">{t.contact.companyIds}</span>
             </div>
           </aside>
         </div>
@@ -86,13 +87,10 @@ export default function Contact() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">شعبه‌ها</p>
-              <h2 className="title">چهار شعبه در بازار تهران.</h2>
+              <p className="eyebrow">{t.contact.branchesEyebrow}</p>
+              <h2 className="title">{t.contact.branchesTitle}</h2>
             </div>
-            <p className="gallery__note">
-              دفتر مرکزی در میرداماد است و ۴۰ نماینده فروش، کالا را در تمام استان‌ها
-              توزیع می‌کنند.
-            </p>
+            <p className="gallery__note">{t.contact.branchesNote}</p>
           </div>
 
           <ul className="branch-grid">

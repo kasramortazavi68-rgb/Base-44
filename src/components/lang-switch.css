@@ -1,0 +1,70 @@
+/* Two-option language control. Sits in the header actions and in the mobile
+   nav footer, so it stays reachable on every breakpoint. */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(14, 14, 14, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--on-dark-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.lang-switch button + button {
+  border-inline-start: 1px solid var(--line-dark);
+}
+
+.lang-switch button:hover {
+  color: var(--on-dark);
+}
+
+.lang-switch button.is-active {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+.lang-switch--light {
+  border-color: var(--line-light);
+  background: rgba(253, 252, 251, 0.6);
+}
+
+.lang-switch--light button {
+  color: var(--on-light-muted);
+}
+
+.lang-switch--light button + button {
+  border-inline-start-color: var(--line-light);
+}
+
+.lang-switch--light button:hover {
+  color: var(--ink);
+}
+
+.lang-switch--light button.is-active {
+  color: var(--ivory);
+  background: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .site-header__actions .lang-switch {
+    display: none;
+  }
+
+  .mobile-nav__foot .lang-switch {
+    align-self: flex-start;
+  }
+}

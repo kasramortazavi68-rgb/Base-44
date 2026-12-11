@@ -1,22 +1,21 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from '../components/Icons'
+import { useCopy } from '../i18n/ui'
 import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
 export default function NotFound() {
-  usePageTitle('یافت نشد — بازرگانی طزری')
+  const t = useCopy()
+  usePageTitle(t.notFound.pageTitle)
 
   return (
     <section className="notfound">
       <div>
-        <p className="mono">خطای 404</p>
-        <h1>این صفحه از انبار خارج شده است.</h1>
-        <p>
-          مرجعی که دنبالش بودید منتشر نشده است. موجودی کامل ما بیش از 12,000 قطعه
-          است — از کاتالوگ شروع کنید یا شماره قطعه را برای ما بفرستید.
-        </p>
+        <p className="mono">{t.notFound.code}</p>
+        <h1>{t.notFound.title}</h1>
+        <p>{t.notFound.text}</p>
         <Link to="/catalog" className="btn btn--solid">
-          بازگشت به کاتالوگ
+          {t.notFound.cta}
           <ArrowRight />
         </Link>
       </div>

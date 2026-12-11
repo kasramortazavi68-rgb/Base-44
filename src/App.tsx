@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
+import FloatingBuy from './components/FloatingBuy'
 import Footer from './components/Footer'
 import Cursor from './components/Cursor'
 import ScrollProgress from './components/ScrollProgress'
@@ -12,17 +13,21 @@ import About from './pages/About'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import { useCopy } from './i18n/ui'
 
 export default function App() {
+  const t = useCopy()
+
   return (
     <>
       <a className="skip-link" href="#main">
-        رفتن به محتوای اصلی
+        {t.skip}
       </a>
       <ScrollProgress />
       <Cursor />
       <ScrollToTop />
       <Header />
+      <FloatingBuy />
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />

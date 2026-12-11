@@ -6,38 +6,21 @@ import PartFigure from '../components/PartFigure'
 import GlobalPulse from '../components/GlobalPulse'
 import HeroVideo from '../components/HeroVideo'
 import { ArrowRight, Clock, Package, Shield, Truck } from '../components/Icons'
-import { categories, featuredProducts, products } from '../data/products'
-import { company } from '../data/site'
 import { images } from '../data/images'
+import { useCatalog, useSite } from '../i18n/content'
+import { useCopy } from '../i18n/ui'
+import { usePageTitle } from '../lib/usePageTitle'
 import './home.css'
 
-const features = [
-  { icon: <Package />, title: '12,000+ مرجع کالا', note: 'موجود در سه هاب تجمیع' },
-  { icon: <Clock />, title: 'پشتیبانی تخصصی 24/7', note: 'تأمین فنی، نه مرکز تماس' },
-  { icon: <Truck />, title: 'ارسال در 24 ساعت', note: 'برای همه اقلام موجود، در سراسر کشور' },
-  { icon: <Shield />, title: 'اصلی و مشابه', note: 'قابلیت ردیابی کامل هر محموله' },
-]
-
-const segments = [
-  {
-    title: 'برای ناوگان‌ها',
-    text: 'کیت‌های سرویس دوره‌ای، صورت‌حساب تجمیعی و اولویت‌بندی VOR برای ناوگان‌های چندبرندی.',
-    meta: 'کمترین توقف',
-  },
-  {
-    title: 'برای تعمیرگاه‌ها',
-    text: 'اقلام مصرفی روز بعد، اطلاعات فنی نصب و برنامه تعویض قطعه فرسوده که چرخه کارگاه را حفظ می‌کند.',
-    meta: 'تأمین قابل پیش‌بینی',
-  },
-  {
-    title: 'برای مالکان شخصی',
-    text: 'تطابق قطعه پیش از ارسال با VIN بررسی می‌شود — قطعات اصلی و معادل با منشأ مستند.',
-    meta: 'تطابق دقیق',
-  },
-]
+const featureIcons = [<Package />, <Clock />, <Truck />, <Shield />]
 
 export default function Home() {
-  const secondary = featuredProducts.filter((product) => product.slug !== featuredProducts[0]?.slug)
+  const t = useCopy()
+  usePageTitle(t.home.pageTitle)
+  const { company } = useSite()
+  const { categories, featured, products } = useCatalog()
+
+  const secondary = featured.filter((product) => product.slug !== featured[0]?.slug)
   const rest = products.filter((product) => !product.featured).slice(0, 2)
 
   return (
@@ -45,27 +28,24 @@ export default function Home() {
       <HeroVideo>
         <div className="hero__inner container">
           <div className="hero__top">
-            <p className="eyebrow">از ۱۳۵۳ · واردات از چین · بازار تهران</p>
+            <p className="eyebrow">{t.home.heroEyebrow}</p>
           </div>
 
           <div className="hero__main">
             <h1 className="hero__title">
-              <span>قطعه درست،</span>
-              <span className="hero__title-indent">در زمان درست.</span>
+              <span>{t.home.heroTitleA}</span>
+              <span className="hero__title-indent">{t.home.heroTitleB}</span>
             </h1>
 
             <div className="hero__aside">
-              <p className="hero__lead">
-                قطعات اصلی و تجهیزات خودرو، واردشده از چین — برای مشتریان خرد،
-                تعمیرگاه‌ها، توزیع‌کنندگان و خریداران عمده.
-              </p>
+              <p className="hero__lead">{t.home.heroLead}</p>
               <div className="hero__actions">
                 <Link to="/catalog" className="btn btn--solid">
-                  مشاهده کاتالوگ
+                  {t.common.viewCatalog}
                   <ArrowRight />
                 </Link>
                 <Link to="/contact" className="btn btn--ghost">
-                  درخواست استعلام
+                  {t.common.startInquiry}
                 </Link>
               </div>
             </div>
@@ -74,29 +54,29 @@ export default function Home() {
           <div className="hero__foot">
             <ul className="hero__facts">
               <li>
-                <strong>۱۳۵۳</strong>
-                <span className="mono">سال آغاز</span>
+                <strong>{t.home.factStartValue}</strong>
+                <span className="mono">{t.home.factStart}</span>
               </li>
               <li>
-                <strong>۴</strong>
-                <span className="mono">شعبه</span>
+                <strong>{t.home.factBranchesValue}</strong>
+                <span className="mono">{t.home.factBranches}</span>
               </li>
               <li>
-                <strong>۴۰</strong>
-                <span className="mono">نماینده فروش</span>
+                <strong>{t.home.factAgentsValue}</strong>
+                <span className="mono">{t.home.factAgents}</span>
               </li>
             </ul>
             <span className="hero__scroll mono">
-              اسکرول
+              {t.home.scroll}
               <i aria-hidden="true" />
             </span>
           </div>
         </div>
 
         <div className="hero__rail" aria-hidden="true">
-          <span>اعتماد صنعت، در مسیر حرکت</span>
+          <span>{t.home.railA}</span>
           <i />
-          <span>پیشران اقتصاد</span>
+          <span>{t.home.railB}</span>
         </div>
       </HeroVideo>
 
@@ -110,15 +90,15 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">دسته‌بندی‌های اصلی</p>
+              <p className="eyebrow">{t.home.categoriesEyebrow}</p>
               <h2 className="title categories__title">
-                بر پایه آنچه
+                {t.home.categoriesTitleA}
                 <br />
-                زودتر از کار می‌افتد.
+                {t.home.categoriesTitleB}
               </h2>
             </div>
             <Link to="/catalog" className="text-link">
-              مشاهده کاتالوگ
+              {t.common.viewCatalog}
               <ArrowRight size={14} />
             </Link>
           </div>
@@ -133,7 +113,9 @@ export default function Home() {
                       label={category.name}
                       index={`${category.count} REFS`}
                     />
-                    <span className="catcard__count mono">{category.count} مرجع</span>
+                    <span className="catcard__count mono">
+                      {category.count} {t.common.refs}
+                    </span>
                   </div>
                   <div className="catcard__body">
                     <h3>{category.name}</h3>
@@ -149,11 +131,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="strip" aria-label="استانداردهای خدمات">
+      <section className="strip" aria-label={t.home.stripLabel}>
         <div className="container strip__grid">
-          {features.map((feature, index) => (
+          {t.home.features.map((feature, index) => (
             <Reveal key={feature.title} delay={index * 80} className="strip__item">
-              <span className="strip__icon">{feature.icon}</span>
+              <span className="strip__icon">{featureIcons[index]}</span>
               <div>
                 <strong>{feature.title}</strong>
                 <span>{feature.note}</span>
@@ -167,23 +149,20 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">گالری مهندسی</p>
+              <p className="eyebrow">{t.home.galleryEyebrow}</p>
               <h2 className="title">
-                قطعاتی که
+                {t.home.galleryTitleA}
                 <br />
-                با نام مشخص می‌شوند.
+                {t.home.galleryTitleB}
               </h2>
             </div>
-            <p className="gallery__note">
-              هر مرجع پیش از ورود به کاتالوگ مستند می‌شود — متریال، تلرانس، استاندارد
-              و منشأ.
-            </p>
+            <p className="gallery__note">{t.home.galleryNote}</p>
           </div>
 
           <div className="gallery__grid">
-            {featuredProducts[0] && (
+            {featured[0] && (
               <Reveal className="gallery__wide">
-                <ProductCard product={featuredProducts[0]} wide />
+                <ProductCard product={featured[0]} wide />
               </Reveal>
             )}
             {[...secondary, ...rest].slice(0, 2).map((product, index) => (
@@ -195,11 +174,11 @@ export default function Home() {
 
           <div className="gallery__foot">
             <Link to="/catalog" className="btn btn--dark">
-              مشاهده کاتالوگ کامل
+              {t.home.galleryFoot}
               <ArrowRight />
             </Link>
             <span className="mono gallery__foot-note">
-              {products.length} مرجع منتشرشده · بیش از 12,000 قلم قابل تأمین
+              {products.length} {t.common.publishedRefs}
             </span>
           </div>
         </div>
@@ -208,16 +187,16 @@ export default function Home() {
       <section className="section section--warm solutions">
         <div className="container solutions__inner">
           <div className="solutions__content">
-            <p className="eyebrow">برای هر نوع کسب‌وکار</p>
+            <p className="eyebrow">{t.home.solutionsEyebrow}</p>
             <h2 className="title solutions__title">
-              یک صنعت.
+              {t.home.solutionsTitleA}
               <br />
-              کارهای متفاوت.
+              {t.home.solutionsTitleB}
               <br />
-              یک شریک.
+              {t.home.solutionsTitleC}
             </h2>
             <ul className="solutions__list">
-              {segments.map((segment, index) => (
+              {t.home.segments.map((segment, index) => (
                 <Reveal key={segment.title} as="li" delay={index * 90}>
                   <span className="solutions__index mono">0{index + 1}</span>
                   <div>
@@ -233,10 +212,20 @@ export default function Home() {
           </div>
 
           <div className="solutions__media">
-            <img src={images.workshop} alt="تکنسین در حال کار روی یک خودروی تجاری" loading="lazy" />
+            <video
+              className="solutions__video"
+              src="/video/import-china-iran.mp4"
+              poster={images.workshop}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={t.home.videoLabel}
+            />
             <div className="solutions__caption">
-              <span className="mono">یادداشت میدانی</span>
-              <p>رسیدگی VOR برای ناوگان شهرداری با 14 خودرو، در 36 ساعت.</p>
+              <span className="mono">{t.home.captionLabel}</span>
+              <p>{t.home.captionText}</p>
             </div>
           </div>
         </div>
@@ -251,21 +240,18 @@ export default function Home() {
         <div className="cta-band__scrim" aria-hidden="true" />
         <div className="container cta-band__inner">
           <div>
-            <p className="eyebrow">میز تأمین</p>
+            <p className="eyebrow">{t.common.supplyDesk}</p>
             <h2 className="display cta-band__title">
-              قطعه لازم دارید
+              {t.home.ctaTitleA}
               <br />
-              بدون توقف کار؟
+              {t.home.ctaTitleB}
             </h2>
           </div>
           <div className="cta-band__aside">
-            <p>
-              شماره قطعه یا VIN را بفرستید. تطابق، موجودی و هزینه ارسال را معمولاً در
-              یک روز کاری تأیید می‌کنیم.
-            </p>
+            <p>{t.home.ctaText}</p>
             <div className="cta-band__actions">
               <Link to="/contact" className="btn btn--solid">
-                شروع درخواست
+                {t.common.startRequest}
                 <ArrowRight />
               </Link>
               <a href={company.phoneHref} className="btn btn--ghost">
