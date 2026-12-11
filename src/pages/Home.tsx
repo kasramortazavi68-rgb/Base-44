@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard'
 import PartFigure from '../components/PartFigure'
 import GlobalPulse from '../components/GlobalPulse'
 import HeroVideo from '../components/HeroVideo'
+import BrandMarquee from '../components/BrandMarquee'
 import { ArrowRight, Clock, Package, Shield, Truck } from '../components/Icons'
 import { images } from '../data/images'
 import { useCatalog, useSite } from '../i18n/content'
@@ -87,6 +88,7 @@ export default function Home() {
       </div>
 
       <section className="section categories" id="categories">
+        <BrandMarquee />
         <div className="container">
           <div className="section-head">
             <div>

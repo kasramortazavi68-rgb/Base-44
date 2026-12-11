@@ -269,6 +269,17 @@
 
 /* ---------------- categories ---------------- */
 
+/* Brand marks drift behind the section; the copy sits above them. */
+.categories {
+  position: relative;
+  overflow: hidden;
+}
+
+.categories > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .categories__title {
   margin-top: 1rem;
 }

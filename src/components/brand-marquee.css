@@ -1,0 +1,61 @@
+.brandmarquee {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  align-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3.25rem);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  /* Fade the marks out at both edges instead of cutting them off. */
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.brandmarquee__row {
+  display: flex;
+  width: max-content;
+}
+
+.brandmarquee__track {
+  display: flex;
+  width: max-content;
+  animation: brandmarquee-drift 64s linear infinite;
+}
+
+.brandmarquee__row--2 .brandmarquee__track {
+  animation-duration: 92s;
+}
+
+.brandmarquee__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  padding-inline-end: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+/* The plates are white-backed, so invert turns the plate into the dark ground
+   and the mark into a light line; grayscale keeps it monochrome. */
+.brandmarquee__group img {
+  display: block;
+  width: auto;
+  height: clamp(28px, 3.2vw, 46px);
+  filter: grayscale(1) invert(1);
+  opacity: 0.3;
+}
+
+@keyframes brandmarquee-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandmarquee__track {
+    animation: none;
+  }
+}
