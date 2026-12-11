@@ -88,7 +88,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     /* Only compositor properties are written here: no layout is triggered. */
     function paint(progress: number) {
       if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`
-      if (content) {
+      if (content && !reduced) {
         const fade = Math.min(1, progress / 0.55)
         content.style.opacity = (1 - fade * 0.82).toFixed(3)
         content.style.transform = `translate3d(0, ${(-16 * fade).toFixed(2)}px, 0)`
@@ -152,6 +152,8 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       const duration = video!.duration
       if (armed && Number.isFinite(duration) && duration > 0) {
         target = Math.min(progress * duration, duration - END_GUARD)
+        /* Reduced motion: land on the frame the scroll asks for at once. */
+        if (reduced) current = target
         start()
       }
     }
@@ -218,9 +220,11 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     }
   }, [reduced, failed])
 
-  /* Reduced motion, or a film that will not load: a still hero that keeps the
-     page usable instead of a pinned stage over dead air. */
-  const still = reduced || failed
+  /* Only a film that will not load falls back to a still hero. Reduced motion
+     keeps the scroll-driven film, but maps it straight to the scroll position
+     with no easing and no copy fade: the parts still assemble under the user's
+     own scroll, never on their own. */
+  const still = failed
 
   return (
     <section
