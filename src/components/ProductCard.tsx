@@ -2,11 +2,14 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from './Icons'
 import PartFigure from './PartFigure'
 import type { Product } from '../data/products'
+import { useCopy } from '../i18n/ui'
 import './product-card.css'
 
 type Props = { product: Product; wide?: boolean }
 
 export default function ProductCard({ product, wide = false }: Props) {
+  const t = useCopy()
+
   return (
     <Link to={`/catalog/${product.slug}`} className={`pcard${wide ? ' pcard--wide' : ''}`}>
       <div className="pcard__media">
@@ -22,7 +25,7 @@ export default function ProductCard({ product, wide = false }: Props) {
         <h3 className="pcard__name">{product.name}</h3>
         <p className="pcard__sub">{product.subtitle}</p>
         <span className="pcard__link">
-          مشاهده مشخصات
+          {t.common.viewSpecs}
           <ArrowRight size={14} />
         </span>
       </div>

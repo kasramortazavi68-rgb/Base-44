@@ -1,11 +1,13 @@
 import Reveal from './Reveal'
+import { useLocale } from '../i18n/locale'
+import { useCopy } from '../i18n/ui'
 import './global-pulse.css'
 
 const hubs = [
-  { name: 'Tehran', fa: 'تهران', country: 'IR', x: 420, y: 240, side: 'left', primary: true },
-  { name: 'Dubai', fa: 'دبی', country: 'AE', x: 620, y: 330, side: 'left' },
-  { name: 'Shanghai', fa: 'شانگهای', country: 'CN', x: 900, y: 180, side: 'right' },
-  { name: 'Guangzhou', fa: 'گوانگژو', country: 'CN', x: 880, y: 300, side: 'right' },
+  { name: 'Tehran', fa: 'تهران', zh: '德黑兰', country: 'IR', x: 420, y: 240, side: 'left', primary: true },
+  { name: 'Dubai', fa: 'دبی', zh: '迪拜', country: 'AE', x: 620, y: 330, side: 'left' },
+  { name: 'Shanghai', fa: 'شانگهای', zh: '上海', country: 'CN', x: 900, y: 180, side: 'right' },
+  { name: 'Guangzhou', fa: 'گوانگژو', zh: '广州', country: 'CN', x: 880, y: 300, side: 'right' },
 ]
 
 const lanes = [
@@ -17,42 +19,43 @@ const lanes = [
 ]
 
 export default function GlobalPulse() {
+  const { locale } = useLocale()
+  const t = useCopy()
+  const hubLabel = (hub: (typeof hubs)[number]) => (locale === 'zh' ? hub.zh : hub.fa)
+
   return (
     <section className="pulse section section--dark" aria-labelledby="pulse-title">
       <div className="container">
         <div className="pulse__head">
           <Reveal>
-            <p className="eyebrow">شبکه تأمین</p>
+            <p className="eyebrow">{t.pulse.eyebrow}</p>
             <h2 id="pulse-title" className="title pulse__title">
-              یک زنجیره تأمین،
+              {t.pulse.titleA}
               <br />
-              مهندسی‌شده از ابتدا تا انتها.
+              {t.pulse.titleB}
             </h2>
           </Reveal>
           <Reveal delay={120} className="pulse__aside">
-            <p className="lead">
-              تأمین مستقیم از کارخانه‌های چین و تجمیع در تهران — یک فاکتور، یک برنامه
-              زمانی و یک مسئول، از درِ کارخانه تا کف کارگاه.
-            </p>
+            <p className="lead">{t.pulse.lead}</p>
             <ul className="pulse__facts">
               <li>
-                <span className="mono">مسیرها</span>
-                <strong>کریدور چین ← ایران</strong>
+                <span className="mono">{t.pulse.factLanes}</span>
+                <strong>{t.pulse.factLanesValue}</strong>
               </li>
               <li>
-                <span className="mono">زمان تحویل</span>
-                <strong>4 تا 9 روز هوایی</strong>
+                <span className="mono">{t.pulse.factLead}</span>
+                <strong>{t.pulse.factLeadValue}</strong>
               </li>
               <li>
-                <span className="mono">تجمیع</span>
-                <strong>شانگهای · گوانگژو · تهران</strong>
+                <span className="mono">{t.pulse.factHubs}</span>
+                <strong>{t.pulse.factHubsValue}</strong>
               </li>
             </ul>
           </Reveal>
         </div>
 
         <Reveal className="pulse__canvas" delay={80}>
-          <svg viewBox="0 0 1200 520" role="img" aria-label="کریدور واردات از چین به ایران و توزیع در سراسر کشور">
+          <svg viewBox="0 0 1200 520" role="img" aria-label={t.pulse.aria}>
             <defs>
               <linearGradient id="lane" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#C5B358" stopOpacity="0.05" />
@@ -104,9 +107,9 @@ export default function GlobalPulse() {
             </g>
           </svg>
           <div className="pulse__legend mono">
-            <span>کریدور چین</span>
-            <span>۴۰ نماینده فروش</span>
-            <span>توزیع در تمام استان‌ها</span>
+            <span>{t.pulse.legendChina}</span>
+            <span>{t.pulse.legendAgents}</span>
+            <span>{t.pulse.legendDistribution}</span>
           </div>
         </Reveal>
 
@@ -114,8 +117,8 @@ export default function GlobalPulse() {
           {hubs.map((hub) => (
             <li key={hub.name}>
               <span className="mono">{hub.country}</span>
-              <strong>{hub.fa}</strong>
-              <span className="mono">هاب</span>
+              <strong>{hubLabel(hub)}</strong>
+              <span className="mono">{t.pulse.hub}</span>
             </li>
           ))}
         </ul>

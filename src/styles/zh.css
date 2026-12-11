@@ -1,0 +1,81 @@
+/* ============================================================
+   Chinese typography layer (LTR)
+   Loaded after the Persian layer. Persian rules in fa.css set
+   tight tracking and tall line boxes; Chinese needs the opposite
+   of the tracking rule (loose, never broken) and slightly taller
+   line boxes for dense glyph blocks.
+   ============================================================ */
+
+html[lang='zh-CN'] {
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans SC',
+    'Microsoft YaHei', 'WenQuanYi Micro Hei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', ui-monospace,
+    monospace;
+}
+
+html[lang='zh-CN'] body {
+  letter-spacing: 0.01em;
+}
+
+html[lang='zh-CN'] .eyebrow {
+  letter-spacing: 0.14em;
+}
+
+html[lang='zh-CN'] .mono {
+  letter-spacing: 0.06em;
+}
+
+/* ---------- headings ---------- */
+
+html[lang='zh-CN'] .hero__title,
+html[lang='zh-CN'] .page-hero__title,
+html[lang='zh-CN'] .pdp__title,
+html[lang='zh-CN'] .cta-band__title,
+html[lang='zh-CN'] .title,
+html[lang='zh-CN'] .notfound h1 {
+  letter-spacing: 0;
+}
+
+html[lang='zh-CN'] .hero__title {
+  line-height: 1.22;
+}
+
+html[lang='zh-CN'] .page-hero__title,
+html[lang='zh-CN'] .cta-band__title,
+html[lang='zh-CN'] .notfound h1 {
+  line-height: 1.35;
+}
+
+html[lang='zh-CN'] .pdp__title {
+  line-height: 1.4;
+}
+
+/* ---------- body copy ---------- */
+
+html[lang='zh-CN'] .pdp__summary,
+html[lang='zh-CN'] .about-body,
+html[lang='zh-CN'] .solutions__list p,
+html[lang='zh-CN'] .svc p,
+html[lang='zh-CN'] .brandcard p,
+html[lang='zh-CN'] .contact__block a,
+html[lang='zh-CN'] .contact__block p,
+html[lang='zh-CN'] .footer__brand p,
+html[lang='zh-CN'] .footer-signoff__meta p,
+html[lang='zh-CN'] .strip__item div span,
+html[lang='zh-CN'] .process__step p,
+html[lang='zh-CN'] .solutions__caption p,
+html[lang='zh-CN'] .brands-note__text,
+html[lang='zh-CN'] .gallery__note {
+  line-height: 1.95;
+}
+
+/* ---------- small labels ---------- */
+
+html[lang='zh-CN'] .site-nav a,
+html[lang='zh-CN'] .site-header__phone,
+html[lang='zh-CN'] .btn--sm,
+html[lang='zh-CN'] .chip,
+html[lang='zh-CN'] .badge,
+html[lang='zh-CN'] .pcard__link {
+  letter-spacing: 0.03em;
+}

@@ -2,48 +2,34 @@ import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import { ArrowRight } from '../components/Icons'
-import { stats } from '../data/products'
-import { coverage } from '../data/site'
+import { useSite } from '../i18n/content'
+import { useCopy } from '../i18n/ui'
 import { usePageTitle } from '../lib/usePageTitle'
 import './pages.css'
 
-const timeline = [
-  {
-    year: '۱۳۵۳',
-    title: 'آغاز در راسته واردات',
-    text: 'حاج فتح‌الله طزری واردات و پخش لوازم یدکی از ژاپن و تایوان را آغاز کرد؛ این مجموعه نخستین واردکننده اجناس تایوانی در بازار ایران است.',
-  },
-  {
-    year: '۱۳۷۴',
-    title: 'ادامه با نسل دوم',
-    text: 'امیر، ناصر و منصور طزری کار را ادامه دادند و شبکه توزیع مجموعه را در سراسر کشور گسترش دادند.',
-  },
-  {
-    year: 'امروز',
-    title: 'چهار شعبه، چهل نماینده',
-    text: 'شعب مجموعه در بازار تهران به چهار شعبه رسیده و ۴۰ نماینده فروش در تمام استان‌ها کالا را توزیع می‌کنند.',
-  },
-]
-
 export default function About() {
-  usePageTitle('درباره ما — بازرگانی طزری')
+  const t = useCopy()
+  usePageTitle(t.about.pageTitle)
+
+  const { coverage } = useSite()
+  const statLabels = [t.about.stats.start, t.about.stats.branches, t.about.stats.agents, t.about.stats.models]
 
   return (
     <>
       <PageHero
-        eyebrow="درباره طزری"
+        eyebrow={t.about.eyebrow}
         title={
           <>
-            از یک راسته،
+            {t.about.titleA}
             <br />
-            تا چهار شعبه.
+            {t.about.titleB}
           </>
         }
-        lead="فعالیت بازرگانی طزری از سال ۱۳۵۳ در راسته واردات و پخش لوازم یدکی آغاز شد؛ امروز واردکننده قطعات خودروهای چینی و مونتاژی با چهار شعبه در بازار تهران هستیم."
+        lead={t.about.lead}
         meta={[
-          { label: 'آغاز فعالیت', value: '۱۳۵۳' },
-          { label: 'شعبه', value: '۴ در بازار تهران' },
-          { label: 'نماینده فروش', value: '۴۰ در سراسر کشور' },
+          { label: t.about.metaStart, value: t.about.metaStartValue },
+          { label: t.about.metaBranches, value: t.about.metaBranchesValue },
+          { label: t.about.metaAgents, value: t.about.metaAgentsValue },
         ]}
       />
 
@@ -52,29 +38,15 @@ export default function About() {
           <div className="about-intro">
             <Reveal>
               <div className="about-body">
-                <p>
-                  فعالیت این مجموعه از سال ۱۳۵۳ به وسیله حاج فتح‌الله طزری در راسته
-                  واردات و پخش لوازم یدکی آغاز شد؛ ابتدا با واردات قطعات از ژاپن و
-                  تایوان به ایران. بازرگانی طزری نخستین واردکننده اجناس تایوانی در
-                  بازار ایران است.
-                </p>
-                <p>
-                  از سال ۱۳۷۴ فرزندان او — امیر، ناصر و منصور طزری — این مسیر را
-                  ادامه دادند و در همین دوره تعداد شعب مجموعه در بازار تهران به چهار
-                  شعبه افزایش پیدا کرد.
-                </p>
-                <p>
-                  امروز تمرکز ما واردات قطعات خودروهای چینی و مونتاژی است: مزدا، کارا،
-                  کاپرا، وینگل، پیکاپ، ماکسیما، فیدلیتی، دیگنیتی، ریسپکت، لاماری و
-                  کلوت. نخستین واردکننده قطعات فیدلیتی و دیگنیتی در بازار ایران
-                  هستیم و نمایندگی انحصاری VERTEX PART را در ایران داریم.
-                </p>
+                {t.about.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </Reveal>
             <Reveal delay={120}>
               <figure className="brand-crest">
-                <img src="/brand/tazari-crest.jpg" alt="نشان بازرگانی طزری" loading="lazy" />
-                <figcaption className="mono">نشان بازرگانی طزری · از ۱۳۵۳</figcaption>
+                <img src="/brand/tazari-crest.jpg" alt={t.about.crestAlt} loading="lazy" />
+                <figcaption className="mono">{t.about.crestCaption}</figcaption>
               </figure>
             </Reveal>
           </div>
@@ -83,10 +55,10 @@ export default function About() {
 
       <section className="stats-band">
         <div className="container stats-band__grid">
-          {stats.map((item) => (
-            <div key={item.label} className="stats-band__item">
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
+          {t.about.statValues.map((value, index) => (
+            <div key={statLabels[index]} className="stats-band__item">
+              <strong>{value}</strong>
+              <span>{statLabels[index]}</span>
             </div>
           ))}
         </div>
@@ -94,15 +66,15 @@ export default function About() {
 
       <section className="section">
         <div className="container">
-          <p className="eyebrow">تاریخچه</p>
+          <p className="eyebrow">{t.about.timelineEyebrow}</p>
           <h2 className="title" style={{ marginTop: '1rem', maxWidth: '20ch' }}>
-            سه نسل،
+            {t.about.timelineTitleA}
             <br />
-            یک راسته.
+            {t.about.timelineTitleB}
           </h2>
 
           <ul className="timeline">
-            {timeline.map((entry, index) => (
+            {t.about.timeline.map((entry, index) => (
               <Reveal as="li" key={entry.year} delay={index * 50}>
                 <span className="mono">{entry.year}</span>
                 <div>
@@ -119,17 +91,14 @@ export default function About() {
         <div className="container">
           <div className="section-head">
             <div>
-              <p className="eyebrow">پوشش خودرویی</p>
+              <p className="eyebrow">{t.about.coverageEyebrow}</p>
               <h2 className="title">
-                قطعات برای خودروهای
+                {t.about.coverageTitleA}
                 <br />
-                چینی و مونتاژی.
+                {t.about.coverageTitleB}
               </h2>
             </div>
-            <p className="gallery__note">
-              نخستین واردکننده قطعات فیدلیتی و دیگنیتی در بازار ایران — با تأمین
-              مستقیم از چین.
-            </p>
+            <p className="gallery__note">{t.about.coverageNote}</p>
           </div>
 
           <ul className="coverage">
@@ -144,39 +113,28 @@ export default function About() {
         <div className="container">
           <div className="agency">
             <div className="agency__body">
-              <p className="eyebrow">نمایندگی انحصاری در ایران</p>
+              <p className="eyebrow">{t.about.agencyEyebrow}</p>
               <div className="agency__marks">
-                <img src="/brand/tazari-trading.jpg" alt="لوگوی بازرگانی طزری" loading="lazy" />
-                <img src="/brand/tazari-crest.jpg" alt="نشان بازرگانی طزری" loading="lazy" />
+                <img src="/brand/tazari-trading.jpg" alt={t.common.company} loading="lazy" />
+                <img src="/brand/tazari-crest.jpg" alt={t.about.crestAlt} loading="lazy" />
               </div>
-              <h2 className="title agency__title">VERTEX PART</h2>
-              <p>
-                نماینده انحصاری VERTEX PART در ایران؛ شامل مجموعه کامل لنت‌های ترمز و
-                فن‌های کلاچ برای انواع خودروهای چینی و مونتاژی.
-              </p>
-              <p className="agency__note">
-                کلیه محصولات این برندها با گارانتی و وارانتی ارائه می‌شوند.
-              </p>
+              <h2 className="title agency__title">{t.about.agencyTitle}</h2>
+              <p>{t.about.agencyText}</p>
+              <p className="agency__note">{t.about.agencyNote}</p>
             </div>
             <ul className="agency__list">
-              <li>
-                <span className="mono">01</span>
-                مجموعه کامل لنت‌های ترمز
-              </li>
-              <li>
-                <span className="mono">02</span>
-                فن‌های کلاچ انواع خودرو
-              </li>
-              <li>
-                <span className="mono">03</span>
-                گارانتی و وارانتی محصولات
-              </li>
+              {t.about.agencyList.map((item, index) => (
+                <li key={item}>
+                  <span className="mono">0{index + 1}</span>
+                  {item}
+                </li>
+              ))}
             </ul>
           </div>
 
           <div style={{ marginTop: 'clamp(2rem, 4vw, 3rem)' }}>
             <Link to="/contact" className="btn btn--dark">
-              همکاری با میز تأمین
+              {t.about.agencyCta}
               <ArrowRight />
             </Link>
           </div>

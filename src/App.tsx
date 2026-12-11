@@ -13,12 +13,15 @@ import About from './pages/About'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import { useCopy } from './i18n/ui'
 
 export default function App() {
+  const t = useCopy()
+
   return (
     <>
       <a className="skip-link" href="#main">
-        رفتن به محتوای اصلی
+        {t.skip}
       </a>
       <ScrollProgress />
       <Cursor />

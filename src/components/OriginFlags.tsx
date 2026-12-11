@@ -1,6 +1,10 @@
+import { useCopy } from '../i18n/ui'
+
 export default function OriginFlags({ label = true }: { label?: boolean }) {
+  const t = useCopy()
+
   return (
-    <span className="origin" role="img" aria-label="واردات مستقیم از چین به ایران">
+    <span className="origin" role="img" aria-label={t.common.importAria}>
       <span className="origin__flag">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect width="24" height="8" fill="#239f40" />
@@ -25,7 +29,7 @@ export default function OriginFlags({ label = true }: { label?: boolean }) {
           <circle cx="12.4" cy="12.6" r=".85" fill="#ffde00" />
         </svg>
       </span>
-      {label && <span className="origin__label">واردات از چین</span>}
+      {label && <span className="origin__label">{t.common.chinaImport}</span>}
     </span>
   )
 }

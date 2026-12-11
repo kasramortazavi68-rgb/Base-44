@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Close, Search } from './Icons'
-import { categories, products } from '../data/products'
+import { useCatalog } from '../i18n/content'
+import { useCopy } from '../i18n/ui'
 import './buy-search.css'
-
-const categoryName = (slug: string) => categories.find((item) => item.slug === slug)?.name ?? slug
 
 type Props = { open: boolean; onClose: () => void }
 
@@ -14,6 +13,10 @@ export default function BuySearch({ open, onClose }: Props) {
   const [term, setTerm] = useState('')
   const inputRef = useRef<HTMLInputElement | null>(null)
   const navigate = useNavigate()
+  const t = useCopy()
+  const { products, categories } = useCatalog()
+
+  const categoryName = (slug: string) => categories.find((item) => item.slug === slug)?.name ?? slug
 
   useEffect(() => {
     if (!open) return
@@ -51,7 +54,7 @@ export default function BuySearch({ open, onClose }: Props) {
           .includes(needle),
       )
       .slice(0, 6)
-  }, [needle])
+  }, [needle, products, categories])
 
   if (!open) return null
 
@@ -62,7 +65,7 @@ export default function BuySearch({ open, onClose }: Props) {
   }
 
   return (
-    <div className="buy-search" role="dialog" aria-modal="true" aria-label="جستجوی قطعات">
+    <div className="buy-search" role="dialog" aria-modal="true" aria-label={t.buy.dialog}>
       <div className="buy-search__backdrop" onClick={onClose} />
 
       <div className="buy-search__panel">
@@ -70,10 +73,10 @@ export default function BuySearch({ open, onClose }: Props) {
 
         <div className="buy-search__head">
           <div>
-            <p className="eyebrow">خرید قطعه</p>
-            <h2 className="buy-search__title">دنبال چه قطعه‌ای هستید؟</h2>
+            <p className="eyebrow">{t.buy.eyebrow}</p>
+            <h2 className="buy-search__title">{t.buy.title}</h2>
           </div>
-          <button type="button" className="buy-search__close" onClick={onClose} aria-label="بستن جستجو">
+          <button type="button" className="buy-search__close" onClick={onClose} aria-label={t.buy.close}>
             <Close size={20} />
           </button>
         </div>
@@ -88,11 +91,11 @@ export default function BuySearch({ open, onClose }: Props) {
             type="search"
             value={term}
             onChange={(event) => setTerm(event.target.value)}
-            placeholder="نام قطعه، شماره فنی یا برند…"
-            aria-label="جستجوی قطعه"
+            placeholder={t.buy.placeholder}
+            aria-label={t.buy.inputAria}
           />
           <button type="submit" className="btn btn--solid btn--sm">
-            جستجو
+            {t.buy.submit}
             <ArrowRight />
           </button>
         </form>
@@ -112,16 +115,14 @@ export default function BuySearch({ open, onClose }: Props) {
         </ul>
 
         {results.length === 0 && (
-          <p className="buy-search__empty">
-            چیزی با «{term.trim()}» پیدا نشد. موجودی کامل ما بیش از این گزیده است — درخواست استعلام بفرستید.
-          </p>
+          <p className="buy-search__empty">{t.buy.empty.replace('{q}', term.trim())}</p>
         )}
 
         <div className="buy-search__foot">
           <Link to="/catalog" onClick={onClose}>
-            همه محصولات در کاتالوگ
+            {t.buy.footLink}
           </Link>
-          <span className="mono">{products.length} قلم منتشرشده</span>
+          <span className="mono">{t.buy.footCount.replace('{n}', String(products.length))}</span>
         </div>
       </div>
     </div>
