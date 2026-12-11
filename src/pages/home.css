@@ -2,7 +2,7 @@
 
 .hero {
   position: relative;
-  height: 240svh;
+  height: 300svh;
   color: var(--on-dark);
   background: #0a0a0a;
 }
@@ -25,23 +25,30 @@
 }
 
 .hero__poster,
-.hero__canvas {
+.hero__video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.hero__poster {
   object-fit: cover;
   object-position: 58% 45%;
+}
+
+/* Fallback and first frame: the still sits under the film. */
+.hero__poster {
   filter: contrast(1.04) brightness(0.78);
 }
 
-/* The film keeps its own colour: no grayscale grade. */
-.hero__canvas {
-  display: block;
-  filter: contrast(1.04) brightness(0.9);
+/* The film keeps its own colour: no grade. It is only revealed once there is
+   data to scrub, so the hero never shows an empty black rectangle. */
+.hero__video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms var(--ease);
+}
+
+.hero--ready .hero__video {
+  opacity: 1;
 }
 
 .hero__progress {
@@ -62,6 +69,28 @@
   will-change: transform;
 }
 
+/* Preparing the film: one hairline sweep, no spinner. */
+.hero__progress-load {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.85;
+  animation: heroLoad 1.5s var(--ease) infinite;
+}
+
+.hero--ready .hero__progress-load {
+  display: none;
+}
+
+@keyframes heroLoad {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
 [dir='ltr'] .hero__progress i {
   transform-origin: 0% 50%;
 }
@@ -79,6 +108,16 @@
     ),
     linear-gradient(270deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0) 58%),
     radial-gradient(90% 70% at 78% 22%, rgba(197, 179, 88, 0.13), transparent 62%);
+}
+
+/* Copy sits over the film and eases away as the scroll drives the camera. */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  will-change: opacity, transform;
 }
 
 .hero__inner {
@@ -629,7 +668,7 @@
 
 @media (max-width: 640px) {
   .hero {
-    height: 200svh;
+    height: 240svh;
   }
   .hero--static {
     height: 100svh;
