@@ -12,7 +12,7 @@ const POSTER = '/video/hero-poster.jpg'
  */
 export default function HeroVideo({ children }: { children: ReactNode }) {
   const sectionRef = useRef<HTMLElement | null>(null)
-  const mediaRef = useRef<HTMLDivElement | null>(null)
+  const posterRef = useRef<HTMLImageElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const barRef = useRef<HTMLElement | null>(null)
   const [reduced, setReduced] = useState(
@@ -72,9 +72,9 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       // The film completes at 90% of the track so the final frame holds before the next section.
       const progress = Math.min(1, Math.max(0, travelled / 0.9))
       if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`
-      // The film itself also pushes in slightly as the track is scrolled, so the
-      // opening always reads as motion even before the video can paint a frame.
-      if (mediaRef.current) mediaRef.current.style.transform = `scale(${1 + progress * 0.07})`
+      // Only the still poster pushes in; the video itself must stay untransformed
+      // or Safari stops repainting its seeked frames.
+      if (posterRef.current) posterRef.current.style.transform = `scale(${1 + progress * 0.07})`
       target = duration ? progress * duration : 0
       run()
     }
@@ -93,14 +93,27 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     )
     observer.observe(section)
 
+    // Once real frames are available, sync the film to where the page already
+    // is — otherwise a slow load leaves it stuck on the first frame until the
+    // next scroll event.
+    const onReady = () => {
+      onMeta()
+      measure()
+    }
+
     video.addEventListener('loadedmetadata', onMeta)
+    video.addEventListener('loadeddata', onReady)
+    video.addEventListener('canplay', onReady)
     window.addEventListener('scroll', measure, { passive: true })
     window.addEventListener('resize', measure)
     if (video.readyState >= 1) onMeta()
+    if (video.readyState >= 2) onReady()
 
     return () => {
       observer.disconnect()
       video.removeEventListener('loadedmetadata', onMeta)
+      video.removeEventListener('loadeddata', onReady)
+      video.removeEventListener('canplay', onReady)
       window.removeEventListener('scroll', measure)
       window.removeEventListener('resize', measure)
       if (frame) cancelAnimationFrame(frame)
@@ -110,8 +123,8 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   return (
     <section ref={sectionRef} className={`hero${reduced ? ' hero--static' : ''}`}>
       <div className="hero__stage">
-        <div className="hero__media" ref={mediaRef} aria-hidden="true">
-          <img className="hero__poster" src={POSTER} alt="" />
+        <div className="hero__media" aria-hidden="true">
+          <img ref={posterRef} className="hero__poster" src={POSTER} alt="" />
           {!reduced && (
             <video
               ref={videoRef}

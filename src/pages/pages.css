@@ -40,21 +40,21 @@
   pointer-events: none;
 }
 
-/* The crest band is exactly the height of the site header and sits right under
-   it. The crest keeps its own colours — no grade, tint or blend — and drifts
-   the way the import flags used to. */
-.page-hero__crest-band {
+/* The crest fills the whole black header as a large, faded watermark behind
+   the nav and the page title — never a plate or a card. It keeps its own
+   colours (no grade, tint or blend) and only drops its opacity, so it drifts
+   like the import flags used to while every label stays readable. */
+.page-hero__watermark {
   position: absolute;
-  inset-inline: 0;
-  top: 84px;
-  height: 82px;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 0.14;
   animation: heroCrestDrift 26s ease-in-out infinite;
 }
 
-.page-hero__crest {
+.page-hero__watermark img {
   display: block;
   height: 100%;
   width: auto;
@@ -110,7 +110,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .page-hero::before,
-  .page-hero__crest-band,
+  .page-hero__watermark,
   .page-hero__gust {
     animation: none;
   }
@@ -1181,9 +1181,5 @@
 @media (max-width: 720px) {
   .page-hero {
     padding-top: 158px;
-  }
-  .page-hero__crest-band {
-    top: 76px;
-    height: 60px;
   }
 }

@@ -22,8 +22,6 @@
 .hero__media {
   position: absolute;
   inset: 0;
-  transform-origin: 58% 45%;
-  will-change: transform;
 }
 
 .hero__poster,
@@ -38,6 +36,8 @@
 
 .hero__poster {
   filter: contrast(1.04) brightness(0.78);
+  transform-origin: 58% 45%;
+  will-change: transform;
 }
 
 /* The film keeps its own colour: no grayscale grade. */

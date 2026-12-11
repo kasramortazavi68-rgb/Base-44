@@ -11,15 +11,15 @@ type Props = {
 export default function PageHero({ eyebrow, title, lead, meta = [], children }: Props) {
   return (
     <header className="page-hero">
-      {/* Inner-page heroes keep the home film alive: the Tazari crest rides in
-          the header-high band under the nav and drifts like the film, in its
-          own colours, over the flat black stage. */}
+      {/* Inner-page heroes keep the home film alive: the Tazari crest floats as
+          a large, faint watermark behind the whole black header — part of the
+          background, in its own colours, never a plate or card. */}
       <div className="page-hero__motion" aria-hidden="true">
+        <span className="page-hero__watermark">
+          <img src="/brand/tazari-crest-gold.png" alt="" />
+        </span>
         <span className="page-hero__gust" />
         <span className="page-hero__gust page-hero__gust--b" />
-        <span className="page-hero__crest-band">
-          <img className="page-hero__crest" src="/brand/tazari-crest.jpg" alt="" />
-        </span>
       </div>
       <div className="container page-hero__inner">
         <div className="page-hero__title-wrap">
