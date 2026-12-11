@@ -643,6 +643,79 @@ export const enProducts: Record<string, LocalizedProduct> = {
     stock: 'In stock · 19 kits',
     leadTime: 'Ships within 48 hours',
   },
+  'fuel-strainer-nissan': {
+    name: 'Nissan fuel strainer',
+    subtitle: 'NISSAN GROUP · genuine · sealed bag',
+    origin: 'On request',
+    summary:
+      'In-tank fuel strainer with a white plastic mesh and the connector that clips onto the pump, supplied in the maker sealed bag inside the original NISSAN GROUP carton.',
+    specs: [
+      { label: 'Type', value: 'In-tank fuel strainer' },
+      { label: 'Maker', value: 'NISSAN GROUP (genuine)' },
+      { label: 'Material', value: 'Fuel-resistant plastic' },
+      { label: 'Packaging', value: 'Sealed bag + original carton' },
+    ],
+    compatibility: [
+      { model: 'Nissan (confirm by VIN)', years: '—', notes: 'Per the maker label; confirm the final match by VIN' },
+    ],
+    features: ['Maker sealed bag', 'Original NISSAN GROUP carton and label', 'Price and stock on request'],
+    stock: 'Stock on request',
+    leadTime: 'On request',
+  },
+  'engine-mount-rbi': {
+    name: 'Engine and transmission mount',
+    subtitle: 'RBI · steel body with rubber bush',
+    origin: 'On request',
+    summary:
+      'Engine and transmission mount with a steel body and pressed-in rubber bush, in the original RBI carton labelled ENGINE / TRANSMISSION MOUNT.',
+    specs: [
+      { label: 'Type', value: 'Engine and transmission mount' },
+      { label: 'Maker', value: 'RBI' },
+      { label: 'Material', value: 'Steel with rubber bush' },
+      { label: 'Packaging', value: 'Original maker carton' },
+    ],
+    compatibility: [
+      { model: 'Nissan (confirm by VIN)', years: '—', notes: 'Confirm the final match by VIN' },
+    ],
+    features: ['Pressed-in rubber bush', 'Original RBI carton and label', 'Price and stock on request'],
+    stock: 'Stock on request',
+    leadTime: 'On request',
+  },
+  'fuel-pump-module': {
+    name: 'In-tank fuel pump',
+    subtitle: 'With level sender and connector',
+    origin: 'On request',
+    summary:
+      'In-tank fuel pump assembly with the pump body, fuel level sender, electrical connector and a two-outlet top flange, in the maker carton.',
+    specs: [
+      { label: 'Type', value: 'In-tank fuel pump assembly' },
+      { label: 'Contents', value: 'Pump, sender, connector, top flange' },
+      { label: 'Packaging', value: 'Maker carton' },
+    ],
+    compatibility: [
+      { model: 'Confirm by VIN', years: '—', notes: 'Confirm the vehicle model and tank type' },
+    ],
+    features: ['Sender and connector included', 'Two-outlet top flange', 'Price and stock on request'],
+    stock: 'Stock on request',
+    leadTime: 'On request',
+  },
+  'cable-switch-maxima': {
+    name: 'Maxima cable switch',
+    subtitle: 'TA YOMEI · Taiwan · 2000–2005',
+    origin: 'Taiwan',
+    summary:
+      'Cable switch with a plastic body and plug terminals, made by TA YOMEI in Taiwan, supplied with the maker carton and label for the 2000 to 2005 Nissan Maxima.',
+    specs: [
+      { label: 'Type', value: 'Cable switch' },
+      { label: 'Maker', value: 'TA YOMEI' },
+      { label: 'Origin', value: 'Taiwan' },
+      { label: 'Packaging', value: 'Maker carton' },
+    ],
+    compatibility: [{ model: 'Nissan Maxima', years: '2000 – 2005', notes: 'Per the maker label: MODEL MAXIMA 00-05' }],
+    features: ['Plastic body with plug terminals', 'Original carton and label', 'Price and stock on request'],
+    stock: 'Stock on request',
+    leadTime: 'On request',
+  },
 }
 
 export const enBrands: Record<string, LocalizedBrand> = {
