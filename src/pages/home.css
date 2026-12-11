@@ -62,6 +62,10 @@
   will-change: transform;
 }
 
+[dir='ltr'] .hero__progress i {
+  transform-origin: 0% 50%;
+}
+
 .hero__scrim {
   position: absolute;
   inset: 0;

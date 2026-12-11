@@ -3,18 +3,24 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 const FRAME_COUNT = 101
 const POSTER = '/video/hero-poster.jpg'
 
+/* Frames are fetched around the scroll position instead of all at once, so the
+   picture the scroll asks for is always the first one to arrive. */
+const LEAD = 14
+const TRAIL = 6
+
 const frameSrc = (index: number) => `/hero-frames/f${String(index).padStart(3, '0')}.webp`
 
 /**
  * Scroll-driven cinematic hero.
- * The section is taller than the viewport; a sticky stage holds a canvas.
- * A pre-rendered frame sequence is drawn straight from the scroll progress
- * inside the section, so the film sits exactly where the page is: it runs
- * backwards on the way up, never plays on its own and never eases behind the
- * scroll. Frame 0 is the exploded parts, the last frame is the finished car.
+ * The section is taller than the sticky stage; the stage stays pinned and a
+ * canvas shows the assembly frame that belongs to the exact scroll position.
+ * Scroll progress is measured against the sticky stage itself, and a frame is
+ * only ever painted at or behind that progress — the film can never run ahead
+ * of the page, and it walks backwards on the way up.
  */
 export default function HeroVideo({ children }: { children: ReactNode }) {
   const sectionRef = useRef<HTMLElement | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const barRef = useRef<HTMLElement | null>(null)
   const drawnRef = useRef(-1)
@@ -32,6 +38,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (reduced) return
     const section = sectionRef.current
+    const stage = stageRef.current
     const canvas = canvasRef.current
     if (!section || !canvas) return
 
@@ -43,19 +50,23 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       image.decoding = 'async'
       return image
     })
+    const requested = new Array<boolean>(FRAME_COUNT).fill(false)
 
-    /* The highest already-decoded frame at or before the wanted one, so the
-       picture only ever advances in order while the rest are still arriving. */
+    /* The highest already-decoded frame at or before the wanted one. Never
+       ahead of it: showing a later frame would decouple the assembly from the
+       scroll and make it jump forward on its own. */
     const pick = (index: number) => {
       for (let i = index; i >= 0; i -= 1) {
         const image = frames[i]
         if (image?.complete && image.naturalWidth) return i
       }
-      for (let i = index + 1; i < FRAME_COUNT; i += 1) {
-        const image = frames[i]
-        if (image?.complete && image.naturalWidth) return i
-      }
       return -1
+    }
+
+    const request = (index: number) => {
+      if (index < 0 || index >= FRAME_COUNT || requested[index]) return
+      requested[index] = true
+      frames[index].src = frameSrc(index)
     }
 
     const draw = (index: number) => {
@@ -83,21 +94,26 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     }
 
     const paint = () => {
-      const span = section.offsetHeight - window.innerHeight
+      // The pinned distance is the section minus the sticky stage, not minus
+      // the window: on mobile the two differ while the browser bar collapses.
+      const span = section.offsetHeight - (stage?.offsetHeight ?? window.innerHeight)
       const rect = section.getBoundingClientRect()
       const progress = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0
       if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`
       const wanted = Math.round(progress * (FRAME_COUNT - 1))
+      for (let i = wanted - TRAIL; i <= wanted + LEAD; i += 1) request(i)
       if (wanted === drawnRef.current) return
       const available = pick(wanted)
-      if (available >= 0) draw(available)
+      if (available >= 0 && available !== drawnRef.current) draw(available)
     }
 
-    frames.forEach((image, index) => {
+    frames.forEach((image) => {
       image.addEventListener('load', () => {
-        if (!disposed) paint()
+        if (disposed) return
+        const decoded = image.decode?.()
+        if (decoded) decoded.then(() => !disposed && paint()).catch(() => !disposed && paint())
+        else paint()
       })
-      image.src = frameSrc(index)
     })
 
     const onScroll = () => {
@@ -113,8 +129,21 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       paint()
     }
 
+    /* Back/forward cache and tab switches restore a page without a scroll
+       event; re-read the position so the frame matches the page again. */
+    const onShow = () => {
+      drawnRef.current = -1
+      paint()
+    }
+
+    const onVisibility = () => {
+      if (!document.hidden) onShow()
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
+    window.addEventListener('pageshow', onShow)
+    document.addEventListener('visibilitychange', onVisibility)
     paint()
 
     return () => {
@@ -122,13 +151,15 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       if (queued) cancelAnimationFrame(queued)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('pageshow', onShow)
+      document.removeEventListener('visibilitychange', onVisibility)
       drawnRef.current = -1
     }
   }, [reduced])
 
   return (
     <section ref={sectionRef} className={`hero${reduced ? ' hero--static' : ''}`}>
-      <div className="hero__stage">
+      <div ref={stageRef} className="hero__stage">
         <div className="hero__media" aria-hidden="true">
           <img className="hero__poster" src={POSTER} alt="" />
           {!reduced && <canvas ref={canvasRef} className="hero__canvas" />}
