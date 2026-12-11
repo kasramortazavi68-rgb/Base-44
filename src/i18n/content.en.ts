@@ -58,6 +58,48 @@ export const enCategories: Record<string, LocalizedCategory> = {
 }
 
 export const enProducts: Record<string, LocalizedProduct> = {
+  'caliper-front-maxima-41001-2y500': {
+    name: 'Maxima front brake caliper',
+    subtitle: 'TAYOMEI · Taiwan · sliding pin',
+    origin: 'Taiwan',
+    summary:
+      'Sliding-type front caliper with guide pins and rubber dust boots; cast body with a raw metal finish. Made by TAYOMEI in Taiwan, supplied with the original carton and maker label carrying part number 41001-2Y500.',
+    specs: [
+      { label: 'Type', value: 'Sliding caliper with guide pins' },
+      { label: 'Axle', value: 'Front' },
+      { label: 'Part number', value: '41001-2Y500' },
+      { label: 'Maker', value: 'TAYOMEI' },
+      { label: 'Origin', value: 'Taiwan' },
+      { label: 'Packaging', value: 'Original carton with maker label' },
+    ],
+    compatibility: [
+      { model: 'Nissan Maxima / Cefiro', years: '—', notes: 'Front axle · confirm final fitment by VIN' },
+    ],
+    features: ['Guide pins with rubber dust boots', 'Maker label with part number on the carton', 'Price and stock on request'],
+    stock: 'Stock on request',
+    leadTime: 'On request',
+  },
+  'blower-motor-pickup-27220-8m500': {
+    name: 'Pickup blower motor',
+    subtitle: 'Nissan Frontier with A/C · 2001–2004',
+    origin: 'Taiwan',
+    summary:
+      'Heater and A/C blower motor with a multi-vane plastic wheel, black metal housing and the electrical connector already fitted. Per the maker label it fits 2001–2004 Nissan pickups with air conditioning.',
+    specs: [
+      { label: 'Type', value: 'Blower (heater / A/C motor)' },
+      { label: 'Part number', value: '27220-8M500' },
+      { label: 'Maker item code', value: 'TIY-40049' },
+      { label: 'Wheel', value: 'Multi-vane plastic' },
+      { label: 'Origin', value: 'Taiwan' },
+      { label: 'Packaging', value: 'Original maker carton' },
+    ],
+    compatibility: [
+      { model: 'Nissan Frontier pickup (with A/C)', years: '2001 – 2004', notes: 'Per maker label: FOR NS FRNTR W/AC 01-04' },
+    ],
+    features: ['Plastic wheel and metal housing', 'Electrical connector fitted to the motor', 'Price and stock on request'],
+    stock: 'Stock on request',
+    leadTime: 'On request',
+  },
   'ceramic-composite-brake-disc-380': {
     name: 'Ceramic Composite Brake Disc',
     subtitle: '380 × 34 mm · Drilled and slotted',

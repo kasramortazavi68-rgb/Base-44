@@ -310,6 +310,13 @@
   height: 100%;
 }
 
+.pdp__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .pdp__media-meta {
   display: flex;
   justify-content: space-between;

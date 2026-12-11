@@ -21,6 +21,8 @@ export type Product = {
   origin: string
   oem: string
   figure: PartKind
+  /* Real warehouse photo; when absent the card falls back to the line plate. */
+  image?: string
   summary: string
   specs: Spec[]
   compatibility: { model: string; years: string; notes: string }[]
@@ -505,6 +507,76 @@ export const brands: Brand[] = [
 ]
 
 export const products: Product[] = [
+  {
+    slug: 'caliper-front-maxima-41001-2y500',
+    name: 'کالیپر ترمز جلو ماکسیما',
+    subtitle: 'TAYOMEI · تایوان · پین راهنما',
+    category: 'braking',
+    brand: 'TAYOMEI',
+    origin: 'تایوان',
+    oem: '41001-2Y500',
+    figure: 'caliper',
+    image: '/products/caliper-maxima-41001-2y500.jpg',
+    summary:
+      'کالیپر جلو از نوع شناور با پین راهنما و گردگیرهای لاستیکی؛ بدنه ریخته‌گری با سطح فلزی خام. ساخت TAYOMEI تایوان، همراه جعبه و برچسب اصلی سازنده با شماره فنی 41001-2Y500.',
+    specs: [
+      { label: 'نوع', value: 'کالیپر شناور با پین راهنما' },
+      { label: 'محور', value: 'جلو' },
+      { label: 'شماره فنی', value: '41001-2Y500' },
+      { label: 'سازنده', value: 'TAYOMEI' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه مقوایی با برچسب اصلی' },
+    ],
+    compatibility: [
+      {
+        model: 'نیسان ماکسیما / سفیرو',
+        years: '—',
+        notes: 'محور جلو · تطابق نهایی را با VIN تأیید کنید',
+      },
+    ],
+    features: [
+      'پین راهنما با گردگیر لاستیکی',
+      'برچسب سازنده با شماره فنی روی جعبه',
+      'قیمت و موجودی با استعلام',
+    ],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'blower-motor-pickup-27220-8m500',
+    name: 'موتور کولر (بلوور) پیکاپ',
+    subtitle: 'نیسان فرانتیر با کولر · ۲۰۰۱–۲۰۰۴',
+    category: 'cooling',
+    brand: 'TIY',
+    origin: 'تایوان',
+    oem: '27220-8M500',
+    figure: 'radiator',
+    image: '/products/blower-motor-pickup-27220-8m500.jpg',
+    summary:
+      'موتور بخاری و کولر پیکاپ با پروانه پلاستیکی چندپره، بدنه فلزی مشکی و کانکتور برق نصب‌شده. بر اساس برچسب سازنده برای پیکاپ نیسان مدل ۲۰۰۱ تا ۲۰۰۴ با کولر.',
+    specs: [
+      { label: 'نوع', value: 'بلوور (موتور بخاری و کولر)' },
+      { label: 'شماره فنی', value: '27220-8M500' },
+      { label: 'کد قلم سازنده', value: 'TIY-40049' },
+      { label: 'پروانه', value: 'پلاستیکی چندپره' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه اصلی سازنده' },
+    ],
+    compatibility: [
+      {
+        model: 'نیسان فرانتیر پیکاپ (با کولر)',
+        years: '۲۰۰۱ – ۲۰۰۴',
+        notes: 'بر اساس برچسب سازنده: FOR NS FRNTR W/AC 01-04',
+      },
+    ],
+    features: [
+      'پروانه پلاستیکی و بدنه فلزی',
+      'کانکتور برق نصب‌شده روی موتور',
+      'قیمت و موجودی با استعلام',
+    ],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
   {
     slug: 'ceramic-composite-brake-disc-380',
     name: 'دیسک ترمز کامپوزیت سرامیکی',

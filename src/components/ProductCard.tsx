@@ -13,8 +13,12 @@ export default function ProductCard({ product, wide = false }: Props) {
   return (
     <Link to={`/catalog/${product.slug}`} className={`pcard${wide ? ' pcard--wide' : ''}`}>
       <div className="pcard__media">
-        <PartFigure kind={product.figure} label={product.name} index={product.oem} />
-        <span className="pcard__code mono">{product.oem}</span>
+        {product.image ? (
+          <img className="pcard__photo" src={product.image} alt={product.name} loading="lazy" />
+        ) : (
+          <PartFigure kind={product.figure} label={product.name} index={product.oem} />
+        )}
+        {product.oem && <span className="pcard__code mono">{product.oem}</span>}
       </div>
       <div className="pcard__body">
         <div className="pcard__meta">

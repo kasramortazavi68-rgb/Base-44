@@ -52,6 +52,48 @@ export const zhCategories: Record<string, LocalizedCategory> = {
 }
 
 export const zhProducts: Record<string, LocalizedProduct> = {
+  'caliper-front-maxima-41001-2y500': {
+    name: '马克西玛前刹车卡钳',
+    subtitle: 'TAYOMEI · 台湾 · 导向销式',
+    origin: '台湾',
+    summary:
+      '导向销式前刹车卡钳，带橡胶防尘套；铸件本体，金属原色表面。台湾 TAYOMEI 制造，附原厂纸箱与标签，零件号 41001-2Y500。',
+    specs: [
+      { label: '类型', value: '导向销式浮动卡钳' },
+      { label: '轴位', value: '前轴' },
+      { label: '零件号', value: '41001-2Y500' },
+      { label: '制造商', value: 'TAYOMEI' },
+      { label: '产地', value: '台湾' },
+      { label: '包装', value: '原厂纸箱附标签' },
+    ],
+    compatibility: [
+      { model: '日产 马克西玛 / 风度', years: '—', notes: '前轴 · 最终适配请用 VIN 确认' },
+    ],
+    features: ['导向销带橡胶防尘套', '纸箱附制造商标签与零件号', '价格与库存请询价'],
+    stock: '库存请询价',
+    leadTime: '请询价',
+  },
+  'blower-motor-pickup-27220-8m500': {
+    name: '皮卡暖风/空调鼓风机电机',
+    subtitle: '日产 Frontier 带空调 · 2001–2004',
+    origin: '台湾',
+    summary:
+      '皮卡暖风与空调鼓风机电机，多叶片塑料风轮、黑色金属外壳，带已安装的电源插头。按制造商标签适用于 2001 至 2004 年带空调的日产皮卡。',
+    specs: [
+      { label: '类型', value: '鼓风机（暖风/空调电机）' },
+      { label: '零件号', value: '27220-8M500' },
+      { label: '制造商编号', value: 'TIY-40049' },
+      { label: '风轮', value: '多叶片塑料' },
+      { label: '产地', value: '台湾' },
+      { label: '包装', value: '原厂纸箱' },
+    ],
+    compatibility: [
+      { model: '日产 Frontier 皮卡（带空调）', years: '2001 – 2004', notes: '依据制造商标签：FOR NS FRNTR W/AC 01-04' },
+    ],
+    features: ['塑料风轮与金属外壳', '电机带电源插头', '价格与库存请询价'],
+    stock: '库存请询价',
+    leadTime: '请询价',
+  },
   'ceramic-composite-brake-disc-380': {
     name: '陶瓷复合刹车盘',
     subtitle: '380 × 34 毫米 · 打孔划线',
