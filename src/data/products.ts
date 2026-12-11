@@ -8,6 +8,8 @@ export type Category = {
   description: string
   count: string
   figure: PartKind
+  /* Category hero photo; the line plate is the fallback. */
+  image?: string
 }
 
 export type Spec = { label: string; value: string }
@@ -42,6 +44,7 @@ export const categories: Category[] = [
       'دیسک‌های هم‌تراز حرارتی، کالیپرهای یکپارچه و ترکیبات لنت سرامیکی برای چرخه‌های کاری سنگین و پیوسته.',
     count: '2,480',
     figure: 'disc',
+    image: '/categories/braking.jpg',
   },
   {
     slug: 'engine',
@@ -52,6 +55,7 @@ export const categories: Category[] = [
       'مجموعه‌های دوار هم‌تراز با OEM، سیستم‌های تایمینگ و فیلتراسیون مهندسی‌شده در محدوده تلرانس کارخانه.',
     count: '3,120',
     figure: 'turbo',
+    image: '/categories/engine.jpg',
   },
   {
     slug: 'suspension',
@@ -62,6 +66,7 @@ export const categories: Category[] = [
       'قطعات تعلیق فورج و ریختگی با نرخ فنر تأییدشده، بوش‌های تقویت‌شده و هندسه تنظیم‌شده.',
     count: '2,860',
     figure: 'coilover',
+    image: '/categories/suspension.jpg',
   },
   {
     slug: 'electrical',
@@ -72,6 +77,7 @@ export const categories: Category[] = [
       'سنسورهای کالیبره و تجهیزات پاشش با تلرانس آزمون‌شده روی میز تست و قابلیت ردیابی کامل.',
     count: '1,740',
     figure: 'sensor',
+    image: '/categories/electrical.jpg',
   },
   {
     slug: 'cooling',
@@ -82,6 +88,7 @@ export const categories: Category[] = [
       'هسته‌های آلومینیومی و اینترکولرهای باراندپلیت با آزمون فشار برای بار حرارتی پیوسته.',
     count: '1,260',
     figure: 'radiator',
+    image: '/categories/cooling.jpg',
   },
   {
     slug: 'drivetrain',
@@ -92,6 +99,7 @@ export const categories: Category[] = [
       'قطعات انتقال قدرت عملیات حرارتی‌شده، بالانس‌شده و آب‌بندی‌شده پیش از ارسال.',
     count: '2,090',
     figure: 'axle',
+    image: '/categories/drivetrain.jpg',
   },
   {
     slug: 'body',
@@ -102,6 +110,7 @@ export const categories: Category[] = [
       'قطعات بدنه و تزئینی وارداتی؛ جلوپنجره، دستگیره و اجزای پلاستیکی و کرومی، با تطابق استعلامی.',
     count: '3',
     figure: 'controlarm',
+    image: '/categories/body.jpg',
   },
 ]
 
@@ -982,6 +991,7 @@ export const products: Product[] = [
     brand: 'Kessler Automotive',
     origin: 'آلمان',
     figure: 'disc',
+    image: '/products/ceramic-brake-disc-380.jpg',
     summary:
       'دیسک کامپوزیت کربن–سرامیک برای کاربردهای سنگین، جایی که مقاومت به افت ترمز و کاهش جرم بدون فنر اهمیت یکسانی دارند. حلقه اصطکاکی دور ناف آلومینیومی ریخته می‌شود، با تلرانس لنگی 0.02 میلی‌متر ماشین‌کاری و پیش از ارسال بالانس می‌شود.',
     specs: [
@@ -1017,6 +1027,7 @@ export const products: Product[] = [
     brand: 'Kessler Automotive',
     origin: 'آلمان',
     figure: 'caliper',
+    image: '/products/monobloc-caliper-6-piston.jpg',
     summary:
       'کالیپر یکپارچه فورج‌شده از آلومینیوم با درجه هوافضا. قطر پیستون‌ها به‌صورت پله‌ای تنظیم شده تا سایش لنت زیر بار حرارتی پیوسته یکنواخت بماند.',
     specs: [
@@ -1050,6 +1061,7 @@ export const products: Product[] = [
     brand: 'Nordwerk',
     origin: 'آلمان',
     figure: 'turbo',
+    image: '/products/turbocharger-20-tdi.jpg',
     summary:
       'مجموعه کامل توربوشارژر با هندسه متغیر، بالانس‌شده روی دستگاه شنک و آزمون جریان در تمام محدوده نقشه پیش از بسته‌بندی. همراه با وکیوم، واشرها و خط روغن ارسال می‌شود.',
     specs: [
@@ -1084,6 +1096,7 @@ export const products: Product[] = [
     brand: 'Nordwerk',
     origin: 'آلمان',
     figure: 'chain',
+    image: '/products/timing-chain-kit-ea888.jpg',
     summary:
       'سیستم کامل تایمینگ: زنجیر، تسمه‌کش، ریل‌ها و چرخ‌دنده‌ها به‌صورت یک مجموعه هم‌تراز تا سطوح سایش با هم تعویض شوند. هر زنجیر پیش‌کشیده و تحت آزمون بار است.',
     specs: [
@@ -1116,6 +1129,7 @@ export const products: Product[] = [
     brand: 'Aurelio Meccanica',
     origin: 'ایتالیا',
     figure: 'coilover',
+    image: '/products/coilover-kit-55.jpg',
     summary:
       'مجموعه کویل‌اور جاده و پیست با میرایی مونوتیوب، نشیمن‌های فنر قابل تنظیم و منحنی‌های میرایی تأییدشده. وزن‌های گوشه و مقادیر هدف تنظیم هندسه همراه هر کیت ارائه می‌شود.',
     specs: [
@@ -1150,6 +1164,7 @@ export const products: Product[] = [
     brand: 'Aurelio Meccanica',
     origin: 'ایتالیا',
     figure: 'controlarm',
+    image: '/products/forged-control-arms.jpg',
     summary:
       'طبق‌های آلومینیومی فورج با بوش‌های تقویت‌شده برای ناوگان‌هایی با بار بیشتر. هندسه با نقاط اتصال اصلی تطبیق داده شده است — بدون نیاز به هیچ تغییری.',
     specs: [
@@ -1182,6 +1197,7 @@ export const products: Product[] = [
     brand: 'Valtronic',
     origin: 'ژاپن',
     figure: 'injector',
+    image: '/products/common-rail-injectors.jpg',
     summary:
       'چهار انژکتور کومن‌ریل با اختلاف دبی کمتر از یک درصد در کل محدوده کارکرد. هر واحد روی میز تست آزمون می‌شود و کد کالیبراسیون اختصاصی خود را دارد.',
     specs: [
@@ -1214,6 +1230,7 @@ export const products: Product[] = [
     brand: 'Valtronic',
     origin: 'ژاپن',
     figure: 'sensor',
+    image: '/products/ecu-sensor-pack.jpg',
     summary:
       'پک سرویس هشت سنسوری که در عیب‌یابی بیشترین تعویض را دارند: MAP، MAF، میل‌لنگ، میل‌سوپاپ، ناک، مایع خنک‌کننده، هوای ورودی و اکسیژن. هر واحد مطابق منحنی خروجی اصلی کالیبره می‌شود.',
     specs: [
@@ -1246,6 +1263,7 @@ export const products: Product[] = [
     brand: 'Hansa Kinetik',
     origin: 'آلمان',
     figure: 'radiator',
+    image: '/products/aluminium-radiator-42.jpg',
     summary:
       'رادیاتور تمام‌آلومینیومی بریزد با هسته 42 میلی‌متری برای خودروهایی که زیر بار پیوسته کار می‌کنند. هر واحد با فشار 2.5 بار آزمون فشار و پیش از بسته‌بندی آزمون جریان می‌شود.',
     specs: [
@@ -1279,6 +1297,7 @@ export const products: Product[] = [
     brand: 'Hansa Kinetik',
     origin: 'آلمان',
     figure: 'intercooler',
+    image: '/products/intercooler-bar-plate.jpg',
     summary:
       'کولر هوای شارژ باراندپلیت با هسته 76 میلی‌متری برای کاربردهای تیون‌شده و بار سنگین. مخزن‌های انتهایی آلومینیوم ریختگی با جوش TIG و آزمون فشار 4 بار تولید می‌شوند.',
     specs: [
@@ -1311,6 +1330,7 @@ export const products: Product[] = [
     brand: 'Tsuchiya Precision',
     origin: 'ژاپن',
     figure: 'axle',
+    image: '/products/cv-axle-assembly.jpg',
     summary:
       'مجموعه کامل پلوس با مفاصل عملیات حرارتی‌شده، گردگیرهای مقاوم به حرارت و شفت بالانس دینامیکی. آماده نصب و همراه با بست‌های نو ارسال می‌شود.',
     specs: [
@@ -1343,6 +1363,7 @@ export const products: Product[] = [
     brand: 'Tsuchiya Precision',
     origin: 'ژاپن',
     figure: 'flywheel',
+    image: '/products/dual-mass-flywheel.jpg',
     summary:
       'فلایویل دو جرمی هم‌تراز با کیت کامل کلاچ و بالانس‌شده به‌صورت یک مجموعه، تا انتقال قدرت به‌عنوان یک واحد تأییدشده نصب شود. مناسب برنامه‌های اورهال ناوگان.',
     specs: [

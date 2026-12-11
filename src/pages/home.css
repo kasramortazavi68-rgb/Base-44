@@ -303,6 +303,19 @@
   background: #101010;
 }
 
+.catcard__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.catcard:hover .catcard__photo {
+  transform: scale(1.035);
+}
+
 .catcard__media::after {
   content: '';
   position: absolute;

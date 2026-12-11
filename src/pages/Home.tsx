@@ -110,11 +110,20 @@ export default function Home() {
               <Reveal key={category.slug} delay={index * 100}>
                 <Link to={`/catalog?category=${category.slug}`} className="catcard">
                   <div className="catcard__media">
-                    <PartFigure
-                      kind={category.figure}
-                      label={category.name}
-                      index={`${category.count} REFS`}
-                    />
+                    {category.image ? (
+                      <img
+                        className="catcard__photo"
+                        src={category.image}
+                        alt={category.name}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <PartFigure
+                        kind={category.figure}
+                        label={category.name}
+                        index={`${category.count} REFS`}
+                      />
+                    )}
                     <span className="catcard__count mono">
                       {category.count} {t.common.refs}
                     </span>
