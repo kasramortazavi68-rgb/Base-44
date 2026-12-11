@@ -536,6 +536,41 @@ export const zhBrands: Record<string, LocalizedBrand> = {
     focus: '发动机与车身零件',
     note: '长安汽车配件；伊朗市场的轿车与SUV。',
   },
+  Toyota: {
+    country: '日本',
+    focus: '发动机与保养件',
+    note: '丰田配件；进口车与车队的常用保养件。',
+  },
+  Haima: {
+    country: '中国',
+    focus: '发动机与车身零件',
+    note: '海马配件；涵盖伊朗市场各车型的发动机、底盘与车身件。',
+  },
+  Chery: {
+    country: '中国',
+    focus: '发动机与底盘零件',
+    note: '奇瑞配件；瑞虎与艾瑞泽系列的保养与发动机件。',
+  },
+  JAC: {
+    country: '中国',
+    focus: '发动机与传动零件',
+    note: '江淮配件；皮卡与SUV的发动机、变速箱与底盘件。',
+  },
+  KMC: {
+    country: '伊朗',
+    focus: '组装车型与配件',
+    note: '克尔曼汽车配件；本地组装车型的定期保养与车身件。',
+  },
+  Haval: {
+    country: '中国',
+    focus: 'SUV 配件',
+    note: '哈弗配件；该品牌SUV的发动机与悬挂件。',
+  },
+  'رستاپژوه': {
+    country: '伊朗',
+    focus: '配件供应与分销',
+    note: '伊朗本土配件供应与分销品牌；易损件与定期保养件。',
+  },
 }
 
 export const zhCompany = {

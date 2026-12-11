@@ -587,6 +587,41 @@ export const enBrands: Record<string, LocalizedBrand> = {
     focus: 'Engine and body parts',
     note: "Changan parts for the brand's sedans and SUVs in the Iranian market.",
   },
+  Toyota: {
+    country: 'Japan',
+    focus: 'Engine and service parts',
+    note: 'Toyota parts; the fast-moving service items for imported cars and fleets.',
+  },
+  Haima: {
+    country: 'China',
+    focus: 'Engine and body parts',
+    note: 'Haima parts; engine, chassis and body items for the models sold in Iran.',
+  },
+  Chery: {
+    country: 'China',
+    focus: 'Engine and chassis parts',
+    note: 'Chery parts; service and engine items for the Tiggo and Arrizo families.',
+  },
+  JAC: {
+    country: 'China',
+    focus: 'Engine and drivetrain parts',
+    note: 'JAC parts; engine, gearbox and chassis items for pickups and SUVs.',
+  },
+  KMC: {
+    country: 'Iran',
+    focus: 'Assembled models and parts',
+    note: 'Kerman Motor parts; scheduled service and body items for locally assembled models.',
+  },
+  Haval: {
+    country: 'China',
+    focus: 'SUV parts',
+    note: 'Haval parts; engine and suspension items for the brand’s SUVs.',
+  },
+  'رستاپژوه': {
+    country: 'Iran',
+    focus: 'Parts supply and distribution',
+    note: 'An Iranian parts supply and distribution brand; wear items and scheduled service parts.',
+  },
 }
 
 export const enCompany = {
