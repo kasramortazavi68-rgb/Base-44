@@ -25,30 +25,23 @@
 }
 
 .hero__poster,
-.hero__video {
+.hero__canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 58% 45%;
 }
 
 .hero__poster {
+  object-fit: cover;
+  object-position: 58% 45%;
   filter: contrast(1.04) brightness(0.78);
-  transform-origin: 58% 45%;
-  will-change: transform;
 }
 
 /* The film keeps its own colour: no grayscale grade. */
-.hero__video {
-  opacity: 0;
+.hero__canvas {
+  display: block;
   filter: contrast(1.04) brightness(0.9);
-  transition: opacity 0.7s var(--ease);
-}
-
-.hero__video.is-ready {
-  opacity: 1;
 }
 
 .hero__progress {
