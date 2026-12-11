@@ -123,7 +123,7 @@ export const en: Copy = {
     ctaTitleA: 'Need a part',
     ctaTitleB: 'without stopping work?',
     ctaText:
-      'Send us a part number or VIN. We usually confirm fitment, stock and shipping cost within one business day.',
+      'Send us a part name or VIN. We usually confirm fitment, stock and shipping cost within one business day.',
   },
 
   catalog: {
@@ -138,13 +138,13 @@ export const en: Copy = {
     metaStandard: 'Standard',
     all: 'All',
     filterLabel: 'Filter by category',
-    searchPlaceholder: 'Search a part, OEM number or brand',
+    searchPlaceholder: 'Search a part or brand',
     searchAria: 'Search the catalog',
     allCategories: 'All categories',
     results: 'results',
     emptyEyebrow: 'No results',
     emptyText:
-      'Nothing in the published selection matches “{q}”. Our full stock exceeds 12,000 references — send us the part number and we will supply it.',
+      'Nothing in the published selection matches “{q}”. Our full stock exceeds 12,000 references — send us the part name and we will supply it.',
   },
 
   product: {
@@ -283,7 +283,7 @@ export const en: Copy = {
     processLink: 'Start a request',
     processStep: 'Step 0{n}',
     process: [
-      { title: 'Request', text: 'Part number, VIN or a description of the fault. One message is enough to start.' },
+      { title: 'Request', text: 'Part name, VIN or a description of the fault. One message is enough to start.' },
       { title: 'Sourcing and confirmation', text: 'Factory stock confirmed, fitment checked and documents prepared.' },
       { title: 'Consolidation', text: 'Goods move from the nearest hub and are packed to the delivery schedule.' },
       { title: 'Delivery', text: 'Cleared and shipped with tracking, test sheets and certificates.' },
@@ -295,7 +295,7 @@ export const en: Copy = {
     eyebrow: 'Supply desk',
     titleA: 'Tell us',
     titleB: 'what you need.',
-    lead: 'Send a part number, VIN or a description of the fault. Our specialist replies with fitment, stock and shipping cost — usually within one business day.',
+    lead: 'Send a part name, VIN or a description of the fault. Our specialist replies with fitment, stock and shipping cost — usually within one business day.',
     metaHours: 'Working hours',
     metaHoursValue: 'Saturday to Wednesday · 9 to 18',
     metaHotline: 'Hotline',
@@ -304,7 +304,7 @@ export const en: Copy = {
     metaReplyValue: 'Within one business day',
     directLine: 'Direct line',
     email: 'Email',
-    emailNote: 'Attach a VIN or part number',
+    emailNote: 'Attach a VIN or a photo of the part',
     hq: 'Head office',
     hqNote: 'Visits by prior arrangement',
     accounts: 'Active accounts',
@@ -323,18 +323,15 @@ export const en: Copy = {
     pageTitle: 'Not found — TAZARI Trading',
     code: 'Error 404',
     title: 'This page is out of stock.',
-    text: 'The reference you were looking for has not been published. Our full stock exceeds 12,000 parts — start from the catalog or send us the part number.',
+    text: 'The reference you were looking for has not been published. Our full stock exceeds 12,000 parts — start from the catalog or send us the part name.',
     cta: 'Back to catalog',
   },
 
   search: {
     tabsLabel: 'Search method',
     byVin: 'By VIN',
-    byPart: 'By part number',
     vinPlaceholder: 'Enter the 17-digit vehicle VIN',
-    partPlaceholder: 'Enter an OEM technical number or part number',
     vinAria: 'Vehicle identification number',
-    partAria: 'Part number',
     submit: 'Search parts',
     note: 'Exact fit · Genuine and equivalent parts · Ships in 24 hours',
   },
@@ -366,8 +363,6 @@ export const en: Copy = {
     companyPlaceholder: 'Company or workshop name',
     email: 'Email',
     phone: 'Phone',
-    part: 'Part number or VIN',
-    partPlaceholder: 'OEM number or 17-digit VIN',
     vehicle: 'Vehicle',
     vehiclePlaceholder: 'Make, model, year, engine',
     request: 'Request',

@@ -31,7 +31,6 @@ export default function Catalog() {
       const haystack = [
         product.name,
         product.subtitle,
-        product.oem,
         product.brand,
         product.origin,
         product.summary,

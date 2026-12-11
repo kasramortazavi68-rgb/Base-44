@@ -16,9 +16,8 @@ export default function ProductCard({ product, wide = false }: Props) {
         {product.image ? (
           <img className="pcard__photo" src={product.image} alt={product.name} loading="lazy" />
         ) : (
-          <PartFigure kind={product.figure} label={product.name} index={product.oem} />
+          <PartFigure kind={product.figure} label={product.name} />
         )}
-        {product.oem && <span className="pcard__code mono">{product.oem}</span>}
       </div>
       <div className="pcard__body">
         <div className="pcard__meta">
