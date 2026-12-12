@@ -1,4 +1,5 @@
 import type { PartKind } from '../components/PartFigure'
+import { batchProducts } from './products.batch3'
 
 export type Category = {
   slug: string
@@ -524,7 +525,7 @@ export const brands: Brand[] = [
   },
 ]
 
-export const products: Product[] = [
+const coreProducts: Product[] = [
   {
     slug: 'ignition-switch-lock-set',
     name: 'سوییچ و قفل فرمان',
@@ -1389,6 +1390,8 @@ export const products: Product[] = [
     leadTime: 'ارسال در 48 ساعت',
   },
 ]
+
+export const products: Product[] = [...coreProducts, ...batchProducts]
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug)
 
