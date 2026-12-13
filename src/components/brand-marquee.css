@@ -9,6 +9,10 @@
   overflow: hidden;
   pointer-events: none;
   user-select: none;
+  /* Decorative strip: pinned to LTR so the drift is identical on the RTL page
+     (in RTL the row starts at the right edge and the track would slide out of
+     view instead of looping). */
+  direction: ltr;
   /* Fade the marks out at both edges instead of cutting them off. */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
@@ -23,6 +27,13 @@
   display: flex;
   width: max-content;
   will-change: transform;
+  animation: brandmarquee-left 68s linear infinite;
+}
+
+/* The bottom row drifts the other way, so the two strips cross. */
+.brandmarquee__row--2 .brandmarquee__track {
+  animation-name: brandmarquee-right;
+  animation-duration: 96s;
 }
 
 .brandmarquee__group {
@@ -40,4 +51,34 @@
   height: clamp(28px, 3.2vw, 46px);
   filter: grayscale(1) invert(1);
   opacity: 0.3;
+}
+
+/* One group width is exactly half the track, so the loop restarts with no
+   visible jump. */
+@keyframes brandmarquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes brandmarquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Reduced motion keeps a very slow drift instead of a frozen strip. */
+@media (prefers-reduced-motion: reduce) {
+  .brandmarquee__track {
+    animation-duration: 300s;
+  }
+  .brandmarquee__row--2 .brandmarquee__track {
+    animation-duration: 420s;
+  }
 }
