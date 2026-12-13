@@ -7,8 +7,9 @@ import './brand-marquee.css'
 const markSrc = (logo: string) =>
   logo.endsWith('.svg') ? logo : logo.replace('/brand/', '/brand/marquee/').replace(/\.png$/, '.webp')
 
-/* Pixels per second for each row; the second row trails slower. */
-const speeds = [107, 74]
+/* Pixels per second for each row; the second row trails slower and drifts the
+   other way, so the two strips cross each other. */
+const speeds = [96, 68]
 
 /* Faint drift of the brand marks behind a dark section: decorative only, so
    it is hidden from assistive tech and never takes pointer events. Each row
@@ -40,8 +41,13 @@ export default function BrandMarquee() {
         const group = track?.firstElementChild as HTMLElement | null
         const width = group?.offsetWidth ?? 0
         if (!track || !width) return
+        /* The offset always wraps inside one group width, so the strip never
+           runs out and the loop has no end to stop at. */
         offsets[row] = (offsets[row] + speeds[row] * factor * delta) % width
-        track.style.transform = `translate3d(${-offsets[row]}px, 0, 0)`
+        /* Top row travels right-to-left, bottom row left-to-right: the second
+           copy starts a full group earlier and slides back to zero. */
+        const shift = row === 0 ? -offsets[row] : offsets[row] - width
+        track.style.transform = `translate3d(${shift}px, 0, 0)`
       })
       frame = requestAnimationFrame(step)
     }

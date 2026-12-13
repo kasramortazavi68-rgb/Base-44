@@ -233,8 +233,17 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(197, 179, 88, 0.9) 30%,
+    var(--gold-bright) 50%,
+    rgba(197, 179, 88, 0.9) 70%,
+    transparent
+  );
+  box-shadow: 0 0 7px rgba(197, 179, 88, 0.5);
   opacity: 0;
   transform: translateX(-100%);
   animation: nav-sweep 8.4s var(--ease) infinite;
@@ -272,7 +281,7 @@
     transform: translateX(-100%);
   }
   72% {
-    opacity: 0.9;
+    opacity: 1;
   }
   88% {
     opacity: 0;
