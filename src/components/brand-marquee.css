@@ -10,6 +10,7 @@
   pointer-events: none;
   user-select: none;
   /* Fade the marks out at both edges instead of cutting them off. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 
@@ -21,11 +22,7 @@
 .brandmarquee__track {
   display: flex;
   width: max-content;
-  animation: brandmarquee-drift 64s linear infinite;
-}
-
-.brandmarquee__row--2 .brandmarquee__track {
-  animation-duration: 92s;
+  will-change: transform;
 }
 
 .brandmarquee__group {
@@ -43,19 +40,4 @@
   height: clamp(28px, 3.2vw, 46px);
   filter: grayscale(1) invert(1);
   opacity: 0.3;
-}
-
-@keyframes brandmarquee-drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brandmarquee__track {
-    animation: none;
-  }
 }
