@@ -197,7 +197,7 @@ export const batch4Products: Product[] = [
   },
   {
     slug: 'metal-bracket-spring',
-    name: 'بست فلزی با فنر',
+    name: 'بخواب صندلی',
     subtitle: 'فلزی · فنر و بست سوراخ‌دار',
     category: 'body',
     brand: 'متفرقه',
@@ -219,14 +219,14 @@ export const batch4Products: Product[] = [
   },
   {
     slug: 'chery-plastic-part',
-    name: 'قطعه پلاستیکی چری',
+    name: 'بست سپر',
     subtitle: 'بسته اصلی چری · بسته‌بندی بسته‌شده',
     category: 'body',
     brand: 'CHERY',
     origin: 'چین',
     figure: 'controlarm',
     image: '/products/chery-plastic-part.jpg',
-    summary: 'قطعه پلاستیکی چری در بسته‌بندی اصلی سازنده با لیبل و بارکد کارخانه.',
+    summary: 'بست سپر در بسته‌بندی اصلی سازنده با لیبل و بارکد کارخانه.',
     specs: [
       { label: 'نوع', value: 'قطعه پلاستیکی' },
       { label: 'جنس', value: 'پلاستیک' },

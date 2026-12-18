@@ -15,18 +15,27 @@ export default function Catalog() {
 
   const { products, categories } = useCatalog()
   const [params, setParams] = useSearchParams()
-  const category = params.get('category') ?? 'all'
+  const category = params.get('category') ?? ''
   const query = params.get('q') ?? ''
   const [term, setTerm] = useState(query)
+  /* A category opens on its own plate; the parts appear once that plate is
+     clicked, so the category reads as one entry instead of a filter. */
+  const [opened, setOpened] = useState(false)
 
   useEffect(() => {
     setTerm(query)
   }, [query])
 
+  useEffect(() => {
+    setOpened(false)
+  }, [category])
+
+  const active = categories.find((item) => item.slug === category)
+
   const list = useMemo(() => {
     const needle = query.trim().toLowerCase()
     return products.filter((product) => {
-      if (category !== 'all' && product.category !== category) return false
+      if (category && product.category !== category) return false
       if (!needle) return true
       const haystack = [
         product.name,
@@ -45,7 +54,7 @@ export default function Catalog() {
   const update = (next: { category?: string; q?: string }) => {
     const search = new URLSearchParams(params)
     if (next.category !== undefined) {
-      if (next.category === 'all') search.delete('category')
+      if (!next.category) search.delete('category')
       else search.set('category', next.category)
     }
     if (next.q !== undefined) {
@@ -55,8 +64,8 @@ export default function Catalog() {
     setParams(search, { replace: true })
   }
 
-  const activeName =
-    category === 'all' ? t.catalog.allCategories : categories.find((c) => c.slug === category)?.name
+  const searching = query.trim().length > 0
+  const showList = searching || (active ? opened : false)
 
   return (
     <>
@@ -80,15 +89,6 @@ export default function Catalog() {
       <section className="catalog" id="categories">
         <div className="container">
           <div className="chips" role="tablist" aria-label={t.catalog.filterLabel}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={category === 'all'}
-              className={`chip${category === 'all' ? ' is-active' : ''}`}
-              onClick={() => update({ category: 'all' })}
-            >
-              {t.catalog.all}
-            </button>
             {categories.map((item) => (
               <button
                 key={item.slug}
@@ -116,25 +116,62 @@ export default function Catalog() {
                 aria-label={t.catalog.searchAria}
               />
             </label>
-            <span className="catalog__count mono">
-              {activeName} · {list.length} {t.catalog.results}
-            </span>
+            {showList && (
+              <span className="catalog__count mono">
+                {active ? active.name : t.catalog.allCategories} · {list.length} {t.catalog.results}
+              </span>
+            )}
           </div>
 
-          {list.length > 0 ? (
-            <div className="catalog__grid">
-              {list.map((product, index) => (
-                <Reveal key={product.slug} delay={Math.min(index, 5) * 60}>
-                  <ProductCard product={product} />
-                </Reveal>
+          {!showList && !active && (
+            <div className="cat-entry">
+              {categories.map((item) => (
+                <button
+                  key={item.slug}
+                  type="button"
+                  className="cat-entry__card"
+                  onClick={() => update({ category: item.slug })}
+                >
+                  {item.image && <img src={item.image} alt="" loading="lazy" />}
+                  <span className="cat-entry__body">
+                    <span className="cat-entry__name">{item.name}</span>
+                    <span className="cat-entry__meta mono">
+                      {item.count} {t.common.refs}
+                    </span>
+                  </span>
+                </button>
               ))}
             </div>
-          ) : (
-            <div className="catalog__empty">
-              <p className="eyebrow eyebrow--plain">{t.catalog.emptyEyebrow}</p>
-              <p>{t.catalog.emptyText.replace('{q}', query)}</p>
-            </div>
           )}
+
+          {active && !showList && (
+            <button type="button" className="cat-hero" onClick={() => setOpened(true)}>
+              {active.image && <img src={active.image} alt="" loading="lazy" />}
+              <span className="cat-hero__body">
+                <span className="eyebrow eyebrow--plain">{t.catalog.eyebrow}</span>
+                <span className="cat-hero__title">{active.name}</span>
+                <span className="cat-hero__hint mono">
+                  {active.count} {t.common.refs} · {active.tagline}
+                </span>
+              </span>
+            </button>
+          )}
+
+          {showList &&
+            (list.length > 0 ? (
+              <div className="catalog__grid">
+                {list.map((product, index) => (
+                  <Reveal key={product.slug} delay={Math.min(index, 5) * 60}>
+                    <ProductCard product={product} />
+                  </Reveal>
+                ))}
+              </div>
+            ) : (
+              <div className="catalog__empty">
+                <p className="eyebrow eyebrow--plain">{t.catalog.emptyEyebrow}</p>
+                <p>{t.catalog.emptyText.replace('{q}', query)}</p>
+              </div>
+            ))}
         </div>
       </section>
     </>

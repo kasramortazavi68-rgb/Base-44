@@ -942,9 +942,9 @@ export const enBrands: Record<string, LocalizedBrand> = {
 }
 
 export const enCompany = {
-  name: 'Tazari',
-  latin: 'TAZARI TRADING',
-  legal: 'Tazari Trading Co.',
+  name: 'Tazari Brothers',
+  latin: 'TAZARI BROTHERS',
+  legal: 'Tazari Brothers Co.',
   founded: '1974',
   phone: '+98 21 8844 2002',
   phoneHref: 'tel:+982188442002',

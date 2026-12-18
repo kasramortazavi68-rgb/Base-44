@@ -8,6 +8,7 @@ import ScrollProgress from './components/ScrollProgress'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
+import Incoming from './pages/Incoming'
 import ProductDetail from './pages/ProductDetail'
 import Brands from './pages/Brands'
 import About from './pages/About'
@@ -34,6 +35,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalog" element={<Catalog />} />
+          <Route path="/incoming" element={<Incoming />} />
           <Route path="/catalog/:slug" element={<ProductDetail />} />
           <Route path="/brands" element={<Brands />} />
           <Route path="/about" element={<About />} />

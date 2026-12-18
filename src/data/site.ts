@@ -1,6 +1,7 @@
 export const nav = [
   { key: 'home', to: '/' },
   { key: 'catalog', to: '/catalog' },
+  { key: 'incoming', to: '/incoming' },
   { key: 'categories', to: '/catalog#categories' },
   { key: 'brands', to: '/brands' },
   { key: 'about', to: '/about' },
@@ -9,9 +10,9 @@ export const nav = [
 ] as const
 
 export const company = {
-  name: 'طزری',
-  latin: 'TAZARI TRADING',
-  legal: 'بازرگانی طزری',
+  name: 'طزری برادرز',
+  latin: 'TAZARI BROTHERS',
+  legal: 'بازرگانی طزری برادرز',
   founded: '1353',
   phone: '+98 21 8844 2002',
   phoneHref: 'tel:+982188442002',

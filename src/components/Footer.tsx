@@ -88,7 +88,7 @@ export default function Footer() {
 
       <div className="footer-signoff">
         <div className="footer-signoff__word" aria-hidden="true">
-          TAZARI
+          TAZARI BROTHERS
         </div>
         <div className="footer-signoff__overlay container">
           <div className="footer-signoff__meta">

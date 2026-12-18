@@ -530,7 +530,7 @@ export const brands: Brand[] = [
 const coreProducts: Product[] = [
   {
     slug: 'ignition-switch-lock-set',
-    name: 'سوییچ و قفل فرمان',
+    name: 'سوئیچ کامل و قفل فرمان',
     subtitle: 'همراه کلید و سوکت برق',
     category: 'electrical',
     brand: 'متفرقه',
@@ -538,9 +538,9 @@ const coreProducts: Product[] = [
     figure: 'sensor',
     image: '/products/ignition-switch-lock-set.jpg',
     summary:
-      'مجموعه سوییچ و قفل فرمان شامل بدنه قفل با بست نصب، سوکت برق، پیچ و کلید. چند قفل و کلید همراه مجموعه ارائه می‌شود.',
+      'مجموعه سوئیچ کامل و قفل فرمان شامل بدنه قفل با بست نصب، سوکت برق، پیچ و کلید. چند قفل و کلید همراه مجموعه ارائه می‌شود.',
     specs: [
-      { label: 'نوع', value: 'مجموعه سوییچ و قفل فرمان' },
+      { label: 'نوع', value: 'مجموعه سوئیچ کامل و قفل فرمان' },
       { label: 'اجزا', value: 'بدنه قفل، سوکت برق، پیچ، کلید' },
       { label: 'نصب', value: 'روی ستون فرمان' },
       { label: 'بسته‌بندی', value: 'بدون جعبه سازنده' },
@@ -576,7 +576,7 @@ const coreProducts: Product[] = [
   },
   {
     slug: 'd22-screw-kit',
-    name: 'ست پیچ و ستونک',
+    name: 'ست پیچ و مهره',
     subtitle: 'TAYOMEI · تایوان',
     category: 'engine',
     brand: 'TAYOMEI',
@@ -584,9 +584,9 @@ const coreProducts: Product[] = [
     figure: 'chain',
     image: '/products/d22-screw-kit.jpg',
     summary:
-      'ست پیچ و ستونک سر استوانه‌ای با پایه خاردار، در جعبه سازنده و بسته‌بندی اصلی.',
+      'ست پیچ و مهره سر استوانه‌ای با پایه خاردار، در جعبه سازنده و بسته‌بندی اصلی.',
     specs: [
-      { label: 'نوع', value: 'ست پیچ و ستونک' },
+      { label: 'نوع', value: 'ست پیچ و مهره' },
       { label: 'منشأ', value: 'تایوان' },
       { label: 'بسته‌بندی', value: 'جعبه سازنده' },
     ],
@@ -643,7 +643,7 @@ const coreProducts: Product[] = [
   },
   {
     slug: 'grille-vertical-chrome',
-    name: 'جلوپنجره کروم تیغه‌عمودی',
+    name: 'جلوپنجره کروم ماکسیما',
     subtitle: 'بدنه ABS با روکش کروم · تایوان',
     category: 'body',
     brand: 'متفرقه',
@@ -665,7 +665,7 @@ const coreProducts: Product[] = [
   },
   {
     slug: 'grille-emblem-chrome',
-    name: 'جلوپنجره کروم با قاب نشان',
+    name: 'جلوپنجره کروم نیسان پیکاپ',
     subtitle: 'تیغه افقی · قاب نشان در مرکز',
     category: 'body',
     brand: 'متفرقه',

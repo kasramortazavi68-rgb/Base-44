@@ -246,7 +246,8 @@ export default function Home() {
 
       <section className="cta-band">
         <div className="cta-band__media">
-          <img src={images.fleet} alt="" aria-hidden="true" loading="lazy" />
+          <img className="cta-band__car cta-band__car--a" src="/cars/lamari.jpg" alt="" aria-hidden="true" />
+          <img className="cta-band__car cta-band__car--b" src="/cars/dignity.jpg" alt="" aria-hidden="true" />
         </div>
         <div className="cta-band__scrim" aria-hidden="true" />
         <div className="container cta-band__inner">

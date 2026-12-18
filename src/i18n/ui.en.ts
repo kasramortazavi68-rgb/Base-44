@@ -15,6 +15,7 @@ export const en: Copy = {
     brands: 'Brands',
     about: 'About',
     services: 'Services',
+    incoming: 'Incoming',
     contact: 'Contact',
   },
 
@@ -41,13 +42,13 @@ export const en: Copy = {
     viewSpecs: 'View specifications',
     chinaImport: 'Imported from China',
     importAria: 'Direct imports from China to Iran',
-    company: 'TAZARI Trading',
+    company: 'TAZARI Brothers',
     logoSub: 'Trading & Parts Import',
   },
 
   footer: {
     intro:
-      'TAZARI Trading has been importing and distributing automotive spare parts since 1353; today we import parts for Chinese and locally assembled vehicles, with four branches in the Tehran market.',
+      'TAZARI Brothers has been importing and distributing automotive spare parts since 1353; today we import parts for Chinese and locally assembled vehicles, with four branches in the Tehran market.',
     cta: 'Start a supply request',
     catalogCol: 'Catalog',
     companyCol: 'Company',
@@ -64,7 +65,7 @@ export const en: Copy = {
   },
 
   home: {
-    pageTitle: 'TAZARI — Auto Parts & Spare Parts Imports',
+    pageTitle: 'TAZARI BROTHERS — Auto Parts & Spare Parts Imports',
     heroEyebrow: 'Since 1353 · Imports from China · Tehran market',
     heroTitleA: 'The right part,',
     heroTitleB: 'at the right time.',
@@ -127,7 +128,7 @@ export const en: Copy = {
   },
 
   catalog: {
-    pageTitle: 'Catalog — TAZARI Trading',
+    pageTitle: 'Catalog — TAZARI Brothers',
     eyebrow: 'Catalog',
     titleA: 'A parts catalog',
     titleB: 'with clear specifications.',
@@ -148,7 +149,7 @@ export const en: Copy = {
   },
 
   product: {
-    notFoundTitle: 'Not found — TAZARI',
+    notFoundTitle: 'Not found — TAZARI BROTHERS',
     breadcrumb: 'Breadcrumb',
     studioRef: 'Studio reference',
     specs: 'Technical specifications',
@@ -162,7 +163,7 @@ export const en: Copy = {
   },
 
   brands: {
-    pageTitle: 'Brands — TAZARI Trading',
+    pageTitle: 'Brands — TAZARI Brothers',
     eyebrow: 'Brands and manufacturers',
     titleA: 'Manufacturers',
     titleB: 'you can rely on.',
@@ -181,11 +182,11 @@ export const en: Copy = {
   },
 
   about: {
-    pageTitle: 'About — TAZARI Trading',
+    pageTitle: 'About — TAZARI Brothers',
     eyebrow: 'About TAZARI',
     titleA: 'From a single row',
     titleB: 'to four branches.',
-    lead: 'TAZARI Trading began in 1353 in the importers’ row for spare parts; today we import parts for Chinese and locally assembled vehicles, with four branches in the Tehran market.',
+    lead: 'TAZARI Brothers began in 1353 in the importers’ row for spare parts; today we import parts for Chinese and locally assembled vehicles, with four branches in the Tehran market.',
     metaStart: 'Established',
     metaStartValue: '1353',
     metaBranches: 'Branches',
@@ -193,12 +194,12 @@ export const en: Copy = {
     metaAgents: 'Sales agents',
     metaAgentsValue: '40 nationwide',
     paragraphs: [
-      'The company was founded in 1353 by Haj Fathollah Tazari in the importers’ row for spare parts, initially bringing parts from Japan and Taiwan into Iran. TAZARI Trading was the first importer of Taiwanese goods in the Iranian market.',
+      'The company was founded in 1353 by Haj Fathollah Tazari in the importers’ row for spare parts, initially bringing parts from Japan and Taiwan into Iran. TAZARI Brothers was the first importer of Taiwanese goods in the Iranian market.',
       'From 1374 his sons — Amir, Nasser and Mansour Tazari — carried the business forward, and during that period the company grew to four branches in the Tehran market.',
       'Today we focus on importing parts for Chinese and locally assembled vehicles: Mazda, Cara, Capra, Wingle, Pickup, Maxima, Fidelity, Dignity, Respect, Lamari and Klot. We were the first importer of Fidelity and Dignity parts in the Iranian market and hold the exclusive VERTEX PART agency in Iran.',
     ],
-    crestAlt: 'TAZARI Trading emblem',
-    crestCaption: 'TAZARI Trading emblem · Since 1353',
+    crestAlt: 'TAZARI Brothers emblem',
+    crestCaption: 'TAZARI Brothers emblem · Since 1353',
     stats: {
       start: 'Year established',
       branches: 'Branches in the Tehran market',
@@ -241,7 +242,7 @@ export const en: Copy = {
   },
 
   services: {
-    pageTitle: 'Services — TAZARI Trading',
+    pageTitle: 'Services — TAZARI Brothers',
     eyebrow: 'Services',
     titleA: 'From the factory gate',
     titleB: 'to the shop floor.',
@@ -291,7 +292,7 @@ export const en: Copy = {
   },
 
   contact: {
-    pageTitle: 'Contact — TAZARI Trading',
+    pageTitle: 'Contact — TAZARI Brothers',
     eyebrow: 'Supply desk',
     titleA: 'Tell us',
     titleB: 'what you need.',
@@ -320,7 +321,7 @@ export const en: Copy = {
   },
 
   notFound: {
-    pageTitle: 'Not found — TAZARI Trading',
+    pageTitle: 'Not found — TAZARI Brothers',
     code: 'Error 404',
     title: 'This page is out of stock.',
     text: 'The reference you were looking for has not been published. Our full stock exceeds 12,000 parts — start from the catalog or send us the part name.',
@@ -334,6 +335,28 @@ export const en: Copy = {
     vinAria: 'Vehicle identification number',
     submit: 'Search parts',
     note: 'Exact fit · Genuine and equivalent parts · Ships in 24 hours',
+  },
+
+  incoming: {
+    pageTitle: 'Incoming — TAZARI BROTHERS',
+    eyebrow: 'Incoming',
+    titleA: 'Loads already',
+    titleB: 'on their way to Iran.',
+    lead: 'Every load that has left China, or is still in production, is listed here with an approximate arrival so you know what to wait for.',
+    metaLanes: 'Lane',
+    metaLanesValue: 'China → Iran',
+    metaUpdated: 'Last update',
+    metaUpdatedValue: 'Dey 1404',
+    metaCount: 'Loads',
+    items: 'lines',
+    status: {
+      production: 'In production',
+      transit: 'In transit',
+      customs: 'At customs',
+      arrived: 'In the warehouse',
+    },
+    note: 'Dates are approximate and move with customs clearance. Send an inquiry to reserve from an incoming load.',
+    cta: 'Ask about an incoming load',
   },
 
   buy: {
