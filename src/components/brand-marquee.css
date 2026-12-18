@@ -25,19 +25,24 @@
 
 .brandmarquee__track {
   display: flex;
+  flex: none;
   width: max-content;
   will-change: transform;
-  animation: brandmarquee-left 68s linear infinite;
+  /* Both rows share one definition, so they can never drift apart: the lower
+     row simply runs the same track backwards, at the same speed. */
+  animation: brandmarquee-drift 78s linear infinite;
 }
 
-/* The bottom row drifts the other way, so the two strips cross. */
+/* The bottom row drifts the other way, so the two strips cross. The negative
+   delay starts it half a cycle in, so the rows never line up. */
 .brandmarquee__row--2 .brandmarquee__track {
-  animation-name: brandmarquee-right;
-  animation-duration: 96s;
+  animation-direction: reverse;
+  animation-delay: -39s;
 }
 
 .brandmarquee__group {
   display: flex;
+  flex: none;
   align-items: center;
   gap: clamp(2.5rem, 6vw, 5.5rem);
   padding-inline-end: clamp(2.5rem, 6vw, 5.5rem);
@@ -53,23 +58,15 @@
   opacity: 0.3;
 }
 
-/* One group width is exactly half the track, so the loop restarts with no
-   visible jump. */
-@keyframes brandmarquee-left {
+/* The track holds two identical groups, so one group is exactly half of it:
+   sliding by -50% puts the second group where the first one started, and the
+   loop restarts with no visible jump. */
+@keyframes brandmarquee-drift {
   from {
     transform: translate3d(0, 0, 0);
   }
   to {
     transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes brandmarquee-right {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -77,8 +74,5 @@
 @media (prefers-reduced-motion: reduce) {
   .brandmarquee__track {
     animation-duration: 300s;
-  }
-  .brandmarquee__row--2 .brandmarquee__track {
-    animation-duration: 420s;
   }
 }
