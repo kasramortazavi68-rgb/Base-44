@@ -5,6 +5,7 @@ dist-ssr
 .env
 .env.*
 !.env.base44-defaults
+!.env.example
 .DS_Store
 npm-debug.log*
 server/data
