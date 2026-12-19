@@ -7,7 +7,6 @@ import GlobalPulse from '../components/GlobalPulse'
 import HeroVideo from '../components/HeroVideo'
 import BrandMarquee from '../components/BrandMarquee'
 import { ArrowRight, Clock, Package, Shield, Truck } from '../components/Icons'
-import { images } from '../data/images'
 import { useCatalog, useSite } from '../i18n/content'
 import { useCopy } from '../i18n/ui'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -226,7 +225,7 @@ export default function Home() {
             <video
               className="solutions__video"
               src="/video/import-china-iran.mp4"
-              poster={images.workshop}
+              poster="/video/solutions-poster.jpg"
               autoPlay
               muted
               loop
