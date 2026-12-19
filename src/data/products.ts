@@ -1,4 +1,7 @@
 import type { PartKind } from '../components/PartFigure'
+import { batchProducts } from './products.batch3'
+import { batch4Products } from './products.batch4'
+import { batch5Products } from './products.batch5'
 
 export type Category = {
   slug: string
@@ -8,6 +11,8 @@ export type Category = {
   description: string
   count: string
   figure: PartKind
+  /* Category hero photo; the line plate is the fallback. */
+  image?: string
 }
 
 export type Spec = { label: string; value: string }
@@ -19,8 +24,9 @@ export type Product = {
   category: string
   brand: string
   origin: string
-  oem: string
   figure: PartKind
+  /* Real warehouse photo; when absent the card falls back to the line plate. */
+  image?: string
   summary: string
   specs: Spec[]
   compatibility: { model: string; years: string; notes: string }[]
@@ -41,6 +47,7 @@ export const categories: Category[] = [
       'دیسک‌های هم‌تراز حرارتی، کالیپرهای یکپارچه و ترکیبات لنت سرامیکی برای چرخه‌های کاری سنگین و پیوسته.',
     count: '2,480',
     figure: 'disc',
+    image: '/categories/braking.jpg',
   },
   {
     slug: 'engine',
@@ -51,6 +58,7 @@ export const categories: Category[] = [
       'مجموعه‌های دوار هم‌تراز با OEM، سیستم‌های تایمینگ و فیلتراسیون مهندسی‌شده در محدوده تلرانس کارخانه.',
     count: '3,120',
     figure: 'turbo',
+    image: '/categories/engine.jpg',
   },
   {
     slug: 'suspension',
@@ -61,6 +69,7 @@ export const categories: Category[] = [
       'قطعات تعلیق فورج و ریختگی با نرخ فنر تأییدشده، بوش‌های تقویت‌شده و هندسه تنظیم‌شده.',
     count: '2,860',
     figure: 'coilover',
+    image: '/categories/suspension.jpg',
   },
   {
     slug: 'electrical',
@@ -71,6 +80,7 @@ export const categories: Category[] = [
       'سنسورهای کالیبره و تجهیزات پاشش با تلرانس آزمون‌شده روی میز تست و قابلیت ردیابی کامل.',
     count: '1,740',
     figure: 'sensor',
+    image: '/categories/electrical.jpg',
   },
   {
     slug: 'cooling',
@@ -81,6 +91,7 @@ export const categories: Category[] = [
       'هسته‌های آلومینیومی و اینترکولرهای باراندپلیت با آزمون فشار برای بار حرارتی پیوسته.',
     count: '1,260',
     figure: 'radiator',
+    image: '/categories/cooling.jpg',
   },
   {
     slug: 'drivetrain',
@@ -91,6 +102,18 @@ export const categories: Category[] = [
       'قطعات انتقال قدرت عملیات حرارتی‌شده، بالانس‌شده و آب‌بندی‌شده پیش از ارسال.',
     count: '2,090',
     figure: 'axle',
+    image: '/categories/drivetrain.jpg',
+  },
+  {
+    slug: 'body',
+    name: 'بدنه و تزئینی',
+    short: 'بدنه',
+    tagline: 'جلوپنجره، دستگیره درب، قطعات تزئینی',
+    description:
+      'قطعات بدنه و تزئینی وارداتی؛ جلوپنجره، دستگیره و اجزای پلاستیکی و کرومی، با تطابق استعلامی.',
+    count: '3',
+    figure: 'controlarm',
+    image: '/categories/body.jpg',
   },
 ]
 
@@ -439,9 +462,530 @@ export const brands: Brand[] = [
     mark: 'CH',
     logo: '/brand/changan.png',
   },
+  {
+    name: 'Toyota',
+    country: 'ژاپن',
+    since: '—',
+    focus: 'قطعات موتور و سرویس',
+    note: 'قطعات تویوتا؛ اقلام پرمصرف سرویس دوره‌ای برای خودروهای وارداتی و ناوگان.',
+    mark: 'TY',
+    logo: '/brand/toyota.png',
+  },
+  {
+    name: 'Haima',
+    country: 'چین',
+    since: '—',
+    focus: 'قطعات موتور و بدنه',
+    note: 'قطعات هایما؛ از اقلام موتوری و جلوبندی تا قطعات بدنه برای مدل‌های بازار ایران.',
+    mark: 'HA',
+    logo: '/brand/haima.png',
+  },
+  {
+    name: 'Chery',
+    country: 'چین',
+    since: '—',
+    focus: 'قطعات موتور و جلوبندی',
+    note: 'قطعات چری؛ اقلام سرویس و موتوری برای خانواده تیگو و آریزو.',
+    mark: 'CR',
+    logo: '/brand/chery.png',
+  },
+  {
+    name: 'JAC',
+    country: 'چین',
+    since: '—',
+    focus: 'قطعات موتور و انتقال قدرت',
+    note: 'قطعات جک؛ اقلام موتوری، گیربکس و جلوبندی برای وانت‌ها و شاسی‌بلندهای بازار.',
+    mark: 'JAC',
+    logo: '/brand/jac.png',
+  },
+  {
+    name: 'KMC',
+    country: 'ایران',
+    since: '—',
+    focus: 'خودروهای مونتاژی و قطعات',
+    note: 'قطعات کرمان موتور برای خودروهای مونتاژی؛ تامین اقلام سرویس دوره‌ای و بدنه.',
+    mark: 'KMC',
+    logo: '/brand/kmc.png',
+  },
+  {
+    name: 'Haval',
+    country: 'چین',
+    since: '—',
+    focus: 'قطعات شاسی‌بلند',
+    note: 'قطعات هاوال؛ اقلام موتوری و تعلیق برای شاسی‌بلندهای این برند.',
+    mark: 'HV',
+    logo: '/brand/haval.png',
+  },
+  {
+    name: 'رستاپژوه',
+    country: 'ایران',
+    since: '—',
+    focus: 'تامین و توزیع قطعات',
+    note: 'برند ایرانی تامین و توزیع قطعات خودرو؛ اقلام مصرفی و سرویس دوره‌ای.',
+    mark: 'RP',
+    logo: '/brand/rastapajouh.png',
+  },
 ]
 
-export const products: Product[] = [
+const coreProducts: Product[] = [
+  {
+    slug: 'ignition-switch-lock-set',
+    name: 'سوئیچ کامل و قفل فرمان',
+    subtitle: 'همراه کلید و سوکت برق',
+    category: 'electrical',
+    brand: 'متفرقه',
+    origin: 'استعلام',
+    figure: 'sensor',
+    image: '/products/ignition-switch-lock-set.jpg',
+    summary:
+      'مجموعه سوئیچ کامل و قفل فرمان شامل بدنه قفل با بست نصب، سوکت برق، پیچ و کلید. چند قفل و کلید همراه مجموعه ارائه می‌شود.',
+    specs: [
+      { label: 'نوع', value: 'مجموعه سوئیچ کامل و قفل فرمان' },
+      { label: 'اجزا', value: 'بدنه قفل، سوکت برق، پیچ، کلید' },
+      { label: 'نصب', value: 'روی ستون فرمان' },
+      { label: 'بسته‌بندی', value: 'بدون جعبه سازنده' },
+    ],
+    compatibility: [
+      { model: 'استعلام با VIN', years: '—', notes: 'مدل خودرو را با VIN یا عکس قطعه تأیید کنید' },
+    ],
+    features: ['همراه کلید و سوکت برق', 'بست نصب روی ستون فرمان', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'engine-piston',
+    name: 'پیستون موتور',
+    subtitle: 'آلومینیومی · محفظه پین سالم',
+    category: 'engine',
+    brand: 'متفرقه',
+    origin: 'استعلام',
+    figure: 'flywheel',
+    image: '/products/engine-piston.jpg',
+    summary:
+      'پیستون آلومینیومی با سطح ماشین‌کاری‌شده و محفظه پین باز؛ بدون رینگ و بدون جعبه سازنده.',
+    specs: [
+      { label: 'نوع', value: 'پیستون موتور' },
+      { label: 'جنس', value: 'آلومینیوم' },
+      { label: 'اندازه', value: 'استعلام' },
+      { label: 'بسته‌بندی', value: 'بدون جعبه' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'قطر و مدل موتور را تأیید کنید' }],
+    features: ['سطح ماشین‌کاری‌شده', 'محفظه پین سالم', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'd22-screw-kit',
+    name: 'ست پیچ و مهره',
+    subtitle: 'TAYOMEI · تایوان',
+    category: 'engine',
+    brand: 'TAYOMEI',
+    origin: 'تایوان',
+    figure: 'chain',
+    image: '/products/d22-screw-kit.jpg',
+    summary:
+      'ست پیچ و مهره سر استوانه‌ای با پایه خاردار، در جعبه سازنده و بسته‌بندی اصلی.',
+    specs: [
+      { label: 'نوع', value: 'ست پیچ و مهره' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه سازنده' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'تعداد و کاربرد را تأیید کنید' }],
+    features: ['پایه خاردار برای جاگذاری', 'جعبه و برچسب اصلی سازنده', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'power-window-motor-pickup',
+    name: 'موتور بالابر شیشه پیکاپ',
+    subtitle: 'سمت چپ و راست · تایوان',
+    category: 'electrical',
+    brand: 'WL',
+    origin: 'تایوان',
+    figure: 'sensor',
+    image: '/products/power-window-motor-pickup.jpg',
+    summary:
+      'موتور بالابر شیشه برای سمت چپ و راست پیکاپ، ساخت تایوان، همراه جعبه سازنده. جفت چپ و راست جداگانه بسته‌بندی شده‌اند.',
+    specs: [
+      { label: 'نوع', value: 'موتور بالابر شیشه' },
+      { label: 'سمت', value: 'چپ و راست' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه سازنده' },
+    ],
+    compatibility: [
+      { model: 'پیکاپ (مدل با VIN)', years: '—', notes: 'مدل پیکاپ را تأیید کنید' },
+    ],
+    features: ['جفت چپ و راست', 'جعبه و برچسب سازنده', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'd22-distributor',
+    name: 'دلکو D22',
+    subtitle: 'TAYOMEI · تایوان · در بسته‌بندی سازنده',
+    category: 'engine',
+    brand: 'TAYOMEI',
+    origin: 'تایوان',
+    figure: 'injector',
+    image: '/products/d22-distributor.jpg',
+    summary:
+      'دلکو (توزیع‌کننده جرقه) در بسته‌بندی پلاستیکی سازنده؛ مطابق برچسب: D22 DISTRIBUTOR.',
+    specs: [
+      { label: 'نوع', value: 'دلکو' },
+      { label: 'مدل روی برچسب', value: 'D22' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'بسته پلاستیکی سازنده' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'مدل موتور را تأیید کنید' }],
+    features: ['بسته‌بندی اصلی سازنده', 'بدنه سالم و کامل', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'grille-vertical-chrome',
+    name: 'جلوپنجره کروم ماکسیما',
+    subtitle: 'بدنه ABS با روکش کروم · تایوان',
+    category: 'body',
+    brand: 'متفرقه',
+    origin: 'تایوان',
+    figure: 'controlarm',
+    image: '/products/grille-vertical-chrome.jpg',
+    summary:
+      'جلوپنجره کروم با تیغه‌های عمودی و زمینه مشبک؛ بدنه ABS با روکش کروم، مطابق برچسب پشت قطعه ساخت تایوان.',
+    specs: [
+      { label: 'نوع', value: 'جلوپنجره' },
+      { label: 'جنس', value: 'ABS با روکش کروم' },
+      { label: 'طرح', value: 'تیغه عمودی' },
+      { label: 'منشأ', value: 'تایوان' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'مدل خودرو را تأیید کنید' }],
+    features: ['روکش کروم براق', 'پایه‌های نصب سالم', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'grille-emblem-chrome',
+    name: 'جلوپنجره کروم نیسان پیکاپ',
+    subtitle: 'تیغه افقی · قاب نشان در مرکز',
+    category: 'body',
+    brand: 'متفرقه',
+    origin: 'استعلام',
+    figure: 'controlarm',
+    image: '/products/grille-emblem-chrome.jpg',
+    summary:
+      'جلوپنجره کروم با تیغه‌های افقی و قاب دایره‌ای نشان در مرکز؛ بدون نشان، آماده نصب.',
+    specs: [
+      { label: 'نوع', value: 'جلوپنجره' },
+      { label: 'جنس', value: 'پلاستیک با روکش کروم' },
+      { label: 'طرح', value: 'تیغه افقی با قاب نشان' },
+      { label: 'بسته‌بندی', value: 'با پوشش فوم کارخانه' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'مدل خودرو را تأیید کنید' }],
+    features: ['قاب نشان در مرکز', 'پوشش فوم محافظ همراه قطعه', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'caliper-rear-maxima',
+    name: 'کالیپر ترمز عقب ماکسیما',
+    subtitle: 'TAYOMEI · تایوان · پین راهنما',
+    category: 'braking',
+    brand: 'TAYOMEI',
+    origin: 'تایوان',
+    figure: 'caliper',
+    image: '/products/caliper-rear-maxima.jpg',
+    summary:
+      'کالیپر عقب از نوع شناور با پین راهنما و گردگیرهای لاستیکی؛ بدنه ریخته‌گری با سطح فلزی خام. ساخت TAYOMEI تایوان با جعبه و برچسب سازنده.',
+    specs: [
+      { label: 'نوع', value: 'کالیپر شناور با پین راهنما' },
+      { label: 'محور', value: 'عقب' },
+      { label: 'سازنده', value: 'TAYOMEI' },
+      { label: 'منشأ', value: 'تایوان' },
+    ],
+    compatibility: [
+      { model: 'نیسان ماکسیما / سفیرو', years: '—', notes: 'محور عقب · تطابق نهایی را با VIN تأیید کنید' },
+    ],
+    features: ['پین راهنما با گردگیر لاستیکی', 'برچسب اصلی سازنده روی جعبه', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'fan-motor',
+    name: 'فن موتور کولر',
+    subtitle: 'TIY · تایوان · کانکتور نصب‌شده',
+    category: 'cooling',
+    brand: 'TIY',
+    origin: 'تایوان',
+    figure: 'radiator',
+    image: '/products/fan-motor.jpg',
+    summary:
+      'فن موتور کولر با بدنه فلزی مشکی و کانکتور برق نصب‌شده، در جعبه اصلی سازنده؛ مطابق برچسب FAN MOTOR.',
+    specs: [
+      { label: 'نوع', value: 'فن موتور کولر' },
+      { label: 'بدنه', value: 'فلزی مشکی' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه اصلی سازنده' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'مدل خودرو را تأیید کنید' }],
+    features: ['کانکتور برق نصب‌شده', 'جعبه و برچسب سازنده', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'universal-joint',
+    name: 'چهارشاخه ۲۰۰۰ قدیم',
+    subtitle: 'BWS · تایوان',
+    category: 'drivetrain',
+    brand: 'BWS',
+    origin: 'تایوان',
+    figure: 'axle',
+    image: '/products/universal-joint.jpg',
+    summary:
+      'چهارشاخه (یونیورسال جوینت) در جعبه سازنده BWS؛ مطابق برچسب جعبه GU-7280/4 و ساخت تایوان.',
+    specs: [
+      { label: 'نوع', value: 'چهارشاخه (یونیورسال جوینت)' },
+      { label: 'کاربرد روی برچسب', value: '۲۰۰۰ قدیم' },
+      { label: 'سازنده', value: 'BWS' },
+      { label: 'منشأ', value: 'تایوان' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'مدل گیربکس و پلوس را تأیید کنید' }],
+    features: ['جعبه اصلی سازنده', 'ساخت تایوان', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'wheel-cylinder',
+    name: 'سیلندر چرخ ترمز',
+    subtitle: 'DURA BRAKE · تایوان',
+    category: 'braking',
+    brand: 'DURA',
+    origin: 'تایوان',
+    figure: 'caliper',
+    image: '/products/wheel-cylinder.jpg',
+    summary:
+      'سیلندر چرخ ترمز با بدنه فلزی، دو سوراخ نصب و پیستون داخلی؛ ساخت DURA BRAKE تایوان.',
+    specs: [
+      { label: 'نوع', value: 'سیلندر چرخ ترمز' },
+      { label: 'بدنه', value: 'فلزی' },
+      { label: 'سازنده', value: 'DURA BRAKE' },
+      { label: 'منشأ', value: 'تایوان' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'محور و مدل خودرو را تأیید کنید' }],
+    features: ['بدنه فلزی سالم', 'دو سوراخ نصب', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'rear-lamp',
+    name: 'چراغ عقب',
+    subtitle: 'YU TERNG · تایوان · یک‌تکه',
+    category: 'electrical',
+    brand: 'YU TERNG',
+    origin: 'تایوان',
+    figure: 'sensor',
+    image: '/products/rear-lamp.jpg',
+    summary:
+      'چراغ عقب یک‌تکه با شیشه قرمز و بخش سفید میانی؛ ساخت YU TERNG تایوان در بسته‌بندی سازنده.',
+    specs: [
+      { label: 'نوع', value: 'چراغ عقب' },
+      { label: 'رنگ شیشه', value: 'قرمز با بخش سفید' },
+      { label: 'سازنده', value: 'YU TERNG' },
+      { label: 'منشأ', value: 'تایوان' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'سمت چپ یا راست را تأیید کنید' }],
+    features: ['شیشه و بدنه سالم', 'بسته‌بندی سازنده', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'interior-door-handle',
+    name: 'دستگیره درب داخلی',
+    subtitle: 'پلاستیک سرمه‌ای مات',
+    category: 'body',
+    brand: 'متفرقه',
+    origin: 'استعلام',
+    figure: 'controlarm',
+    image: '/products/interior-door-handle.jpg',
+    summary: 'دستگیره درب داخلی از پلاستیک سرمه‌ای مات با پیچ مرکزی نصب و ظاهر بدون ترک.',
+    specs: [
+      { label: 'نوع', value: 'دستگیره درب داخلی' },
+      { label: 'جنس', value: 'پلاستیک مات' },
+      { label: 'رنگ', value: 'سرمه‌ای' },
+      { label: 'بسته‌بندی', value: 'بدون جعبه' },
+    ],
+    compatibility: [{ model: 'استعلام با VIN', years: '—', notes: 'سمت درب و مدل خودرو را تأیید کنید' }],
+    features: ['پیچ مرکزی نصب', 'بدون ترک و شکستگی', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'caliper-front-maxima',
+    name: 'کالیپر ترمز جلو ماکسیما',
+    subtitle: 'TAYOMEI · تایوان · پین راهنما',
+    category: 'braking',
+    brand: 'TAYOMEI',
+    origin: 'تایوان',
+    figure: 'caliper',
+    image: '/products/caliper-front-maxima.jpg',
+    summary:
+      'کالیپر جلو از نوع شناور با پین راهنما و گردگیرهای لاستیکی؛ بدنه ریخته‌گری با سطح فلزی خام. ساخت TAYOMEI تایوان، همراه جعبه و برچسب اصلی سازنده.',
+    specs: [
+      { label: 'نوع', value: 'کالیپر شناور با پین راهنما' },
+      { label: 'محور', value: 'جلو' },
+      { label: 'سازنده', value: 'TAYOMEI' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه مقوایی با برچسب اصلی' },
+    ],
+    compatibility: [
+      {
+        model: 'نیسان ماکسیما / سفیرو',
+        years: '—',
+        notes: 'محور جلو · تطابق نهایی را با VIN تأیید کنید',
+      },
+    ],
+    features: [
+      'پین راهنما با گردگیر لاستیکی',
+      'برچسب اصلی سازنده روی جعبه',
+      'قیمت و موجودی با استعلام',
+    ],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'blower-motor-pickup',
+    name: 'موتور کولر (بلوور) پیکاپ',
+    subtitle: 'نیسان فرانتیر با کولر · ۲۰۰۱–۲۰۰۴',
+    category: 'cooling',
+    brand: 'TIY',
+    origin: 'تایوان',
+    figure: 'radiator',
+    image: '/products/blower-motor-pickup.jpg',
+    summary:
+      'موتور بخاری و کولر پیکاپ با پروانه پلاستیکی چندپره، بدنه فلزی مشکی و کانکتور برق نصب‌شده. بر اساس برچسب سازنده برای پیکاپ نیسان مدل ۲۰۰۱ تا ۲۰۰۴ با کولر.',
+    specs: [
+      { label: 'نوع', value: 'بلوور (موتور بخاری و کولر)' },
+      { label: 'پروانه', value: 'پلاستیکی چندپره' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه اصلی سازنده' },
+    ],
+    compatibility: [
+      {
+        model: 'نیسان فرانتیر پیکاپ (با کولر)',
+        years: '۲۰۰۱ – ۲۰۰۴',
+        notes: 'بر اساس برچسب سازنده: FOR NS FRNTR W/AC 01-04',
+      },
+    ],
+    features: [
+      'پروانه پلاستیکی و بدنه فلزی',
+      'کانکتور برق نصب‌شده روی موتور',
+      'قیمت و موجودی با استعلام',
+    ],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'fuel-strainer-nissan',
+    name: 'صافی بنزین نیسان',
+    subtitle: 'NISSAN GROUP · اصلی · بسته‌بندی آب‌بند',
+    category: 'engine',
+    brand: 'NISSAN',
+    origin: 'استعلام',
+    figure: 'injector',
+    image: '/products/fuel-strainer-nissan.jpg',
+    summary:
+      'صافی (استرینر) بنزین داخل باک با توری پلاستیکی سفید و فیش اتصال به پمپ؛ در بسته‌بندی آب‌بند سازنده و جعبه اصلی NISSAN GROUP.',
+    specs: [
+      { label: 'نوع', value: 'صافی بنزین داخل باک' },
+      { label: 'سازنده', value: 'NISSAN GROUP (اصلی)' },
+      { label: 'جنس', value: 'پلاستیک مقاوم به بنزین' },
+      { label: 'بسته‌بندی', value: 'بسته آب‌بند + جعبه اصلی' },
+    ],
+    compatibility: [
+      {
+        model: 'نیسان (تطابق با VIN)',
+        years: '—',
+        notes: 'بر اساس برچسب سازنده؛ تطابق نهایی را با VIN تأیید کنید',
+      },
+    ],
+    features: ['بسته‌بندی آب‌بند سازنده', 'جعبه و برچسب اصلی NISSAN GROUP', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'engine-mount-rbi',
+    name: 'دستک موتور و گیربکس',
+    subtitle: 'RBI · بدنه فلزی با بوش لاستیکی',
+    category: 'engine',
+    brand: 'RBI',
+    origin: 'استعلام',
+    figure: 'controlarm',
+    image: '/products/engine-mount-rbi.jpg',
+    summary:
+      'دستک (پایه) موتور و گیربکس با بدنه فلزی و بوش لاستیکی پرس‌شده، در جعبه اصلی RBI با برچسب ENGINE / TRANSMISSION MOUNT.',
+    specs: [
+      { label: 'نوع', value: 'دستک موتور و گیربکس' },
+      { label: 'سازنده', value: 'RBI' },
+      { label: 'جنس', value: 'فلز با بوش لاستیکی' },
+      { label: 'بسته‌بندی', value: 'جعبه اصلی سازنده' },
+    ],
+    compatibility: [
+      { model: 'نیسان (تطابق با VIN)', years: '—', notes: 'تطابق نهایی را با VIN تأیید کنید' },
+    ],
+    features: ['بوش لاستیکی پرس‌شده', 'جعبه و برچسب اصلی RBI', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'fuel-pump-module',
+    name: 'پمپ بنزین داخل باک',
+    subtitle: 'همراه شناور و فیش برق',
+    category: 'engine',
+    brand: 'متفرقه',
+    origin: 'استعلام',
+    figure: 'injector',
+    image: '/products/fuel-pump-module.jpg',
+    summary:
+      'مجموعه پمپ بنزین داخل باک شامل بدنه پمپ، شناور اندازه‌گیری سطح سوخت، فیش برق و صفحه بالایی با دو خروجی؛ همراه جعبه سازنده.',
+    specs: [
+      { label: 'نوع', value: 'مجموعه پمپ بنزین داخل باک' },
+      { label: 'اجزا', value: 'پمپ، شناور، فیش برق، صفحه بالایی' },
+      { label: 'بسته‌بندی', value: 'جعبه سازنده' },
+    ],
+    compatibility: [
+      { model: 'استعلام با VIN', years: '—', notes: 'مدل خودرو و نوع باک را تأیید کنید' },
+    ],
+    features: ['شناور و فیش برق همراه مجموعه', 'صفحه بالایی با دو خروجی', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
+  {
+    slug: 'cable-switch-maxima',
+    name: 'سوئیچ کابلی ماکسیما',
+    subtitle: 'TA YOMEI · تایوان · مدل ۲۰۰۰–۲۰۰۵',
+    category: 'electrical',
+    brand: 'TA YOMEI',
+    origin: 'تایوان',
+    figure: 'sensor',
+    image: '/products/cable-switch-maxima.jpg',
+    summary:
+      'سوئیچ کابلی با بدنه پلاستیکی و پایه‌های اتصال، ساخت TA YOMEI تایوان؛ همراه جعبه و برچسب سازنده برای نیسان ماکسیما ۲۰۰۰ تا ۲۰۰۵.',
+    specs: [
+      { label: 'نوع', value: 'سوئیچ کابلی' },
+      { label: 'سازنده', value: 'TA YOMEI' },
+      { label: 'منشأ', value: 'تایوان' },
+      { label: 'بسته‌بندی', value: 'جعبه سازنده' },
+    ],
+    compatibility: [
+      {
+        model: 'نیسان ماکسیما',
+        years: '۲۰۰۰ – ۲۰۰۵',
+        notes: 'بر اساس برچسب سازنده: MODEL MAXIMA 00-05',
+      },
+    ],
+    features: ['بدنه پلاستیکی با پایه‌های اتصال', 'جعبه و برچسب اصلی سازنده', 'قیمت و موجودی با استعلام'],
+    stock: 'استعلام موجودی',
+    leadTime: 'استعلام',
+  },
   {
     slug: 'ceramic-composite-brake-disc-380',
     name: 'دیسک ترمز کامپوزیت سرامیکی',
@@ -449,8 +993,8 @@ export const products: Product[] = [
     category: 'braking',
     brand: 'Kessler Automotive',
     origin: 'آلمان',
-    oem: 'KS-380-34-CM',
     figure: 'disc',
+    image: '/products/ceramic-brake-disc-380.jpg',
     summary:
       'دیسک کامپوزیت کربن–سرامیک برای کاربردهای سنگین، جایی که مقاومت به افت ترمز و کاهش جرم بدون فنر اهمیت یکسانی دارند. حلقه اصطکاکی دور ناف آلومینیومی ریخته می‌شود، با تلرانس لنگی 0.02 میلی‌متر ماشین‌کاری و پیش از ارسال بالانس می‌شود.',
     specs: [
@@ -485,8 +1029,8 @@ export const products: Product[] = [
     category: 'braking',
     brand: 'Kessler Automotive',
     origin: 'آلمان',
-    oem: 'KS-6P-340',
     figure: 'caliper',
+    image: '/products/monobloc-caliper-6-piston.jpg',
     summary:
       'کالیپر یکپارچه فورج‌شده از آلومینیوم با درجه هوافضا. قطر پیستون‌ها به‌صورت پله‌ای تنظیم شده تا سایش لنت زیر بار حرارتی پیوسته یکنواخت بماند.',
     specs: [
@@ -519,8 +1063,8 @@ export const products: Product[] = [
     category: 'engine',
     brand: 'Nordwerk',
     origin: 'آلمان',
-    oem: 'NW-20T-VGT-04',
     figure: 'turbo',
+    image: '/products/turbocharger-20-tdi.jpg',
     summary:
       'مجموعه کامل توربوشارژر با هندسه متغیر، بالانس‌شده روی دستگاه شنک و آزمون جریان در تمام محدوده نقشه پیش از بسته‌بندی. همراه با وکیوم، واشرها و خط روغن ارسال می‌شود.',
     specs: [
@@ -554,8 +1098,8 @@ export const products: Product[] = [
     category: 'engine',
     brand: 'Nordwerk',
     origin: 'آلمان',
-    oem: 'NW-TCK-888-3',
     figure: 'chain',
+    image: '/products/timing-chain-kit-ea888.jpg',
     summary:
       'سیستم کامل تایمینگ: زنجیر، تسمه‌کش، ریل‌ها و چرخ‌دنده‌ها به‌صورت یک مجموعه هم‌تراز تا سطوح سایش با هم تعویض شوند. هر زنجیر پیش‌کشیده و تحت آزمون بار است.',
     specs: [
@@ -587,8 +1131,8 @@ export const products: Product[] = [
     category: 'suspension',
     brand: 'Aurelio Meccanica',
     origin: 'ایتالیا',
-    oem: 'AU-CS-55-RS',
     figure: 'coilover',
+    image: '/products/coilover-kit-55.jpg',
     summary:
       'مجموعه کویل‌اور جاده و پیست با میرایی مونوتیوب، نشیمن‌های فنر قابل تنظیم و منحنی‌های میرایی تأییدشده. وزن‌های گوشه و مقادیر هدف تنظیم هندسه همراه هر کیت ارائه می‌شود.',
     specs: [
@@ -622,8 +1166,8 @@ export const products: Product[] = [
     category: 'suspension',
     brand: 'Aurelio Meccanica',
     origin: 'ایتالیا',
-    oem: 'AU-CA-FRT-2',
     figure: 'controlarm',
+    image: '/products/forged-control-arms.jpg',
     summary:
       'طبق‌های آلومینیومی فورج با بوش‌های تقویت‌شده برای ناوگان‌هایی با بار بیشتر. هندسه با نقاط اتصال اصلی تطبیق داده شده است — بدون نیاز به هیچ تغییری.',
     specs: [
@@ -655,8 +1199,8 @@ export const products: Product[] = [
     category: 'electrical',
     brand: 'Valtronic',
     origin: 'ژاپن',
-    oem: 'VT-CR-4-2200',
     figure: 'injector',
+    image: '/products/common-rail-injectors.jpg',
     summary:
       'چهار انژکتور کومن‌ریل با اختلاف دبی کمتر از یک درصد در کل محدوده کارکرد. هر واحد روی میز تست آزمون می‌شود و کد کالیبراسیون اختصاصی خود را دارد.',
     specs: [
@@ -688,8 +1232,8 @@ export const products: Product[] = [
     category: 'electrical',
     brand: 'Valtronic',
     origin: 'ژاپن',
-    oem: 'VT-SP-8-OE',
     figure: 'sensor',
+    image: '/products/ecu-sensor-pack.jpg',
     summary:
       'پک سرویس هشت سنسوری که در عیب‌یابی بیشترین تعویض را دارند: MAP، MAF، میل‌لنگ، میل‌سوپاپ، ناک، مایع خنک‌کننده، هوای ورودی و اکسیژن. هر واحد مطابق منحنی خروجی اصلی کالیبره می‌شود.',
     specs: [
@@ -721,8 +1265,8 @@ export const products: Product[] = [
     category: 'cooling',
     brand: 'Hansa Kinetik',
     origin: 'آلمان',
-    oem: 'HK-RAD-42-AL',
     figure: 'radiator',
+    image: '/products/aluminium-radiator-42.jpg',
     summary:
       'رادیاتور تمام‌آلومینیومی بریزد با هسته 42 میلی‌متری برای خودروهایی که زیر بار پیوسته کار می‌کنند. هر واحد با فشار 2.5 بار آزمون فشار و پیش از بسته‌بندی آزمون جریان می‌شود.',
     specs: [
@@ -755,8 +1299,8 @@ export const products: Product[] = [
     category: 'cooling',
     brand: 'Hansa Kinetik',
     origin: 'آلمان',
-    oem: 'HK-IC-600-BP',
     figure: 'intercooler',
+    image: '/products/intercooler-bar-plate.jpg',
     summary:
       'کولر هوای شارژ باراندپلیت با هسته 76 میلی‌متری برای کاربردهای تیون‌شده و بار سنگین. مخزن‌های انتهایی آلومینیوم ریختگی با جوش TIG و آزمون فشار 4 بار تولید می‌شوند.',
     specs: [
@@ -788,8 +1332,8 @@ export const products: Product[] = [
     category: 'drivetrain',
     brand: 'Tsuchiya Precision',
     origin: 'ژاپن',
-    oem: 'TP-CV-3300-F',
     figure: 'axle',
+    image: '/products/cv-axle-assembly.jpg',
     summary:
       'مجموعه کامل پلوس با مفاصل عملیات حرارتی‌شده، گردگیرهای مقاوم به حرارت و شفت بالانس دینامیکی. آماده نصب و همراه با بست‌های نو ارسال می‌شود.',
     specs: [
@@ -821,8 +1365,8 @@ export const products: Product[] = [
     category: 'drivetrain',
     brand: 'Tsuchiya Precision',
     origin: 'ژاپن',
-    oem: 'TP-DMF-240-K',
     figure: 'flywheel',
+    image: '/products/dual-mass-flywheel.jpg',
     summary:
       'فلایویل دو جرمی هم‌تراز با کیت کامل کلاچ و بالانس‌شده به‌صورت یک مجموعه، تا انتقال قدرت به‌عنوان یک واحد تأییدشده نصب شود. مناسب برنامه‌های اورهال ناوگان.',
     specs: [
@@ -847,6 +1391,13 @@ export const products: Product[] = [
     stock: 'موجود · 19 کیت',
     leadTime: 'ارسال در 48 ساعت',
   },
+]
+
+export const products: Product[] = [
+  ...coreProducts,
+  ...batchProducts,
+  ...batch4Products,
+  ...batch5Products,
 ]
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug)

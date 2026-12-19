@@ -1,0 +1,78 @@
+.brandmarquee {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  align-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3.25rem);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  /* Decorative strip: pinned to LTR so the drift is identical on the RTL page
+     (in RTL the row starts at the right edge and the track would slide out of
+     view instead of looping). */
+  direction: ltr;
+  /* Fade the marks out at both edges instead of cutting them off. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.brandmarquee__row {
+  display: flex;
+  width: max-content;
+}
+
+.brandmarquee__track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  will-change: transform;
+  /* Both rows share one definition, so they can never drift apart: the lower
+     row simply runs the same track backwards, at the same speed. */
+  animation: brandmarquee-drift 78s linear infinite;
+}
+
+/* The bottom row drifts the other way, so the two strips cross. The negative
+   delay starts it half a cycle in, so the rows never line up. */
+.brandmarquee__row--2 .brandmarquee__track {
+  animation-direction: reverse;
+  animation-delay: -39s;
+}
+
+.brandmarquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  padding-inline-end: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+/* The plates are white-backed, so invert turns the plate into the dark ground
+   and the mark into a light line; grayscale keeps it monochrome. */
+.brandmarquee__group img {
+  display: block;
+  width: auto;
+  height: clamp(28px, 3.2vw, 46px);
+  filter: grayscale(1) invert(1);
+  opacity: 0.3;
+}
+
+/* The track holds two identical groups, so one group is exactly half of it:
+   sliding by -50% puts the second group where the first one started, and the
+   loop restarts with no visible jump. */
+@keyframes brandmarquee-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Reduced motion keeps a very slow drift instead of a frozen strip. */
+@media (prefers-reduced-motion: reduce) {
+  .brandmarquee__track {
+    animation-duration: 300s;
+  }
+}

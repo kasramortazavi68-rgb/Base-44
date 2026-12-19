@@ -1,0 +1,264 @@
+/* Assistant tab pinned to the corner opposite the purchase tab, so it follows
+   the scroll on every page. Dark ground with a gold edge, the mirror of the
+   solid-gold purchase tab. */
+.ask-rail {
+  position: fixed;
+  inset-inline-start: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.72rem 1.15rem 0.72rem 0.85rem;
+  background: rgba(10, 10, 10, 0.88);
+  border: 1px solid rgba(197, 179, 88, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  color: var(--ivory);
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.ask-rail:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.48);
+}
+
+.ask-rail__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(197, 179, 88, 0.45);
+  color: var(--gold);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.ask-rail:hover .ask-rail__icon {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.ask-rail__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  line-height: 1;
+}
+
+.ask-rail__label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ask-rail__hint {
+  font-size: 0.48rem;
+  letter-spacing: 0.14em;
+  color: rgba(253, 252, 251, 0.6);
+  white-space: nowrap;
+}
+
+/* ---------- panel ---------- */
+
+.ask-panel {
+  position: fixed;
+  inset-inline-start: 1.4rem;
+  bottom: 5.6rem;
+  z-index: 81;
+  display: flex;
+  flex-direction: column;
+  width: min(384px, calc(100vw - 2.8rem));
+  max-height: min(70vh, 560px);
+  background: #0b0b0c;
+  border: 1px solid rgba(197, 179, 88, 0.32);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
+  color: var(--on-dark);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.32s var(--ease), transform 0.32s var(--ease), visibility 0.32s;
+}
+
+.ask-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.ask-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem 0.85rem;
+  border-bottom: 1px solid rgba(253, 252, 251, 0.08);
+}
+
+.ask-panel__eyebrow {
+  font-size: 0.52rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ask-panel__title {
+  margin-top: 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ask-panel__close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(253, 252, 251, 0.16);
+  background: transparent;
+  color: rgba(253, 252, 251, 0.75);
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.ask-panel__close:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.ask-panel__log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ask-msg {
+  max-width: 92%;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.ask-msg--bot {
+  align-self: flex-start;
+  background: rgba(253, 252, 251, 0.05);
+  border: 1px solid rgba(253, 252, 251, 0.1);
+  color: rgba(253, 252, 251, 0.88);
+}
+
+.ask-msg--user {
+  align-self: flex-end;
+  background: rgba(197, 179, 88, 0.14);
+  border: 1px solid rgba(197, 179, 88, 0.4);
+  color: var(--ivory);
+}
+
+.ask-msg__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.ask-msg__links a {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(197, 179, 88, 0.42);
+  color: var(--gold-bright);
+  font-size: 0.7rem;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.ask-msg__links a:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.ask-panel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ask-panel__chips button {
+  padding: 0.4rem 0.65rem;
+  background: transparent;
+  border: 1px solid rgba(253, 252, 251, 0.16);
+  color: rgba(253, 252, 251, 0.72);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.ask-panel__chips button:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.ask-panel__form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem 0.9rem;
+  border-top: 1px solid rgba(253, 252, 251, 0.08);
+}
+
+.ask-panel__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  background: rgba(253, 252, 251, 0.04);
+  border: 1px solid rgba(253, 252, 251, 0.14);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.ask-panel__form input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.ask-panel__form button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--gold);
+  border: 1px solid var(--gold-bright);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+
+.ask-panel__form button:hover {
+  background: var(--gold-bright);
+}
+
+.ask-panel__form button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .ask-rail {
+    inset-inline-start: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.6rem 0.9rem 0.6rem 0.65rem;
+  }
+  .ask-rail__hint {
+    display: none;
+  }
+  .ask-panel {
+    inset-inline-start: 0.85rem;
+    inset-inline-end: 0.85rem;
+    bottom: 4.6rem;
+    width: auto;
+    max-height: 62vh;
+  }
+}

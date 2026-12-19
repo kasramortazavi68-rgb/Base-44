@@ -28,7 +28,7 @@ export default function Logo({ large = false, variant = 'full' }: LogoProps) {
         </span>
       </span>
       <span className="logo__type">
-        <span className="logo__name">TAZARI</span>
+        <span className="logo__name">TAZARI BROTHERS</span>
         <span className="logo__sub">{t.common.logoSub}</span>
       </span>
     </Link>

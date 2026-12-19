@@ -12,6 +12,10 @@ import {
   zhProducts,
 } from './content.zh'
 import { enBrands, enBranches, enCategories, enCompany, enCoverage, enProducts } from './content.en'
+import { batchProductsZh } from './batch3.zh'
+import { batchProductsEn } from './batch3.en'
+import { batch4ProductsZh } from './batch4.zh'
+import { batch4ProductsEn } from './batch4.en'
 
 type CategoryText = Partial<Pick<Category, 'name' | 'short' | 'tagline' | 'description'>>
 type ProductText = Partial<
@@ -23,7 +27,10 @@ type ProductText = Partial<
 type BrandText = Partial<Pick<Brand, 'country' | 'focus' | 'note'>>
 
 const categoryText: Record<string, Record<string, CategoryText>> = { zh: zhCategories, en: enCategories }
-const productText: Record<string, Record<string, ProductText>> = { zh: zhProducts, en: enProducts }
+const productText: Record<string, Record<string, ProductText>> = {
+  zh: { ...zhProducts, ...batchProductsZh, ...batch4ProductsZh },
+  en: { ...enProducts, ...batchProductsEn, ...batch4ProductsEn },
+}
 const brandText: Record<string, Record<string, BrandText>> = { zh: zhBrands, en: enBrands }
 
 export function localizeCategory(category: Category, locale: Locale): Category {

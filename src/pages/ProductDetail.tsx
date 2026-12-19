@@ -35,8 +35,6 @@ export default function ProductDetail() {
             <Link to="/catalog">{t.nav.catalog}</Link>
             <span aria-hidden="true">/</span>
             <Link to={`/catalog?category=${product.category}`}>{category?.short}</Link>
-            <span aria-hidden="true">/</span>
-            <span>{product.oem}</span>
           </nav>
         </div>
       </div>
@@ -46,10 +44,13 @@ export default function ProductDetail() {
           <div className="pdp__grid">
             <div className="pdp__media">
               <div className="pdp__plate">
-                <PartFigure kind={product.figure} label={product.name} index={product.oem} />
+                {product.image ? (
+                  <img className="pdp__photo" src={product.image} alt={product.name} />
+                ) : (
+                  <PartFigure kind={product.figure} label={product.name} />
+                )}
               </div>
               <div className="pdp__media-meta">
-                <span>{product.oem}</span>
                 <span>
                   {t.product.studioRef} · {product.origin}
                 </span>

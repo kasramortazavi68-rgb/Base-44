@@ -5,8 +5,8 @@ import ProductCard from '../components/ProductCard'
 import PartFigure from '../components/PartFigure'
 import GlobalPulse from '../components/GlobalPulse'
 import HeroVideo from '../components/HeroVideo'
+import BrandMarquee from '../components/BrandMarquee'
 import { ArrowRight, Clock, Package, Shield, Truck } from '../components/Icons'
-import { images } from '../data/images'
 import { useCatalog, useSite } from '../i18n/content'
 import { useCopy } from '../i18n/ui'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -87,6 +87,7 @@ export default function Home() {
       </div>
 
       <section className="section categories" id="categories">
+        <BrandMarquee />
         <div className="container">
           <div className="section-head">
             <div>
@@ -108,11 +109,20 @@ export default function Home() {
               <Reveal key={category.slug} delay={index * 100}>
                 <Link to={`/catalog?category=${category.slug}`} className="catcard">
                   <div className="catcard__media">
-                    <PartFigure
-                      kind={category.figure}
-                      label={category.name}
-                      index={`${category.count} REFS`}
-                    />
+                    {category.image ? (
+                      <img
+                        className="catcard__photo"
+                        src={category.image}
+                        alt={category.name}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <PartFigure
+                        kind={category.figure}
+                        label={category.name}
+                        index={`${category.count} REFS`}
+                      />
+                    )}
                     <span className="catcard__count mono">
                       {category.count} {t.common.refs}
                     </span>
@@ -215,7 +225,7 @@ export default function Home() {
             <video
               className="solutions__video"
               src="/video/import-china-iran.mp4"
-              poster={images.workshop}
+              poster="/video/solutions-poster.jpg"
               autoPlay
               muted
               loop
@@ -235,7 +245,8 @@ export default function Home() {
 
       <section className="cta-band">
         <div className="cta-band__media">
-          <img src={images.fleet} alt="" aria-hidden="true" loading="lazy" />
+          <img className="cta-band__car cta-band__car--a" src="/cars/lamari.jpg" alt="" aria-hidden="true" />
+          <img className="cta-band__car cta-band__car--b" src="/cars/dignity.jpg" alt="" aria-hidden="true" />
         </div>
         <div className="cta-band__scrim" aria-hidden="true" />
         <div className="container cta-band__inner">

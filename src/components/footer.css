@@ -87,12 +87,12 @@
 }
 
 .footer-signoff__word {
-  font-size: clamp(3.6rem, 19.4vw, 20rem);
-  line-height: 0.76;
+  font-size: clamp(1.9rem, 8.6vw, 8.6rem);
+  line-height: 0.9;
   font-weight: 600;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   text-align: center;
-  color: #1b1b1b;
+  color: var(--gold);
   white-space: nowrap;
   user-select: none;
 }

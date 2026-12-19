@@ -111,9 +111,9 @@
 }
 
 .logo__name {
-  font-size: 1.02rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.11em;
 }
 
 .logo__sub {
@@ -187,16 +187,16 @@
   min-width: 0;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(0.6rem, 1.2vw, 1.6rem);
+  gap: clamp(0.45rem, 0.85vw, 1rem);
 }
 
 .site-nav a {
   position: relative;
   white-space: nowrap;
   padding: 0.4rem 0;
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: rgba(253, 252, 251, 0.66);
   transition: color 0.3s var(--ease), transform 0.3s var(--ease);
@@ -224,6 +224,73 @@
 .site-nav a:hover::after,
 .site-nav a.is-active::after {
   transform: scaleX(1);
+}
+
+/* Micro-motion: a hairline of gold runs under each link in turn, so the nav
+   keeps a quiet sign of life while the text itself never moves. */
+.site-nav a::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(197, 179, 88, 0.9) 30%,
+    var(--gold-bright) 50%,
+    rgba(197, 179, 88, 0.9) 70%,
+    transparent
+  );
+  box-shadow: 0 0 7px rgba(197, 179, 88, 0.5);
+  opacity: 0;
+  transform: translateX(-100%);
+  animation: nav-sweep 8.4s var(--ease) infinite;
+  pointer-events: none;
+}
+
+.site-nav a:nth-child(2)::before {
+  animation-delay: 0.42s;
+}
+
+.site-nav a:nth-child(3)::before {
+  animation-delay: 0.84s;
+}
+
+.site-nav a:nth-child(4)::before {
+  animation-delay: 1.26s;
+}
+
+.site-nav a:nth-child(5)::before {
+  animation-delay: 1.68s;
+}
+
+.site-nav a:nth-child(6)::before {
+  animation-delay: 2.1s;
+}
+
+.site-nav a:nth-child(7)::before {
+  animation-delay: 2.52s;
+}
+
+@keyframes nav-sweep {
+  0%,
+  66% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  72% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
 }
 
 /* ---------- actions ---------- */
@@ -369,6 +436,14 @@
    mark and the quote button, the bar runs out of room below this width. */
 @media (max-width: 1600px) {
   .site-header__phone {
+    display: none;
+  }
+}
+
+/* Then the origin pill drops its label and keeps the two flags, which leaves
+   the menu its full width. */
+@media (max-width: 1500px) {
+  .site-header .origin__label {
     display: none;
   }
 }

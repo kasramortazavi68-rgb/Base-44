@@ -43,7 +43,6 @@ export default function BuySearch({ open, onClose }: Props) {
         [
           product.name,
           product.subtitle,
-          product.oem,
           product.brand,
           product.origin,
           categoryName(product.category),

@@ -11,6 +11,14 @@
   aspect-ratio: 4 / 3;
 }
 
+.pcard__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .pcard__media::after {
   content: '';
   position: absolute;

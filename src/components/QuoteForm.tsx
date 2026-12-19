@@ -96,10 +96,6 @@ export default function QuoteForm({ product, compact = false }: Props) {
           <input name="phone" autoComplete="tel" placeholder="0912 …" dir="ltr" />
         </label>
         <label className="field">
-          <span>{t.quote.part}</span>
-          <input name="partNumber" placeholder={t.quote.partPlaceholder} />
-        </label>
-        <label className="field">
           <span>{t.quote.vehicle}</span>
           <input name="vehicle" placeholder={t.quote.vehiclePlaceholder} />
         </label>
